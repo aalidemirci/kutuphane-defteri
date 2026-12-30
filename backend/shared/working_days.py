@@ -4,7 +4,7 @@ DD'nin `shared/working_days.py` + `services/calendar.py::is_working_day` ikilisi
 UYARLANDI (tasarım §12: `SCHOOL_BREAK`, `next_open_day`). DD'de soru "disiplin
 süresi hangi gün dolar?" idi ve iş günü sayılıyordu; burada soru "iade tarihi hangi
 güne düşer?" dir ve yalnız KAPALI GÜNÜN ATLANMASI gerekir (süre gün olarak işler,
-Md. 18: "on beş gündür"; kaydırma yalnız son güne uygulanır).
+Yön. Md. 18: "on beş gündür"; kaydırma yalnız son güne uygulanır).
 
 İKİ AYRI KURAL, İKİ AYRI DAYANAK (AT-3; bu ayrım kullanıcı metnine de yansır):
 
@@ -14,7 +14,7 @@ Md. 18: "on beş gündür"; kaydırma yalnız son güne uygulanır).
    edilen bir güne rastlarsa, kendiliğinden bu günü izleyen ve tatil olmayan ilk
    güne geçer") KIYASEN iade tarihini izleyen ilk açık güne kaydırır. Öğrencinin
    lehine bir uygulamadır; doğrudan uygulama değil kıyastır. Metin:
-   `docs/mevzuat/6098-turk-borclar-kanunu-md92-93.md#madde-93`.
+   `docs/mevzuat/6098-turk-borclar-kanunu.md#madde-93`.
    İdari izin (`OTHER`) kanunen tatil sayılmaz ama o gün personel izinlidir,
    kütüphane kapalıdır; iade fiilen alınamadığı için aynı DAVRANIŞA (her zaman
    kapalı) bağlandı. Dayanağı TBK 93 DEĞİLDİR, programın kuralıdır: kullanıcı
@@ -25,7 +25,7 @@ Md. 18: "on beş gündür"; kaydırma yalnız son güne uygulanır).
    tarihi derslerin başladığı ilk güne kayar (UY-13, SU-6). Ayarla kapatılır
    (`include_school_breaks=False`); ayar F6'da `LibraryPolicy`'ye bağlanır.
 
-Kaydırılmış tarih kullanıcıya hiçbir yerde "Md. 18 gereği" diye SUNULMAZ
+Kaydırılmış tarih kullanıcıya hiçbir yerde "Yön. Md. 18 gereği" diye SUNULMAZ
 (tasarım §9-5, sözlük "İade tarihi").
 
 Katman: çekirdek (`*_in` işlevleri) ORM'sizdir, kapalı dönemleri parametre alır ve
