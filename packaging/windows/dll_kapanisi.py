@@ -16,19 +16,19 @@ kapanış her derlemede araçla hesaplanır.
 --------------------------------------------------------------------------
 Nasıl çalışır?
 --------------------------------------------------------------------------
-1. MSYS2 `mingw64/bin` dizininde tohum kütüphaneler DESENLE aranır
+1. MSYS2 `ucrt64/bin` dizininde tohum kütüphaneler DESENLE aranır
    (`libpango*`, `libgobject*`, …) — böylece dosya adındaki sürüm ekleri
    ("-1.0-0") elle tahmin edilmez.
 2. Her tohumun bağımlılıkları özyinelemeli çıkarılır:
-   - `ntldd -R` varsa onunla (MSYS2: `mingw-w64-x86_64-ntldd-git`),
+   - `ntldd -R` varsa onunla (MSYS2: `mingw-w64-ucrt-x86_64-ntldd`),
    - yoksa `objdump -p` çıktısındaki "DLL Name:" satırlarıyla.
-3. Yalnız mingw64/bin içinde BULUNAN DLL'ler kopyalanır; Windows sistem
+3. Yalnız ucrt64/bin içinde BULUNAN DLL'ler kopyalanır; Windows sistem
    DLL'leri (KERNEL32, USER32 …) bilinçli olarak dışarıda bırakılır — onları
    paketlemek hem lisans hem kararlılık açısından yanlıştır.
 
 Kullanım:
     python packaging/windows/dll_kapanisi.py \
-        --mingw-bin C:/msys64/mingw64/bin \
+        --mingw-bin C:/msys64/ucrt64/bin \
         --cikti packaging/windows/dll
 """
 
@@ -66,7 +66,7 @@ REQUIRED_SEED_PREFIXES = (
 )
 
 # Windows'un Universal C çalışma zamanı (`ucrtbase.dll`, `api-ms-win-*.dll`): Windows
-# 10/11'in bileşenidir, uygulama klasöründeki kopyası kullanılmaz — mingw64/bin'de
+# 10/11'in bileşenidir, uygulama klasöründeki kopyası kullanılmaz — ucrt64/bin'de
 # bulunsa da kopyalanmaz. Desen `packaging/lisanslar/lisanslar.py::UCRT_DLL` ile aynıdır
 # (kapı testi eşitler); gerekçe ve Microsoft kaynağı oradadır.
 UCRT_RE = re.compile(r"^(api-ms-win-[a-z0-9-]+|ucrtbase)\.dll$", re.IGNORECASE)
@@ -108,11 +108,11 @@ def direct_dependencies(dll: Path) -> set[str]:
 
 
 def closure(seeds: Iterable[Path], mingw_bin: Path) -> set[Path]:
-    """Tohumlardan başlayarak mingw64/bin içindeki tüm bağımlılıkları toplar.
+    """Tohumlardan başlayarak ucrt64/bin içindeki tüm bağımlılıkları toplar.
 
-    Aday kümesi YALNIZ mingw64/bin'dir: bir bağımlılık adı PATH'te başka bir dizinde
+    Aday kümesi YALNIZ ucrt64/bin'dir: bir bağımlılık adı PATH'te başka bir dizinde
     (sistem, koşucunun JDK'sı …) çözülse bile oradan dosya alınmaz. Universal CRT adları
-    mingw64/bin'de bulunsa da alınmaz.
+    ucrt64/bin'de bulunsa da alınmaz.
     """
     # Büyük/küçük harf duyarsız arama (Windows dosya sistemi öyle davranır).
     available = {
@@ -127,7 +127,7 @@ def closure(seeds: Iterable[Path], mingw_bin: Path) -> set[Path]:
         found.add(dll)
         for name in direct_dependencies(dll):
             candidate = available.get(name.lower())
-            # Sistem DLL'leri (mingw64/bin dışında) bilinçli olarak atlanır.
+            # Sistem DLL'leri (ucrt64/bin dışında) bilinçli olarak atlanır.
             if candidate is not None and candidate not in found:
                 queue.append(candidate)
     return found
@@ -152,7 +152,7 @@ def missing_required(seeds: Iterable[Path]) -> list[str]:
 def build(mingw_bin: Path, output_dir: Path) -> int:
     """Kapanışı hesaplar ve DLL'leri çıktı dizinine kopyalar."""
     if not mingw_bin.is_dir():
-        sys.stderr.write(f"HATA: mingw64/bin dizini yok: {mingw_bin}\n")
+        sys.stderr.write(f"HATA: ucrt64/bin dizini yok: {mingw_bin}\n")
         return 2
 
     seeds = find_seeds(mingw_bin)
@@ -161,14 +161,14 @@ def build(mingw_bin: Path, output_dir: Path) -> int:
         sys.stderr.write(
             "HATA: zorunlu kütüphaneler bulunamadı: "
             + ", ".join(missing)
-            + "\nMSYS2'de `pacman -S mingw-w64-x86_64-pango mingw-w64-x86_64-fontconfig` çalıştırın.\n"
+            + "\nMSYS2'de `pacman -S mingw-w64-ucrt-x86_64-pango mingw-w64-ucrt-x86_64-fontconfig` çalıştırın.\n"
         )
         return 3
 
     if not tool_available("ntldd") and not tool_available("objdump"):
         sys.stderr.write(
             "HATA: ne `ntldd` ne `objdump` bulundu. MSYS2'de "
-            "`pacman -S mingw-w64-x86_64-ntldd-git` veya `pacman -S mingw-w64-x86_64-binutils`.\n"
+            "`pacman -S mingw-w64-ucrt-x86_64-ntldd` veya `pacman -S mingw-w64-ucrt-x86_64-binutils`.\n"
         )
         return 4
 
@@ -189,8 +189,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="WeasyPrint Windows DLL kapanışını üretir.")
     parser.add_argument(
         "--mingw-bin",
-        default="C:/msys64/mingw64/bin",
-        help="MSYS2 mingw64/bin dizini.",
+        default="C:/msys64/ucrt64/bin",
+        help="MSYS2 ucrt64/bin dizini.",
     )
     parser.add_argument(
         "--cikti",

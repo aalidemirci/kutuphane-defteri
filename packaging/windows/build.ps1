@@ -7,8 +7,8 @@
 
  Ön koşullar:
    * Python 3.12 (PATH'te)
-   * MSYS2 + `pacman -S mingw-w64-x86_64-pango mingw-w64-x86_64-fontconfig
-     mingw-w64-x86_64-ntldd-git`
+   * MSYS2 + `pacman -S mingw-w64-ucrt-x86_64-pango mingw-w64-ucrt-x86_64-fontconfig
+     mingw-w64-ucrt-x86_64-ntldd`
    * Inno Setup 6.3+ (`iscc.exe` PATH'te) — kurulum paketi için
    * `frontend/dist` derlenmiş olmalı (`npm run build`)
 
@@ -27,8 +27,8 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$MingwBin = "C:\msys64\mingw64\bin",
-    # Kullanilacak Python. Bos birakilirsa PATH'ten cozulur AMA mingw64\bin
+    [string]$MingwBin = "C:\msys64\ucrt64\bin",
+    # Kullanilacak Python. Bos birakilirsa PATH'ten cozulur AMA ucrt64\bin
     # altindakiler ELENIR: MSYS2'nin python.exe'si ayni dizinde durur, PATH'te
     # onde oldugunda gercek Python'u golgeler ve pip bulunamaz (ilk CI
     # kosusunda tam olarak bu oldu).
@@ -75,7 +75,7 @@ function Get-SistemPath {
 # Pencereli (GUI) bir uygulama `&` ile çağrıldığında PowerShell BEKLEMEZ ve
 # $LASTEXITCODE anlamsız olur. Paketlenmiş exe `console=False` ile derlendiği
 # için duman testleri MUTLAKA bu yardımcıdan geçmelidir. PATH her çağrıda
-# `Get-SistemPath`'tir (29.09.2026 doğrulama turu): koşucunun PATH'i (mingw64\bin,
+# `Get-SistemPath`'tir (29.09.2026 doğrulama turu): koşucunun PATH'i (ucrt64\bin,
 # Python, JDK) paketten eksik bir DLL'i gizlemesin.
 function Invoke-Uygulama([string]$Yol, [string[]]$Argumanlar, [hashtable]$Ortam = @{}) {
     $tumOrtam = @{ "PATH" = (Get-SistemPath) }
@@ -104,7 +104,7 @@ if (-not $PythonExe) {
         Where-Object { $_.Source -and -not $_.Source.StartsWith($mingwTam, "OrdinalIgnoreCase") } |
         Select-Object -First 1 -ExpandProperty Source
 }
-if (-not $PythonExe) { throw "Python bulunamadı (mingw64 dışında bir python.exe gerekli)." }
+if (-not $PythonExe) { throw "Python bulunamadı (MSYS2 dışında bir python.exe gerekli)." }
 & $PythonExe -c "import sys" | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "Python çalıştırılamadı: $PythonExe" }
 Write-Host "    python: $PythonExe"
@@ -181,7 +181,7 @@ $env:KD_DLL_DIR = $DllDir
 # PATH'te arar ve Microsoft çalışma zamanı adlarını (`_win_includes`) nerede bulursa oradan
 # pakete alır. Koşucunun PATH'i yabancı kopyalarla doludur: 29.09.2026 CI koşusunda
 # Temurin JDK'nın `bin`'indeki Universal CRT (ucrtbase.dll + 42 api-ms-win-*.dll) pakete
-# girdi. PyInstaller yalnız Windows sistem dizinleri, sanal ortam ve MSYS2 mingw64\bin
+# girdi. PyInstaller yalnız Windows sistem dizinleri, sanal ortam ve MSYS2 ucrt64\bin
 # (hooks-contrib `hook-weasyprint` fontconfig'i orada arar) ile koşar. Spec UCRT'yi
 # ayrıca ayıklar (`ucrt_suz`); lisans denetimi sahibi bilinmeyen dosyada durur.
 $EskiPath = $env:PATH
@@ -222,7 +222,7 @@ if ($LASTEXITCODE -ne 0) { throw "Lisans denetimi başarısız." }
 # Statik DLL kapanışı (29.09.2026 doğrulama turu): paketteki her PE dosyasının (exe, dll,
 # pyd) içe aktardığı her DLL (gecikmeli dahil) ya pakette ya da Windows 10/11'in
 # bileşenidir. Dosyalar üzerinden, çalışma anından bağımsız sınanır: koşucunun PATH'indeki
-# kopyalar (mingw64\bin, JDK …) eksik bir DLL'i gizleyemez; Universal CRT'nin (pakette yok)
+# kopyalar (ucrt64\bin, JDK …) eksik bir DLL'i gizleyemez; Universal CRT'nin (pakette yok)
 # işletim sisteminden geldiği kararı da burada kilitlenir.
 Write-Adim "paketin statik DLL kapanışı"
 & $PythonExe (Join-Path $Repo "packaging\windows\paket_kapanisi.py") $AppDir
@@ -241,7 +241,7 @@ if ($LASTEXITCODE -ne 0) { throw "Paket kişisel veri denetimi başarısız." }
 
 # --- 5. Duman testleri ------------------------------------------------------
 # Duman testleri kullanıcının makinesindeki gibi Windows'un varsayılan sistem PATH'iyle
-# koşar (`Invoke-Uygulama`): koşucunun PATH'indeki mingw64\bin, Python ve JDK kopyaları
+# koşar (`Invoke-Uygulama`): koşucunun PATH'indeki ucrt64\bin, Python ve JDK kopyaları
 # paketten eksik bir DLL'i gizlemesin (dondurulmuş `ctypes.util.find_library` PATH'e bakar).
 # pystray kaynağı pakette mi (LGPLv3 — spec `module_collection_mode`)? Lisans
 # denetimi de arar; burada ikinci sigorta: bağımlılık dumanı pystray'i bu
