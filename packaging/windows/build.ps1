@@ -268,6 +268,28 @@ if ($kod -ne 0) {
 }
 if (-not (Test-Path $pdf)) { throw "PDF üretilmedi: $pdf" }
 
+# Derleme çıktısının yolu ASCII'dir; sahada kurulum klasörü ya da Windows kullanıcı
+# adı Türkçe harf taşıyabilir. UCRT64 fontconfig'i o yolu açamaz ve Pango süreci
+# kapatır (30.12.2026, kardeş uygulamada saha çöküşü; karşılığı rthook_kd.py). İkinci koşuda
+# veri klasörü de Türkçe harflidir. BU ADIM KALDIRILMAZ.
+Write-Adim "duman testi: --pdf-duman (Türkçe harfli kurulum klasörü)"
+$turkceGecici = Join-Path ([System.IO.Path]::GetTempPath()) ("kd-tr-" + [Guid]::NewGuid().ToString("N"))
+try {
+    $turkceKok = Join-Path $turkceGecici "Kütüphane Defteri"
+    New-Item -ItemType Directory -Force -Path $turkceGecici | Out-Null
+    Copy-Item -Recurse -Path $AppDir -Destination $turkceKok
+    $turkceExe = Join-Path $turkceKok (Split-Path $AppExe -Leaf)
+    $turkcePdf = Join-Path $turkceGecici "pdf-duman.pdf"
+    foreach ($veri in @($turkceGecici, (Join-Path $turkceGecici "Işık Öğretmen"))) {
+        $kod = Invoke-Uygulama $turkceExe @("--pdf-duman", $turkcePdf) @{ "KD_APP_HOME" = $veri }
+        if ($kod -ne 0) {
+            throw "Türkçe harfli klasörde PDF duman testi BAŞARISIZ (çıkış $kod; veri: $veri)."
+        }
+    }
+} finally {
+    Remove-Item -Recurse -Force $turkceGecici -ErrorAction SilentlyContinue
+}
+
 Write-Adim "duman testi: --autotest"
 $gecici = Join-Path ([System.IO.Path]::GetTempPath()) ("kd-" + [Guid]::NewGuid().ToString("N"))
 $kod = Invoke-Uygulama $AppExe @("--autotest") @{ "KD_APP_HOME" = $gecici }
