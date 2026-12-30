@@ -192,7 +192,7 @@ kapanınca silinmez, "Kapanan" bölümüne tarihle taşınır.
   ISBN'i görebilir ve dönen künyeyi değiştirebilir (künye zehirlenmesi); (2) tek ISBN
   için **yüzlerce mükerrer kayıt** dönebiliyor (ölçülen en yüksek değer 123), kayıt
   seçimi programın sorumluluğundadır; (3) MEB ağında standart dışı 210 portunun ve düz
-  HTTP'nin açık olup olmadığı **doğrulanamadı** (Yönerge 11/22 önceliği 21/80/443'e
+  HTTP'nin açık olup olmadığı **doğrulanamadı** (BSG Yönergesi 11/22 önceliği 21/80/443'e
   verir). Azaltma: özellik varsayılan KAPALI ve fail-open · gelen künye ön izleme +
   onay olmadan hiçbir alana yazılmaz · yerel önbellek · bulunamayan ISBN için Open
   Library yedeği · toplu indirme ve yeniden dağıtım YAPILMAZ, yalnız tek tek sorgu ·
@@ -259,7 +259,7 @@ kapanınca silinmez, "Kapanan" bölümüne tarihle taşınır.
   arşiv dosyasını) ve eski parolayı ya da eski anahtarı birlikte ele geçiren kişi DEK'i
   elde eder; bununla devirden SONRA alınan yedekleri de açar, bu bilgisayarın veri
   klasörüne erişebiliyorsa güncel veriyi de. Görev devri bu yüzden görevi devredenin bu
-  bilgisayara (masa hesabının parolası değişir — E18 teslim listesi; Yönerge 6/4 "erişim
+  bilgisayara (masa hesabının parolası değişir — E18 teslim listesi; BSG Yönergesi 6/4 "erişim
   hakları kaldırılır") ve yedeklere erişimi kesildiğinde anlam taşır. Kapatma yolu DEK
   döndürme ya da DEK'ten bağımsız yedek anahtarıdır (TB17). **Karar:** kalan risk olarak
   KABUL EDİLDİ (27.09.2026 kullanıcı kararı, tasarım §14.1 F11 ekleri KB-2 — seçenek (a), karar

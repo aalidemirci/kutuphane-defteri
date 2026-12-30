@@ -170,8 +170,8 @@ programın ne kabul edeceğini söyler.
 
 - **Ne yazılır:** Yalnız kaynak türü "Süreli yayın" olan satırda kullanılır.
   Dergi ya da gazete sayıları ciltletilip tek cilt olarak duruyorsa "Evet"
-  yazın. Ciltletilmemiş süreli yayın taşınır kaydına alınmaz (Taşınır Mal
-  Yönetmeliği Md. 15/4).
+  yazın. Ciltletilmemiş süreli yayın taşınır kaydına alınmaz
+  (Taşınır Mal Yönetmeliği md. 15/4).
 - **Boşsa:** "Hayır" sayılır.
 - **Örnek:** Evet
 

@@ -80,8 +80,8 @@ Sütunlar, dosyadaki sırayla:
 | 25 | Komisyon Kararı Tarihi | Tarih (gg.aa.yyyy) | Edinim bir Seçim ve Ayıklama Komisyonu kararına bağlıysa kararın tarihi (bağışta zorunlu — Okul Kütüphaneleri Yönetmeliği Md. 10/3). Geri yüklemede karar bağışta “Bağış değerlendirme”, öbür yollarda “Kaynak seçimi” türüyle kurulur. |
 | 26 | Komisyon Kararı Sayısı | Serbest metin | Aynı kararın sayısı. |
 | 27 | Kayıttan Çıkış Tarihi | Tarih (gg.aa.yyyy) | Kayıttan düşülmüş ya da devredilmiş nüshada harcama yetkilisinin onay tarihi. |
-| 28 | Piyasada Mevcudu Yok | Evet / Hayır | Ödünç verilmez (Md. 16/1-b). |
-| 29 | El Yazması / Nadir Eser | Evet / Hayır | Nüshanın el yazması ya da nadir eser işareti (Md. 12/2). |
+| 28 | Piyasada Mevcudu Yok | Evet / Hayır | Ödünç verilmez (Okul Kütüphaneleri Yönetmeliği Md. 16/1-b). |
+| 29 | El Yazması / Nadir Eser | Evet / Hayır | Nüshanın el yazması ya da nadir eser işareti (Okul Kütüphaneleri Yönetmeliği Md. 12/2). |
 | 30 | Sınıflama Kaynağı | Katalogdan bulundu / Tahmini / Elle girildi | Sınıflama kodunun nereden geldiği. |
 | 31 | Yer Numarası | Serbest metin | Sırt etiketindeki yer numarası. |
 | 32 | Eser Bölümü | Serbest metin | Eserin kendi bölümü (“Bölüm” nüshanın bölümüdür). |
