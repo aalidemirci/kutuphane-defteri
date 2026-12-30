@@ -1872,7 +1872,7 @@ def _mtree_yolu(ham: str) -> str:
 def mtree_ozetleri(yol: Path) -> dict[str, str]:
     """pacman `mtree` (gzip'li metin) → {köke göreli yol (küçük harf): sha256}.
 
-    Satır biçimi: `./mingw64/etc/fonts/fonts.conf time=… size=… sha256digest=…`. Dizin ve
+    Satır biçimi: `./ucrt64/etc/fonts/fonts.conf time=… size=… sha256digest=…`. Dizin ve
     bağlantı satırlarında özet yoktur; onlar sözlüğe girmez. Okunamazsa boş sözlük.
     """
     try:
@@ -1891,34 +1891,28 @@ def mtree_ozetleri(yol: Path) -> dict[str, str]:
     return ozetler
 
 
+_GCC_ISTISNASI = (
+    "GCC çalışma anı kitaplıkları GCC Runtime Library Exception 3.1 ile dağıtılır "
+    "(istisna ayrı %LICENSE% satırında yazılabilir)"
+)
+
 #: Lisans alanı yalnız GPL görünen ama pakete giren DLL'leri GPL OLMAYAN MSYS2 paketleri:
 #: paket adı → (izinli DLL'ler, gerekçe). İzin DLL düzeyindedir: aynı paketten başka bir
 #: dosya pakete girerse derleme yine durur. pacman'ın %LICENSE% dizisi bileşenlerin
 #: lisanslarını ayrı satırlarda sayar; denetim bunları temkinle "AND" ile birleştirir.
 MSYS2_GPL_IZINLERI: dict[str, tuple[frozenset[str], str]] = {
-    "mingw-w64-x86_64-gcc-libs": (
-        frozenset(
-            {
-                "libgcc_s_seh-1.dll",
-                "libstdc++-6.dll",
-                "libgomp-1.dll",
-                "libquadmath-0.dll",
-                "libatomic-1.dll",
-            }
-        ),
-        "GCC çalışma anı kitaplıkları GCC Runtime Library Exception 3.1 ile dağıtılır "
-        "(istisna ayrı %LICENSE% satırında yazılabilir)",
-    ),
-    "mingw-w64-x86_64-gettext-runtime": (
+    # UCRT64'te GCC çalışma anı kitaplıkları ayrı paketlerdedir (`gcc-libs` yalnız üst pakettir).
+    "mingw-w64-ucrt-x86_64-libgcc": (frozenset({"libgcc_s_seh-1.dll"}), _GCC_ISTISNASI),
+    "mingw-w64-ucrt-x86_64-libstdc++": (frozenset({"libstdc++-6.dll"}), _GCC_ISTISNASI),
+    "mingw-w64-ucrt-x86_64-libgomp": (frozenset({"libgomp-1.dll"}), _GCC_ISTISNASI),
+    "mingw-w64-ucrt-x86_64-libquadmath": (frozenset({"libquadmath-0.dll"}), _GCC_ISTISNASI),
+    "mingw-w64-ucrt-x86_64-libatomic": (frozenset({"libatomic-1.dll"}), _GCC_ISTISNASI),
+    "mingw-w64-ucrt-x86_64-gettext-runtime": (
         frozenset({"libintl-8.dll", "libasprintf-0.dll"}),
         "libintl ve libasprintf LGPL-2.1-or-later'dır; paketin GPL-3.0 kısmı araçlardır "
         "(msgfmt …) ve pakete girmez",
     ),
-    "mingw-w64-x86_64-gettext": (
-        frozenset({"libintl-8.dll", "libasprintf-0.dll"}),
-        "eski bölünmemiş paket: libintl ve libasprintf LGPL-2.1-or-later'dır",
-    ),
-    "mingw-w64-x86_64-libiconv": (
+    "mingw-w64-ucrt-x86_64-libiconv": (
         frozenset({"libiconv-2.dll", "libcharset-1.dll"}),
         "libiconv ve libcharset LGPL-2.1-or-later'dır; GPL-3.0 kısmı `iconv` aracıdır ve "
         "pakete girmez",
@@ -1982,7 +1976,7 @@ def msys2_veritabani(kok: Path) -> dict[str, YerelPaket]:
     Sahiplik YALNIZ %FILES%'teki tam yoldur (dizin satırları hariç) — önek ya da desen
     kuralı yoktur. İlk sürüm yalnız `.dll` yollarını tutuyordu: PyInstaller'ın WeasyPrint
     kancası (hooks-contrib `hook-weasyprint`) Windows'ta `libfontconfig-1.dll`'i PATH'te
-    bulup yanındaki `../etc/fonts` ağacını pakete koyar ve bu dosyalar mingw-w64-x86_64-
+    bulup yanındaki `../etc/fonts` ağacını pakete koyar ve bu dosyalar mingw-w64-ucrt-x86_64-
     fontconfig'in %FILES% kaydında olduğu hâlde "sahipsiz" sayılıyordu (29.09.2026 CI
     koşusu, 25 dosya). DLL olmayan dosyada içerik de `mtree` özetiyle doğrulanır
     (`paketi_denetle`).
@@ -2000,7 +1994,7 @@ def msys2_veritabani(kok: Path) -> dict[str, YerelPaket]:
         )
         ad = desc.get("NAME", [paket_dizini.name])[0]
         surum = desc.get("VERSION", [""])[0]
-        taban = desc.get("BASE", [re.sub(r"^mingw-w64-x86_64-", "mingw-w64-", ad)])[0]
+        taban = desc.get("BASE", [re.sub(r"^mingw-w64-ucrt-x86_64-", "mingw-w64-", ad)])[0]
         dosya_listesi = files.get("FILES", [])
         paket = YerelPaket(
             ad=ad,
@@ -2184,7 +2178,7 @@ def paketi_denetle(
             sonuc.python[normal_ad(dagitim)] = (dagitim, surum)
             continue
         if dll_n and _altinda_mi(yol, dll_n):
-            paket = (msys2 or {}).get(f"mingw64/bin/{ad}".lower())
+            paket = (msys2 or {}).get(f"ucrt64/bin/{ad}".lower())
             if paket is None:
                 sonuc.hatalar.append(f"MSYS2 sahibi bulunamayan DLL: {ad}")
             else:
@@ -2192,7 +2186,7 @@ def paketi_denetle(
             continue
         if msys2_n and msys2_kok is not None and _altinda_mi(yol, msys2_n):
             # DLL kapanışı dışından, MSYS2 ağacından doğrudan toplanan dosya: PATH'teki
-            # mingw64\bin'den çözülen DLL ya da hooks-contrib `hook-weasyprint`'in
+            # ucrt64\bin'den çözülen DLL ya da hooks-contrib `hook-weasyprint`'in
             # `libfontconfig-1.dll`'in yanından aldığı `etc/fonts` ağacı. Sahibi pacman'ın
             # %FILES% kaydındaki TAM yoldur; DLL dışı dosyada içerik `mtree` özetiyle doğrulanır.
             goreli_msys2 = os.path.relpath(

@@ -1,6 +1,6 @@
 """Windows paketinin STATİK DLL kapanışı (`packaging/windows/paket_kapanisi.py`).
 
-29.09.2026 doğrulama turu: duman testleri koşucunun PATH'iyle koşuyordu (mingw64\\bin,
+29.09.2026 doğrulama turu: duman testleri koşucunun PATH'iyle koşuyordu (ucrt64\\bin,
 Python, JDK); paketten eksik bir WeasyPrint DLL'i `find_library` üzerinden oradan bulunabilir,
 test yeşil kalırdı. Kapanış artık dosyalar üzerinden, çalışma anından bağımsız sınanır ve
 Universal CRT kararı (pakette yok; Windows 10/11'in bileşeni) dosya düzeyinde kilitlenir.
@@ -215,7 +215,7 @@ def test_build_ps1_kapanisi_pyinstallerdan_sonra_duman_testlerinden_once_sinar()
 
 
 def test_duman_testleri_windowsun_sistem_pathiyle_kosar() -> None:
-    """Koşucunun PATH'i (mingw64\\bin, Python, JDK) paketten eksik bir DLL'i gizlemesin:
+    """Koşucunun PATH'i (ucrt64\\bin, Python, JDK) paketten eksik bir DLL'i gizlemesin:
     `Invoke-Uygulama` her çağrıda PATH'i Windows'un varsayılan sistem PATH'ine çevirir ve
     sonra geri yükler."""
     ps1 = BUILD_PS1.read_text(encoding="utf-8-sig").replace("\r\n", "\n")

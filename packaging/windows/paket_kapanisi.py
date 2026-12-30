@@ -8,7 +8,7 @@ Neden gerekli? (29.09.2026 doğrulama turu)
 Duman testleri (`--bagimlilik-duman`, `--pdf-duman`, `--autotest`) paketin ÇALIŞTIĞINI
 gösterir, ama koşucunun PATH'i açıktaysa bir DLL'in PAKETTE olduğunu kanıtlamaz: WeasyPrint
 kütüphaneyi adıyla yükleyemeyince cffi `ctypes.util.find_library`'ye düşer, PyInstaller'ın
-dondurulmuş sürümü de `sys._MEIPASS` + PATH'e bakar; koşucudaki mingw64\\bin kopyası eksik
+dondurulmuş sürümü de `sys._MEIPASS` + PATH'e bakar; koşucudaki ucrt64\\bin kopyası eksik
 bir DLL'i gizler. Bu betik çalışma anından bağımsızdır: paketteki her `.exe`, `.dll` ve
 `.pyd` dosyasının içe aktarma tablosunu (gecikmeli içe aktarma dahil) okur ve her adın
 

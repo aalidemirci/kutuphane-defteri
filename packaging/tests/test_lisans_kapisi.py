@@ -1038,7 +1038,7 @@ def _sahte_msys2(kok: Path) -> None:
         dizin.mkdir(parents=True)
         (dizin / "desc").write_text(
             f"%NAME%\n{ad}\n\n%VERSION%\n{surum}\n\n%BASE%\n"
-            f"{ad.replace('x86_64-', '')}\n\n%LICENSE%\n{lisans}\n\n",
+            f"{ad.replace('ucrt-x86_64-', '')}\n\n%LICENSE%\n{lisans}\n\n",
             encoding="utf-8",
         )
         (dizin / "files").write_text("%FILES%\n" + "\n".join(dosyalar) + "\n", encoding="utf-8")
@@ -1048,24 +1048,24 @@ def _sahte_msys2(kok: Path) -> None:
                 (kok / dosya).write_text("lisans", encoding="utf-8")
 
     paket(
-        "mingw-w64-x86_64-pango",
+        "mingw-w64-ucrt-x86_64-pango",
         "1.54.0-1",
         "spdx:LGPL-2.1-or-later",
         [
-            "mingw64/",
-            "mingw64/bin/libpango-1.0-0.dll",
-            "mingw64/share/licenses/pango/COPYING",
+            "ucrt64/",
+            "ucrt64/bin/libpango-1.0-0.dll",
+            "ucrt64/share/licenses/pango/COPYING",
         ],
     )
-    paket("mingw-w64-x86_64-lisanssiz", "1-1", "custom", ["mingw64/bin/libsahipsiz-1.dll"])
+    paket("mingw-w64-ucrt-x86_64-lisanssiz", "1-1", "custom", ["ucrt64/bin/libsahipsiz-1.dll"])
 
 
 def test_msys2_veritabani_dll_sahibini_lisansini_ve_kaynagini_verir(tmp_path: Path) -> None:
     _sahte_msys2(tmp_path)
     vt = L.msys2_veritabani(tmp_path)
-    pango = vt["mingw64/bin/libpango-1.0-0.dll"]
+    pango = vt["ucrt64/bin/libpango-1.0-0.dll"]
     assert (pango.ad, pango.surum, pango.lisans) == (
-        "mingw-w64-x86_64-pango",
+        "mingw-w64-ucrt-x86_64-pango",
         "1.54.0-1",
         "LGPL-2.1-or-later",
     )
@@ -1086,26 +1086,26 @@ def test_msys2_dll_denetimi(tmp_path: Path) -> None:
         dll_dizini=dll,
         msys2=L.msys2_veritabani(kok),
     )
-    assert set(sonuc.yerel) == {"mingw-w64-x86_64-pango", "mingw-w64-x86_64-lisanssiz"}
+    assert set(sonuc.yerel) == {"mingw-w64-ucrt-x86_64-pango", "mingw-w64-ucrt-x86_64-lisanssiz"}
     assert sorted(sonuc.hatalar) == [
         "MSYS2 sahibi bulunamayan DLL: libyok.dll",
-        "mingw-w64-x86_64-lisanssiz: lisans/telif dosyası bulunamadı",
+        "mingw-w64-ucrt-x86_64-lisanssiz: lisans/telif dosyası bulunamadı",
     ]
 
 
 def test_msys2_agacindan_dogrudan_toplanan_dll_de_sahiplenilir(tmp_path: Path) -> None:
-    """build.ps1 mingw64\\bin'i PATH'e ekler; PyInstaller bir DLL'i kapanış dizini yerine
+    """build.ps1 ucrt64\\bin'i PATH'e ekler; PyInstaller bir DLL'i kapanış dizini yerine
     doğrudan MSYS2 ağacından toplarsa sahibi yine pacman veritabanından bulunur."""
     kok = tmp_path / "msys64"
     _sahte_msys2(kok)
     sonuc = _denetle(
         tmp_path,
-        [str(kok / "mingw64" / "bin" / "libpango-1.0-0.dll"), str(kok / "usr" / "bin" / "x.dll")],
+        [str(kok / "ucrt64" / "bin" / "libpango-1.0-0.dll"), str(kok / "usr" / "bin" / "x.dll")],
         platform="windows",
         msys2=L.msys2_veritabani(kok),
         msys2_kok=kok,
     )
-    assert set(sonuc.yerel) == {"mingw-w64-x86_64-pango"}
+    assert set(sonuc.yerel) == {"mingw-w64-ucrt-x86_64-pango"}
     assert len(sonuc.hatalar) == 1 and "MSYS2 sahibi bulunamayan dosya" in sonuc.hatalar[0]
 
 
@@ -1115,29 +1115,29 @@ def test_msys2_veritabani_yoksa_durur(tmp_path: Path) -> None:
 
 
 def _sahte_fontconfig(kok: Path) -> dict[str, bytes]:
-    """mingw-w64-x86_64-fontconfig 2.18.2-1'in yerel veritabanı kaydının biçimi (desc,
+    """mingw-w64-ucrt-x86_64-fontconfig 2.18.2-1'in yerel veritabanı kaydının biçimi (desc,
     files, gzip'li mtree — sha256 özetleriyle); conf.d dosyaları pakette DÜZ dosyadır."""
     import gzip
     import hashlib
 
     icerikler = {
-        "mingw64/bin/libfontconfig-1.dll": b"MZ-dll",
-        "mingw64/etc/fonts/fonts.conf": b"<fontconfig/>\n",
-        "mingw64/etc/fonts/conf.d/10-hinting-slight.conf": b"<fontconfig>slight</fontconfig>\n",
-        "mingw64/etc/fonts/conf.d/README": b"conf.d README\n",
-        "mingw64/share/fontconfig/conf.avail/10-hinting-slight.conf": (
+        "ucrt64/bin/libfontconfig-1.dll": b"MZ-dll",
+        "ucrt64/etc/fonts/fonts.conf": b"<fontconfig/>\n",
+        "ucrt64/etc/fonts/conf.d/10-hinting-slight.conf": b"<fontconfig>slight</fontconfig>\n",
+        "ucrt64/etc/fonts/conf.d/README": b"conf.d README\n",
+        "ucrt64/share/fontconfig/conf.avail/10-hinting-slight.conf": (
             b"<fontconfig>slight</fontconfig>\n"
         ),
-        "mingw64/share/licenses/fontconfig/COPYING": b"fontconfig lisansi\n",
+        "ucrt64/share/licenses/fontconfig/COPYING": b"fontconfig lisansi\n",
     }
-    dizin = kok / "var" / "lib" / "pacman" / "local" / "mingw-w64-x86_64-fontconfig-2.18.2-1"
+    dizin = kok / "var" / "lib" / "pacman" / "local" / "mingw-w64-ucrt-x86_64-fontconfig-2.18.2-1"
     dizin.mkdir(parents=True)
     (dizin / "desc").write_text(
-        "%NAME%\nmingw-w64-x86_64-fontconfig\n\n%VERSION%\n2.18.2-1\n\n%BASE%\n"
+        "%NAME%\nmingw-w64-ucrt-x86_64-fontconfig\n\n%VERSION%\n2.18.2-1\n\n%BASE%\n"
         "mingw-w64-fontconfig\n\n%LICENSE%\ncustom\n\n",
         encoding="utf-8",
     )
-    dizinler = ["mingw64/", "mingw64/etc/", "mingw64/etc/fonts/", "mingw64/etc/fonts/conf.d/"]
+    dizinler = ["ucrt64/", "ucrt64/etc/", "ucrt64/etc/fonts/", "ucrt64/etc/fonts/conf.d/"]
     (dizin / "files").write_text(
         "%FILES%\n" + "\n".join(dizinler + sorted(icerikler)) + "\n", encoding="utf-8"
     )
@@ -1157,17 +1157,17 @@ def test_msys2_veritabani_dll_disi_dosyalari_tam_yolla_ve_ozetle_tutar(tmp_path:
     kok = tmp_path / "msys64"
     _sahte_fontconfig(kok)
     vt = L.msys2_veritabani(kok)
-    paket = vt["mingw64/etc/fonts/conf.d/10-hinting-slight.conf"]
-    assert paket.ad == "mingw-w64-x86_64-fontconfig"
-    assert vt["mingw64/etc/fonts/fonts.conf"] is paket
-    assert vt["mingw64/bin/libfontconfig-1.dll"] is paket
+    paket = vt["ucrt64/etc/fonts/conf.d/10-hinting-slight.conf"]
+    assert paket.ad == "mingw-w64-ucrt-x86_64-fontconfig"
+    assert vt["ucrt64/etc/fonts/fonts.conf"] is paket
+    assert vt["ucrt64/bin/libfontconfig-1.dll"] is paket
     # Dizin satırları sahiplik vermez (önek kuralı YOK).
-    assert "mingw64/etc/fonts/" not in vt and "mingw64/etc/fonts" not in vt
-    assert paket.ozet("mingw64/etc/fonts/conf.d/README") is not None
-    assert paket.ozet("MINGW64/ETC/FONTS/CONF.D/README") == paket.ozet(
-        "mingw64/etc/fonts/conf.d/README"
+    assert "ucrt64/etc/fonts/" not in vt and "ucrt64/etc/fonts" not in vt
+    assert paket.ozet("ucrt64/etc/fonts/conf.d/README") is not None
+    assert paket.ozet("UCRT64/ETC/FONTS/CONF.D/README") == paket.ozet(
+        "ucrt64/etc/fonts/conf.d/README"
     )
-    assert paket.ozet("mingw64/etc/fonts") is None  # dizin satırında özet yok
+    assert paket.ozet("ucrt64/etc/fonts") is None  # dizin satırında özet yok
 
 
 def test_hook_weasyprint_etc_fonts_agaci_fontconfig_paketine_dar_sahiplenilir(
@@ -1175,15 +1175,15 @@ def test_hook_weasyprint_etc_fonts_agaci_fontconfig_paketine_dar_sahiplenilir(
 ) -> None:
     """29.09.2026 CI koşusu: hooks-contrib `hook-weasyprint`, PATH'te bulduğu
     `libfontconfig-1.dll`'in yanındaki `../etc/fonts` ağacını pakete koyar. Dosyalar
-    mingw-w64-x86_64-fontconfig'in %FILES% kaydındadır; sahiplik yalnız TAM yol +
+    mingw-w64-ucrt-x86_64-fontconfig'in %FILES% kaydındadır; sahiplik yalnız TAM yol +
     pacman'ın `mtree` özeti tutarsa verilir."""
     kok = tmp_path / "msys64"
     _sahte_fontconfig(kok)
-    fonts = kok / "mingw64" / "etc" / "fonts"
+    fonts = kok / "ucrt64" / "etc" / "fonts"
     kayitsiz = fonts / "conf.d" / "99-yerel.conf"  # pakette yok (kullanıcı ekledi)
     kayitsiz.write_bytes(b"<fontconfig/>\n")
     kaynaklar = [
-        str(kok / "mingw64" / "bin" / "libfontconfig-1.dll"),
+        str(kok / "ucrt64" / "bin" / "libfontconfig-1.dll"),
         str(fonts / "fonts.conf"),
         str(fonts / "conf.d" / "10-hinting-slight.conf"),
         str(fonts / "conf.d" / "README"),
@@ -1197,12 +1197,12 @@ def test_hook_weasyprint_etc_fonts_agaci_fontconfig_paketine_dar_sahiplenilir(
         msys2_kok=kok,
     )
     assert sonuc.hatalar == [f"MSYS2 sahibi bulunamayan dosya: {kayitsiz}"]
-    paket = sonuc.yerel["mingw-w64-x86_64-fontconfig"]
+    paket = sonuc.yerel["mingw-w64-ucrt-x86_64-fontconfig"]
     assert paket.dosyalar == {
         "libfontconfig-1.dll",
-        "mingw64/etc/fonts/fonts.conf",
-        "mingw64/etc/fonts/conf.d/10-hinting-slight.conf",
-        "mingw64/etc/fonts/conf.d/README",
+        "ucrt64/etc/fonts/fonts.conf",
+        "ucrt64/etc/fonts/conf.d/10-hinting-slight.conf",
+        "ucrt64/etc/fonts/conf.d/README",
     }
     # Yerelde değiştirilmiş yapılandırma dosyası paketin kurduğu dosya sayılmaz.
     (fonts / "fonts.conf").write_bytes(b"<fontconfig><dir>C:/Windows/Fonts</dir></fontconfig>\n")
@@ -1220,13 +1220,19 @@ def test_msys2_mtree_ozeti_yoksa_dll_disi_dosya_sahiplenilmez(tmp_path: Path) ->
     kok = tmp_path / "msys64"
     _sahte_fontconfig(kok)
     (
-        kok / "var" / "lib" / "pacman" / "local" / "mingw-w64-x86_64-fontconfig-2.18.2-1" / "mtree"
+        kok
+        / "var"
+        / "lib"
+        / "pacman"
+        / "local"
+        / "mingw-w64-ucrt-x86_64-fontconfig-2.18.2-1"
+        / "mtree"
     ).unlink()
     sonuc = _denetle(
         tmp_path,
         [
-            str(kok / "mingw64" / "etc" / "fonts" / "fonts.conf"),
-            str(kok / "mingw64" / "bin" / "libfontconfig-1.dll"),  # DLL: yol yeter (önceki kural)
+            str(kok / "ucrt64" / "etc" / "fonts" / "fonts.conf"),
+            str(kok / "ucrt64" / "bin" / "libfontconfig-1.dll"),  # DLL: yol yeter (önceki kural)
         ],
         platform="windows",
         msys2=L.msys2_veritabani(kok),
@@ -1244,7 +1250,7 @@ def test_fontconfig_yerlestir_msys2_agacini_ayiklar_proje_dosyasini_ekler() -> N
     lisans denetiminden SONRA eziyordu: `paket-icerigi.txt` pakette olmayan MSYS2 dosyasını
     fontconfig paketinin dosyası diye yazıyordu."""
     toc = [
-        ("etc\\fonts\\fonts.conf", "D:/msys64/mingw64/etc/fonts/fonts.conf", "DATA"),
+        ("etc\\fonts\\fonts.conf", "D:/msys64/ucrt64/etc/fonts/fonts.conf", "DATA"),
         ("etc/fonts/conf.d/10-hinting-slight.conf", "D:/msys64/x.conf", "DATA"),
         ("etc/fonts/conf.d/README", "D:/msys64/README", "DATA"),
         ("fonts/DejaVuSans.ttf", "/repo/packaging/fontlar/DejaVuSans.ttf", "DATA"),
@@ -1419,12 +1425,12 @@ def _dll_kapanisi() -> Any:
 def test_dll_kapanisi_yalniz_mingw_binden_alir_ucrt_almaz(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Bağımlılık adı mingw64/bin'de yoksa (sistem ya da PATH'teki başka bir dizin)
-    kopyalanmaz; UCRT adı mingw64/bin'de olsa da kopyalanmaz."""
+    """Bağımlılık adı ucrt64/bin'de yoksa (sistem ya da PATH'teki başka bir dizin)
+    kopyalanmaz; UCRT adı ucrt64/bin'de olsa da kopyalanmaz."""
     dk = _dll_kapanisi()
     assert dk.UCRT_RE.pattern == L.UCRT_DLL.pattern
     assert dk.UCRT_RE.flags == L.UCRT_DLL.flags
-    mingw = tmp_path / "mingw64" / "bin"
+    mingw = tmp_path / "ucrt64" / "bin"
     mingw.mkdir(parents=True)
     for ad in ("libpango-1.0-0.dll", "libglib-2.0-0.dll", "ucrtbase.dll"):
         (mingw / ad).write_bytes(b"x")
@@ -1733,9 +1739,9 @@ def _msys2_paketi(ad: str, lisans_satirlari: tuple[str, ...], dosyalar: set[str]
 
 def test_msys2_paketinin_spdx_lisansi_degerlendirilir() -> None:
     """F12 düzeltme turu: %LICENSE% okunuyordu ama değerlendirilmiyordu."""
-    gpl = _msys2_paketi("mingw-w64-x86_64-gplkit", ("spdx:GPL-3.0-or-later",), {"libgk-1.dll"})
+    gpl = _msys2_paketi("mingw-w64-ucrt-x86_64-gplkit", ("spdx:GPL-3.0-or-later",), {"libgk-1.dll"})
     hata, uyari = L.msys2_lisans_denetimi(gpl)
-    assert hata and "mingw-w64-x86_64-gplkit" in hata and uyari is None
+    assert hata and "mingw-w64-ucrt-x86_64-gplkit" in hata and uyari is None
     # Eski (SPDX önekisiz) adla da yakalanır.
     assert L.msys2_lisans_denetimi(_msys2_paketi("x", ("GPL3",), {"a.dll"}))[0]
     # LGPL, istisnalı GPL ve seçenekli ifadeler geçer.
@@ -1754,29 +1760,39 @@ def test_msys2_paketinin_spdx_lisansi_degerlendirilir() -> None:
 def test_msys2_gpl_izni_dll_duzeyindedir() -> None:
     """libiconv'un GPL kısmı `iconv` aracıdır: libiconv-2.dll geçer, başka dosya geçmez."""
     satirlar = ("spdx:LGPL-2.1-or-later", "spdx:GPL-3.0-or-later")
-    iconv = _msys2_paketi("mingw-w64-x86_64-libiconv", satirlar, {"libiconv-2.dll"})
+    iconv = _msys2_paketi("mingw-w64-ucrt-x86_64-libiconv", satirlar, {"libiconv-2.dll"})
     assert L.msys2_lisans_denetimi(iconv) == (None, None)
     iconv.dosyalar.add("iconv.exe")
     assert L.msys2_lisans_denetimi(iconv)[0]
     for ad, (dll_ler, gerekce) in L.MSYS2_GPL_IZINLERI.items():
-        assert ad.startswith("mingw-w64-x86_64-") and dll_ler and len(gerekce) > 20, ad
+        assert ad.startswith("mingw-w64-ucrt-x86_64-") and dll_ler and len(gerekce) > 20, ad
+
+
+def test_msys2_gcc_kitapliklari_bolunmus_paketlerden_gecer() -> None:
+    """UCRT64'te libgcc ve libstdc++ ayrı paketlerdedir; istisna ayrı satırda da yazılabilir."""
+    satirlar = ("spdx:GPL-3.0-or-later", "spdx:GCC-exception-3.1")
+    for ad, dll in (("libgcc", "libgcc_s_seh-1.dll"), ("libstdc++", "libstdc++-6.dll")):
+        paket = _msys2_paketi(f"mingw-w64-ucrt-x86_64-{ad}", satirlar, {dll})
+        assert L.msys2_lisans_denetimi(paket) == (None, None), ad
+        paket.dosyalar.add("baska.dll")
+        assert L.msys2_lisans_denetimi(paket)[0], ad
 
 
 def test_msys2_gpl_paketi_derlemeyi_durdurur(tmp_path: Path) -> None:
     kok = tmp_path / "msys64"
     _sahte_msys2(kok)
-    dizin = kok / "var" / "lib" / "pacman" / "local" / "mingw-w64-x86_64-gplkit-1-1"
+    dizin = kok / "var" / "lib" / "pacman" / "local" / "mingw-w64-ucrt-x86_64-gplkit-1-1"
     dizin.mkdir(parents=True)
     (dizin / "desc").write_text(
-        "%NAME%\nmingw-w64-x86_64-gplkit\n\n%VERSION%\n1-1\n\n%LICENSE%\nspdx:GPL-3.0-only\n\n",
+        "%NAME%\nmingw-w64-ucrt-x86_64-gplkit\n\n%VERSION%\n1-1\n\n%LICENSE%\nspdx:GPL-3.0-only\n\n",
         encoding="utf-8",
     )
     (dizin / "files").write_text(
-        "%FILES%\nmingw64/bin/libgk-1.dll\nmingw64/share/licenses/gplkit/COPYING\n",
+        "%FILES%\nucrt64/bin/libgk-1.dll\nucrt64/share/licenses/gplkit/COPYING\n",
         encoding="utf-8",
     )
-    (kok / "mingw64" / "share" / "licenses" / "gplkit").mkdir(parents=True)
-    (kok / "mingw64" / "share" / "licenses" / "gplkit" / "COPYING").write_text("x", "utf-8")
+    (kok / "ucrt64" / "share" / "licenses" / "gplkit").mkdir(parents=True)
+    (kok / "ucrt64" / "share" / "licenses" / "gplkit" / "COPYING").write_text("x", "utf-8")
     dll = tmp_path / "dll"
     sonuc = _denetle(
         tmp_path,
