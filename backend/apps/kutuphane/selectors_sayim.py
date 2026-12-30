@@ -21,7 +21,7 @@ hesabında "önceki yıldan devredilen, yılı içinde giren, çıkan ve ertesi 
 devredilen taşınırlar ile yıl sonu sayımında bulunan fazla ve noksanlar gösterilir".
 Program Taşınır Sayım ve Döküm Cetveli'ni ÜRETMEZ (TKYS'nindir); bu sayılar
 kütüphane materyali için NÜSHA sayısıdır ve taşınır kayıt yetkilisinin cetvele
-aktaracağı büyüklüklerdir. "Gelecek yıla devir" sayımda bulunan miktardır (10/1-ğ);
+aktaracağı büyüklüklerdir. "Gelecek yıla devir" sayımda bulunan miktardır (TMY 10/1-ğ);
 sayımda bulunup onayda hasar nedeniyle (27/1) düşülenler ondan çıkarılır ve ayrı satırda
 gösterilir — sayımın kendi çıkışından sonraki kayıt (F9 ekleri madde 25, seçenek a).
 """
@@ -95,7 +95,9 @@ TMY_STOP_SCOPE_TEXT: Final = (
 #: Durdurmanın KAPSAMADIKLARI — durumu değil kapsamı söyler (hizmet arası da seçildiyse
 #: yeni ödünç o yüzden kapalıdır; "ödünç açıktır" demek çelişirdi).
 TMY_STOP_NOT_COVERED_TEXT: Final = "Durdurma ödüncü ve iadeyi kapsamaz."
-RETURN_ALWAYS_OPEN_TEXT: Final = "İade hiçbir durumda durdurulmaz (Yönetmelik Md. 23/1-c)."
+RETURN_ALWAYS_OPEN_TEXT: Final = (
+    "İade hiçbir durumda durdurulmaz (Okul Kütüphaneleri Yönetmeliği Md. 23/1-c)."
+)
 
 #: Hizmet arasının tutanaktaki kapsam cümlesi (madde 27, 25.09.2026 kullanıcı kararı).
 SERVICE_PAUSE_SCOPE_TEXT: Final = (
@@ -113,8 +115,8 @@ SECTION_IN_PLACE_NOTE: Final = (
 )
 #: Onarımdaki nüshanın sayımına ilişkin TMY'de doğrudan hüküm YOKTUR (F9 ekleri K2):
 #: `docs/mevzuat/tasinir-mal-yonetmeligi.md`'de onarım bakım yükümlülüğü (5/3), değer artışı
-#: ve yedek parça (10/1-a, 14/1), iş talep belgesi (10/1-c) ve binayla teslim alınan taşınır
-#: (15/5) bağlamında geçer; md. 32'nin hiçbir fıkrası onarımı anmaz (test sınar — BENIOKU §4).
+#: ve yedek parça (TMY 10/1-a, 14/1), iş talep belgesi (TMY 10/1-c) ve binayla teslim alınan taşınır
+#: (15/5) bağlamında geçer; TMY md. 32'nin hiçbir fıkrası onarımı anmaz (test sınar — BENIOKU §4).
 #: Dayanak metni bunu dürüstçe yazar; 32/5 atfedilmez.
 REPAIR_NOTE: Final = (
     "sayım kurulunun kararıdır; Taşınır Mal Yönetmeliğinde onarıma gönderilmiş taşınırın "
@@ -239,7 +241,7 @@ def options_lines(stocktake: StockTake) -> list[dict[str, Any]]:
             "label": "İade",
             "selected": False,
             "text": RETURN_ALWAYS_OPEN_TEXT,
-            "basis": "Yönetmelik Md. 23/1-c",
+            "basis": "Okul Kütüphaneleri Yönetmeliği Md. 23/1-c",
         },
     ]
 
@@ -323,7 +325,7 @@ def get_stocktake(stocktake_id: int) -> StockTake | None:
 def return_event_q(since: datetime) -> Q:
     """Nüsha `since`'ten beri kütüphaneye döndü mü? (`copy_id` üzerinden Exists koşulu)
 
-    Dönüş: iade (Md. 23/1-c — iade hiçbir durumda kilitlenmez ve sayım sırasında iade
+    Dönüş: iade (Yön. Md. 23/1-c — iade hiçbir durumda kilitlenmez ve sayım sırasında iade
     edilen nüsha o turda "bulundu" sayılır), teslimden geri alma, kayıp dosyasında
     nüshayı rafa döndüren çözüm (bulunma ve aynısının temini — `SHELF_RETURN_RESOLUTIONS`)
     ve onarımdan dönüş.
@@ -611,7 +613,7 @@ def category_lines(stocktake: StockTake) -> list[dict[str, Any]]:
 # ---------------------------------------------------------------------------
 # TMY 34/1 büyüklükleri (A8 kararı; E10 eki)
 # ---------------------------------------------------------------------------
-#: TMY 34/1'in "yılı içinde giren"i: Md. 10/5 yolları ve sayım fazlası (TMY 17).
+#: TMY 34/1'in "yılı içinde giren"i: Yön. Md. 10/5 yolları ve sayım fazlası (TMY 17).
 #: Mevcut koleksiyonun programa aktarımı AYRI satırdır (taşınır girişi değil, kayıt işlemi).
 GIREN_YOLLAR: Final[tuple[str, ...]] = (
     AcquisitionMethod.MINISTRY,
@@ -630,7 +632,7 @@ def exit_dates() -> dict[int, date]:
 
     Ayıklama (TMY 27/1, 28) ve devir (24/2, 31): uygulanmış teklifin onay tarihi; sayım
     (noksan — 32/7; hasar — 27/1): sayımın onay tarihi. VİF dayanağından önceki tarihi
-    taşıyamaz (10/1-a); onay tarihi o dayanaktır.
+    taşıyamaz (TMY 10/1-a); onay tarihi o dayanaktır.
     """
     tarihler: dict[int, date] = {}
     for copy_id, onay in WeedingItem.objects.filter(
@@ -692,17 +694,17 @@ def tmy_34_1(stocktake: StockTake, *, fiscal_year: int | None = None) -> dict[st
     """TMY 34/1'in dört büyüklüğü (+ fazla ve noksan) — nüsha sayısıyla (A8 kararı).
 
     Yıl mali yıldır (1 Ocak - 31 Aralık; VİF sıra numarası her mali yılın başında 1'den
-    başlar — 10/1-a). Giriş tarihi edinim tarihidir; çıkış tarihi harcama yetkilisinin
+    başlar — TMY 10/1-a). Giriş tarihi edinim tarihidir; çıkış tarihi harcama yetkilisinin
     onay tarihidir (`exit_dates`). Silinmiş (yanlış açılmış) nüsha ve ciltletilmemiş süreli
     yayın (`ciltsiz_sureli_yayin_q` — taşınır kaydına girmez) hiç sayılmaz.
 
     - **önceki yıldan devir**: yıl başında kayıtta olan;
     - **programa aktarım** (AYRI satır): yıl içinde programa aktarılan mevcut
       koleksiyon — taşınır girişi değildir, önceki yıllardan gelir;
-    - **yıl içinde giren**: Md. 10/5 yolları ve sayım fazlası (TMY 17), yola göre;
+    - **yıl içinde giren**: Yön. Md. 10/5 yolları ve sayım fazlası (TMY 17), yola göre;
     - **yıl içinde çıkan**: kayıttan düşme ve devir, nüsha durumuna göre;
     - **kayda göre yıl sonu** = devir + aktarım + giren − çıkan;
-    - **gelecek yıla devir** = sayımda bulunan (10/1-ğ) − onayda hasar nedeniyle (27/1)
+    - **gelecek yıla devir** = sayımda bulunan (TMY 10/1-ğ) − onayda hasar nedeniyle (27/1)
       düşülen (F9 ekleri madde 25, seçenek a: cetvele aktarılacak devir sayımın kendi
       çıkışından sonraki kaydı yansıtır; sayımda bulunan miktar DEĞİŞMEZ, düşülen ayrı
       satırdadır). Onaylanmamış hasar önerisi varken devir onaydan sonra yazılır

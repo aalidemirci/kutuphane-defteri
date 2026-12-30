@@ -6,7 +6,7 @@
 // boş değilse "N kişi ayrılış kararı bekliyor" — F1 eki 7), modül kartları ve
 // "Katalog Excel Şablonu" (bir sayfaya gitmez, şablonu indirir — tasarım §8.1;
 // indirme yol haritasının şablon maddesini de işaretler). Diğer pano kartları
-// (temiz kapanış uyarısı…) kendi fazlarında gelir. F10: Md. 7/1 bilgi kartı ve çok
+// (temiz kapanış uyarısı…) kendi fazlarında gelir. F10: Yön. Md. 7/1 bilgi kartı ve çok
 // okunanlar özeti (`modules/raporlar/RaporKartlari`) ve Raporlar gezinme kartı.
 //
 // Durum `GET /setup/status/`'tan tek kez okunur (kişisel veri yok). Okunamazsa
@@ -102,7 +102,7 @@ export default function PanelPage() {
       {/* F9: canlı sayım varken "Sayım" kartı — durumu, kişisiz ilerleme ve süren seçenekler
           (TMY 32/3 durdurması, sayım için hizmet arası) ayrı satırlarda; iade her zaman açık. */}
       <SayimKarti />
-      {/* F10: Md. 7/1 bilgi kartı (yalnız eşik aşılınca; yalnız bilgi) ve çok okunanlar özeti
+      {/* F10: Yön. Md. 7/1 bilgi kartı (yalnız eşik aşılınca; yalnız bilgi) ve çok okunanlar özeti
           (sayısız; liste boşsa görünmez). */}
       <RaporKartlari />
       {/* F11 (§6.4): saklama süresi dolan kayıtlar (yalnız sayı; 6 ayı aşan beklemede

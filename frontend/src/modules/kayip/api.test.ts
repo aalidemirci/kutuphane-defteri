@@ -1,4 +1,4 @@
-// Kayıp/hasar istemcisi (F7, Md. 19, D3): uç yolları, sorgu parçaları ve sözlük adları.
+// Kayıp/hasar istemcisi (F7, Yön. Md. 19, D3): uç yolları, sorgu parçaları ve sözlük adları.
 // Borç, ceza, zayi dili YOKTUR.
 
 import { beforeEach, describe, expect, it, vi } from "vitest";

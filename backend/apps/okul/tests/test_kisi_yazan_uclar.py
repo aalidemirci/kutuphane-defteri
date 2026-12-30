@@ -64,7 +64,7 @@ KISI_YAZAN_UCLAR = frozenset(
         # geri alma okutması o teslim kaydını kapatır.
         "library-delivery-list",
         "library-delivery-take-back",
-        # F7 kayıp/hasar dosyası (Md. 19): üyeliğe bağlanır, sorumlu notu şifrelidir;
+        # F7 kayıp/hasar dosyası (Yön. Md. 19): üyeliğe bağlanır, sorumlu notu şifrelidir;
         # açma, not düzeltme ve çözüm kişi yazar.
         "library-loss-damage-case-list",
         "library-loss-damage-case-detail",
@@ -196,7 +196,7 @@ DIGER_UCLAR = frozenset(
         "library-donation-intake-list",
         # F8: bağış kalemlerinin katalog eşleşmesi yalnız okur.
         "library-donation-intake-matches",
-        # F8 ayıklama (Md. 12/1), nadir eserler (Md. 12/2) ve yıl sonu raporu (E9):
+        # F8 ayıklama (Yön. Md. 12/1), nadir eserler (Yön. Md. 12/2) ve yıl sonu raporu (E9):
         # kalemler, satırlar ve rapor kişisizdir — kişi SİCİLİ yazılmaz. Teklif
         # onayındaki harcama yetkilisi ve TMY komisyonu adları şifreli alandır;
         # parola kurulmadan izin sınıfı OLMADAN da 409 alır (fail-closed) ve servis
@@ -265,7 +265,7 @@ DIGER_UCLAR = frozenset(
         # Bağış değerlendirme sonucu (F8 ekleri 13, 25.09.2026 kullanıcı kararı): yalnız okur;
         # bağışçının adı şifreli alandan yalnız belgeye çözülür.
         "library-donation-intake-result-pdf",
-        # F10-R: istatistik, Md. 7/1 kartı, çok okunanlar ve E12 kişisizdir; "yeniden
+        # F10-R: istatistik, Yön. Md. 7/1 kartı, çok okunanlar ve E12 kişisizdir; "yeniden
         # hesapla" yalnız `kd_katalog_populer`'i (kişisiz sıra) yazar. E20 yalnız okur ve
         # PDF üretir (adlar şifreli alandan yalnız belgeye çözülür; yönetici kipi).
         "library-statistics",

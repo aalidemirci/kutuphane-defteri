@@ -110,9 +110,9 @@ NUMBER_SIZE = 9.0
 NOTE_SIZES = (5.0, 4.6)
 #: Kartın başlığı — doğrudan büyük harfle (evrakta `text-transform` yok).
 CARD_TITLE = "ÜYE KARTI"
-#: Konum kalıbı (sözlük "Kart"; tasarım §3, §10 E2): kart Md. 20'deki kullanıcı
+#: Konum kalıbı (sözlük "Kart"; tasarım §3, §10 E2): kart Yön. Md. 20'deki kullanıcı
 #: kartının yerel karşılığıdır, Bakanlık sistemindeki kaydın yerine geçmez. YALNIZ
-#: öğrenci ve öğretmen kartına basılır: Md. 20/1 kullanıcı kartını "öğretmen ve
+#: öğrenci ve öğretmen kartına basılır: Yön. Md. 20/1 kullanıcı kartını "öğretmen ve
 #: öğrenci"ye öngörür.
 POSITION_NOTE = (
     "Okul Kütüphaneleri Yönetmeliği Md. 20'de öngörülen kullanıcı kartının okulca "

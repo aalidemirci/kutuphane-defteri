@@ -343,7 +343,7 @@ class WeedingCandidateSerializer(serializers.ModelSerializer[Copy]):
 
 
 # ---------------------------------------------------------------------------
-# Nadir eserler (Md. 12/2)
+# Nadir eserler (Yön. Md. 12/2)
 # ---------------------------------------------------------------------------
 class RareWorksItemSerializer(serializers.ModelSerializer[RareWorksSubmissionItem]):
     barcode_display = serializers.SerializerMethodField()

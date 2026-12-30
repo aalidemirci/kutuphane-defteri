@@ -460,7 +460,7 @@ class TestSatirKurallari:
         assert "tek nüshaya aittir" in _satir(rapor, 2).issues[0]
 
     def test_ders_kitabi_danisma_varsayilanini_acar(self) -> None:
-        """Md. 14/1-a, 16/1-a: tür ya da konu "ders kitabı" ise danışma açık gelir."""
+        """Yön. Md. 14/1-a, 16/1-a: tür ya da konu "ders kitabı" ise danışma açık gelir."""
         rapor = _uygula(
             [
                 {**KITAP, "resource_type": "Ders kitabı", "copies": 1},

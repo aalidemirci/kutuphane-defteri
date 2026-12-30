@@ -5,7 +5,7 @@
   işlevi TMY 23/6'ya KIYASEN yazılır (madde metni depodan doğrulanır); teslim
   ödünç değildir; "zimmet"/"emanet" dili yoktur.
 - Geri alma dökümü: geri alınan, teslimde kalan ve kayba dönüşen satırlar.
-- Kayıp/hasar tutanağı: kişi adı şifreli alandan çözülür; Md. 19 alıntısı ve bedel
+- Kayıp/hasar tutanağı: kişi adı şifreli alandan çözülür; Yön. Md. 19 alıntısı ve bedel
   YALNIZ ortaöğretimde (alıntı depodaki metinle birebir); tahsilat yapılmaz;
   "zayi", "telef", "borç", "ceza" ve disiplin dili yoktur; en uzun veride tek sayfa.
 
@@ -372,7 +372,7 @@ class TestKayipHasarTutanagi:
         assert aciklama == ["Birinci satır. İkinci satır."]
 
     def test_alan_sinirindaki_veride_imzalar_cozumden_ayrilmaz(self, okul: SchoolConfig) -> None:
-        """500 karakterlik kaynak adı ve yazarda tutanak taşabilir; ÇÖZÜM bölümü, Md. 19
+        """500 karakterlik kaynak adı ve yazarda tutanak taşabilir; ÇÖZÜM bölümü, Yön. Md. 19
         alıntısı ve imzalar tek bölünmez kutudadır — imzalar tek başına bir sayfaya düşmez."""
         okul.school_name = EN_UZUN_OKUL
         okul.principal_name = f"{EN_UZUN_AD} {EN_UZUN_SOYAD}"

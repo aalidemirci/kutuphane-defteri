@@ -1,8 +1,8 @@
-// Nadir Eserler (F8; Yönetmelik Md. 12/2, D14). Katalog'un ve Ayıklama'nın sağ üstündeki
+// Nadir Eserler (F8; Yön. Md. 12/2, D14). Katalog'un ve Ayıklama'nın sağ üstündeki
 // bağlantıyla açılır; YALNIZ yönetici kipinde.
 //
-// Md. 12/2: Seçim ve Ayıklama Komisyonunca tespit edilen el yazmaları ve nadir eserler
-// listesi Genel Müdürlüğe (Destek Hizmetleri Genel Müdürlüğü — Md. 4/1-c) gönderilir.
+// Yön. Md. 12/2: Seçim ve Ayıklama Komisyonunca tespit edilen el yazmaları ve nadir eserler
+// listesi Genel Müdürlüğe (Destek Hizmetleri Genel Müdürlüğü — Yön. Md. 4/1-c) gönderilir.
 // Nüshanın nadir eser olduğu Eser Ayrıntısı → nüsha penceresindeki "El yazması / nadir
 // eser" kutusudur; nadir eser AYIKLANMAZ. Liste bir komisyon kararına ("Ayıklama" türü)
 // bağlanır; gönderilmiş liste değişmez. Gönderilmiş ya da kararı bağlanmış listedeki
@@ -79,9 +79,9 @@ export default function NadirEserlerPage() {
 
       <p className="kd-page-description max-w-4xl">
         Seçim ve Ayıklama Komisyonunca tespit edilen el yazmaları ve nadir eserlerin listesi Genel
-        Müdürlüğe gönderilir (Yönetmelik Md. 12/2). El yazması ve nadir eser ayıklanmaz. Nüshayı
-        işaretlemek için Eser Ayrıntısı&apos;nda nüshanın penceresindeki “El yazması / nadir eser”
-        kutusunu kullanın.
+        Müdürlüğe gönderilir (Okul Kütüphaneleri Yönetmeliği Md. 12/2). El yazması ve nadir eser
+        ayıklanmaz. Nüshayı işaretlemek için Eser Ayrıntısı&apos;nda nüshanın penceresindeki “El
+        yazması / nadir eser” kutusunu kullanın.
       </p>
 
       <Tabs

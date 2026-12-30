@@ -45,8 +45,9 @@ export const HIZMET_ARASI_ACIKLAMASI =
   "kitaplığına ve öğretmene teslim yapılmaz; iade alınır ve teslimden geri alınır. Taşınır Mal " +
   "Yönetmeliğine dayanmaz; ödünç ve iade taşınır giriş ve çıkışı değildir.";
 export const IADE_NOTU =
-  "İade ve teslimden geri alma hiçbir durumda durmaz (Yönetmelik Md. 23/1-c); sayım sırasında " +
-  "iade edilen ya da geri alınan kitap bulunmuş sayılır. İki seçenek birbirinden bağımsızdır " +
+  "İade ve teslimden geri alma hiçbir durumda durmaz (Okul Kütüphaneleri Yönetmeliği Md. " +
+  "23/1-c); sayım sırasında iade edilen ya da geri alınan kitap bulunmuş sayılır. İki seçenek " +
+  "birbirinden bağımsızdır " +
   "ve sayım onaylanınca ya da iptal edilince kalkar.";
 
 type Kategori = "loan_basis" | "section_delivery_basis" | "teacher_delivery_basis" | "repair_basis";

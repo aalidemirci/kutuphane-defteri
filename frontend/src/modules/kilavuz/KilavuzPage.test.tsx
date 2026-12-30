@@ -19,7 +19,7 @@
 // (desktop/katalog_kontrol.py), kurucu görevleri (kutuphane-defteri.iss),
 // kataloğun kendi üst menüsü (backend/katalog/sablonlar/taban.html). Kilitlenenler:
 // Ağ Kataloğunun neyi gösterip neyi ASLA göstermediği (kişisel veri yok),
-// BTR'yle yapılacak beş iş, Yönerge 11/6, 11/12, 11/22 alıntıları, açma
+// BTR'yle yapılacak beş iş, BSG Yönergesi 11/6, 11/12, 11/22 alıntıları, açma
 // kartının adımları, Ağ Doktoru'nun beş kartı, ETAP'ın öğretmen başına hesabı
 // (politika dosyası), tahta kipi, adres değişince yapılacaklar, görevli
 // kipinde Çık, gün değişimi ve uyku.
@@ -37,16 +37,16 @@
 // sunucu iletileri birebir kopyalandı (kaynakları testin yanında; sunucu tarafı
 // `test_dolasim_metinleri.py` aynı iletileri sabitlerden sınar). Kilitlenenler:
 // aydınlatma metni e-Okul aktarımından ÖNCE (bölümün ilk alt başlığı, Kişiler'de
-// ipucu), Md. 18/1 alıntısı ve kaymanın iki ayrı kural olup Yönetmeliğe
+// ipucu), Yön. Md. 18/1 alıntısı ve kaymanın iki ayrı kural olup Yönetmeliğe
 // bağlanmaması, sayı sınırının hiçbir kipte istisna almaması, gecikme engeli ve
 // gerekçeli istisna, iadenin hiçbir durumda kilitlenmemesi, görevlinin gördüğü ve
-// görmediği, kartsız ödünç (Md. 23/1-a alıntısı), pusulanın dağıtım kuralı, masa
+// görmediği, kartsız ödünç (Yön. Md. 23/1-a alıntısı), pusulanın dağıtım kuralı, masa
 // kartı (KVKK 12/1 alıntısı) ve "sonraki sürümde" sözlerinin kalkması.
 // F7 bölümleri: Sınıf Kitaplığına ve Öğretmene Teslim, Kayıp, Hasar ve Onarım, İlişik
 // Listesi, Yıl Sonu ve Yıl Başı (dördü de Dolaşım Masası'nın ardında). Adlar
 // `modules/teslim`, `modules/kayip`, `modules/yil`, masanın ve görevli ekranının
 // sabitlerinden; sunucu iletileri birebir kopyalandı (sunucu tarafı
-// `test_teslim_ilisik_kilavuz_metinleri.py` aynı iletileri ve Md. 18/1, 19/1
+// `test_teslim_ilisik_kilavuz_metinleri.py` aynı iletileri ve Yön. Md. 18/1, 19/1
 // alıntılarını sabitlerden ve docs/mevzuat'tan sınar). Kilitlenenler: teslim ödünç
 // değildir (sayı sınırı, süre ve "kalan hak" dili yok), teslim tek işlemdir, beklenen
 // dönüşün geçmesi gecikme değildir, geri alma görevli kipinde de açıktır, şube
@@ -63,7 +63,7 @@
 //    zorunda kalır.
 // 2. Sözlük (docs/sozluk.md, bağlayıcı): iç kodlar (F1, U5, E14, GA-…) ve yasak
 //    sözcükler ("uygulama parolası", "şifre", "OPAC", "okuduğu kitaplar"…) geçmez;
-//    BTR ilk geçişte açılır; kaydırılmış iade tarihi "Md. 18 gereği" diye sunulmaz.
+//    BTR ilk geçişte açılır; kaydırılmış iade tarihi "Yön. Md. 18 gereği" diye sunulmaz.
 // 3. Mevzuat alıntıları docs/mevzuat'taki metinle BİREBİR yazılır (buradaki
 //    beklenen metinler o dosyalardan kopyalandı).
 //
@@ -1114,7 +1114,7 @@ describe("KilavuzPage — bölüm içerikleri", () => {
     // Uygulamadan sonraki etiket kısayolu (§8.1; AktarimPaneli) kuyruğu partiye süzer.
     expect(metin).toContain("“Bu partinin etiketlerini bas”");
     expect(metin).toContain("bu edinim partisine süzülmüş açar");
-    // Çevrimdışı yol AYRI CİHAZ demektir (Yönerge 11/18, birebir alıntı).
+    // Çevrimdışı yol AYRI CİHAZ demektir (BSG Yönergesi 11/18, birebir alıntı).
     expect(metin).toContain("başka bir cihazda");
     expect(metin).toContain(
       "“Bakanlık merkez ve taşra teşkilatında tanımı Başkanlık tarafından yapılan MEBNET ağı " +
@@ -1240,7 +1240,7 @@ describe("KilavuzPage — bölüm içerikleri", () => {
     renderPage();
     const metin = bolumMetni("ag-katalogu");
 
-    // docs/mevzuat/meb-bilgi-ve-sistem-guvenligi-yonergesi.md, md. 11/6, 11/12, 11/22 (ilk cümle).
+    // docs/mevzuat/meb-bilgi-ve-sistem-guvenligi-yonergesi.md, BSG Yönergesi md. 11/6, 11/12, 11/22 (ilk cümle).
     expect(metin).toContain(
       "“Bilgisayarlara tahsis edilen IP numarası ve ortam erişim kontrolü adresi (MAC adresi) ile BIOS ayarları Bakanlık tarafından yetkilendirilmiş kişiler dışında değiştirilemez.”",
     );
@@ -1522,7 +1522,7 @@ describe("KilavuzPage — sözlük ve kalıntı denetimi", () => {
       /ilişi\p{L}* kes/iu,
       /tahsil edil/i,
       /tazminat/i,
-      // Teslimin geri alınması "teslim alındı" değildir. TEK istisna Md. 19'un bedel adımı
+      // Teslimin geri alınması "teslim alındı" değildir. TEK istisna Yön. Md. 19'un bedel adımı
       // (25.09.2026 kullanıcı kararı): "Bedel teslim alındı", "bedelin teslim alındığı".
       /(?<!bedel\p{L}* )teslim alındı/iu,
       /kayıp ödünç/i,
@@ -1557,7 +1557,7 @@ describe("KilavuzPage — sözlük ve kalıntı denetimi", () => {
     const metin = sayfaMetni(container);
 
     // İki sözcük kılavuzda YALNIZ olumsuz cümlede ve birer kez geçer (tasarım §8.3,
-    // docs/mevzuat/BENIOKU.md §4: dayanağı yok, Md. 18 yalnız "iadesi sağlanır" der).
+    // docs/mevzuat/BENIOKU.md §4: dayanağı yok, Yön. Md. 18 yalnız "iadesi sağlanır" der).
     expect(metin.match(/karne/giu) ?? []).toHaveLength(1);
     expect(metin.match(/diploma/giu) ?? []).toHaveLength(1);
     expect(metin).toContain("Bu belge karne ya da diploma almanın ön koşulu değildir");
@@ -1754,7 +1754,7 @@ describe("KilavuzPage — Dolaşım Masası (F6)", () => {
     renderPage();
     const metin = bolumMetni("dolasim");
 
-    // docs/mevzuat/meb-okul-kutuphaneleri-yonetmeligi.md md. 18/1 — ilk ve son cümle
+    // docs/mevzuat/meb-okul-kutuphaneleri-yonetmeligi.md Yön. Md. 18/1 — ilk ve son cümle
     // birebir; aradaki cümleler Bakanlığın sistemini andığı için "…" ile atlanır.
     expect(metin).toContain(
       "“Bir kitabı ödünç alma süresi on beş gündür. … Öğrencilere bir defasında en fazla üç, öğretmenlere en fazla beş kitap ödünç verilebilir.”",
@@ -1769,7 +1769,7 @@ describe("KilavuzPage — Dolaşım Masası (F6)", () => {
     );
     expect(metin).toContain("“İade tarihi öğrenciye kapalı günlerde kaydırılır”");
     expect(metin).toContain("Bu okulun tercihidir, mevzuatta dayanağı yoktur");
-    // Dönem sonu yalnız uyarıdır; ödünç sınırı ve Md. 16/1 kaynakları istisna almaz.
+    // Dönem sonu yalnız uyarıdır; ödünç sınırı ve Yön. Md. 16/1 kaynakları istisna almaz.
     expect(metin).toContain("süre yine on beş gündür");
     expect(metin).toContain("okul daha düşük tutabilir");
     expect(metin).toContain(
@@ -1855,7 +1855,7 @@ describe("KilavuzPage — Dolaşım Masası (F6)", () => {
     renderPage();
     const metin = bolumMetni("dolasim");
 
-    // docs/mevzuat/meb-okul-kutuphaneleri-yonetmeligi.md md. 23/1-a birebir.
+    // docs/mevzuat/meb-okul-kutuphaneleri-yonetmeligi.md Yön. Md. 23/1-a birebir.
     expect(metin).toContain("“a) Öğrenci, öğretmen kartını kütüphane görevlisine verir.”");
     expect(metin).toContain("Okul Kütüphaneleri Yönetmeliği, md. 23/1-a");
     expect(metin).toContain("Kartı yanında olmayan üyeye yalnız yönetici kipinde ödünç verilir");
@@ -1871,7 +1871,7 @@ describe("KilavuzPage — Üyelik, Kart ve Belgeler (F6)", () => {
 
     expect(metin).toContain("üyelik isteğe bağlıdır");
     expect(metin).toContain("e-Okul listesini aktarmak da üyelik açmaz");
-    // Yönetmelik parçaları birebir (md. 16/1 ve 17/1; geri kalanı Bakanlığın sistemini anar).
+    // Yönetmelik parçaları birebir (Yön. Md. 16/1 ve 17/1; geri kalanı Bakanlığın sistemini anar).
     expect(metin).toContain("“üye olmak koşuluyla”");
     expect(metin).toContain("“üye olmak isteyen”");
     for (const ad of [
@@ -1919,9 +1919,9 @@ describe("KilavuzPage — Üyelik, Kart ve Belgeler (F6)", () => {
       screen.getByRole("heading", { level: 3, name: "Önce aydınlatma metni" }),
     ).toBeInTheDocument();
     expect(metin).toContain("e-Okul listelerini programa aktarmadan önce öğrencilere ve personele");
-    // docs/mevzuat/6698-kvkk.md md. 10/1'in birebir parçası.
+    // docs/mevzuat/6698-kvkk.md KVKK md. 10/1'in birebir parçası.
     expect(metin).toContain("“elde edilmesi sırasında”");
-    expect(metin).toContain("(md. 10/1)");
+    expect(metin).toContain("(KVKK md. 10/1)");
     expect(metin).toContain("Listeleri daha önce aktardıysanız metni şimdi duyurun");
     expect(metin).toContain("programda saklanmaz");
     // F11: metin saklama sürelerini ve onayı yazar ("bugün kendiliğinden silmez" sözü kalktı).
@@ -1964,7 +1964,7 @@ describe("KilavuzPage — Üyelik, Kart ve Belgeler (F6)", () => {
     const metin = bolumMetni("uyelik");
 
     expect(metin).toContain("Görevliye göreve başlamadan verin");
-    // docs/mevzuat/6698-kvkk.md md. 12/1 birebir.
+    // docs/mevzuat/6698-kvkk.md KVKK md. 12/1 birebir.
     expect(metin).toContain(
       "“Veri sorumlusu; a) Kişisel verilerin hukuka aykırı olarak işlenmesini önlemek, b) Kişisel verilere hukuka aykırı olarak erişilmesini önlemek, c) Kişisel verilerin muhafazasını sağlamak, amacıyla uygun güvenlik düzeyini temin etmeye yönelik gerekli her türlü teknik ve idari tedbirleri almak zorundadır.”",
     );
@@ -2360,22 +2360,22 @@ describe("KilavuzPage — Kayıp, Hasar ve Onarım (F7)", () => {
     renderPage();
     const metin = bolumMetni("kayip-hasar");
 
-    // docs/mevzuat/meb-okul-kutuphaneleri-yonetmeligi.md md. 19/1 birebir.
+    // docs/mevzuat/meb-okul-kutuphaneleri-yonetmeligi.md Yön. Md. 19/1 birebir.
     expect(metin).toContain(
       "“Ortaöğretim okul kütüphanelerinde hasara uğratılan veya kaybedilen kaynak ilgili kişiden temin edilir, temin edilememesi hâlinde o günkü piyasa bedeli, hasara uğratan veya kaybeden kişiden alınır. Kaynak bedeli ile mevcudu varsa aynısı yoksa kaybedilenin kaydı silinerek başka eser satın alınır.”",
     );
     expect(metin).toContain("Okul Kütüphaneleri Yönetmeliği, md. 19/1");
     expect(metin).toContain(`“${SCHOOL_LEVEL_TR.ORTAOGRETIM}” seçiliyse görünür`);
     // Dosya penceresindeki not (DosyaAyrintisi.BEDEL_YOK_NOTU) — ilk cümlesi birebir
-    // ("Md. 19)." içindeki nokta cümle sonu değildir; cümle ")." ile biter).
+    // ("Yön. Md. 19)." içindeki nokta cümle sonu değildir; cümle ")." ile biter).
     const notunIlkCumlesi = BEDEL_YOK_NOTU.slice(0, BEDEL_YOK_NOTU.indexOf("). ") + 2);
-    expect(notunIlkCumlesi).toMatch(/\(Yönetmelik Md\. 19\)\.$/u);
+    expect(notunIlkCumlesi).toMatch(/\(Okul Kütüphaneleri Yönetmeliği Md\. 19\)\.$/u);
     expect(metin).toContain(`“${notunIlkCumlesi} …”`);
     expect(metin).toContain("dosya açık kalır");
     expect(metin).toContain("son üçü bedel teslim alındıktan sonra");
     expect(metin).toContain("Program tahsilat yapmaz.");
     expect(metin).toContain("Program disiplin sürecini de başlatmaz");
-    expect(metin).toContain("Ortaöğretim Kurumları Yönetmeliği'nde (md. 164/1-g)");
+    expect(metin).toContain("Ortaöğretim Kurumları Yönetmeliği md. 164/1-g'ye göre");
   });
 
   it("bedel iki adımdır: belirlenince açık iş sürer, teslim alınınca kişinin işi biter (25.09.2026)", () => {
@@ -2497,7 +2497,7 @@ describe("KilavuzPage — İlişik Listesi (F7)", () => {
 
     expect(metin).toContain("Bu belge karne ya da diploma almanın ön koşulu değildir");
     expect(metin).toContain("buna dayanak yoktur");
-    // docs/mevzuat md. 18/1'in ikinci cümlesi ve üçüncü cümlenin baş ve son parçası;
+    // docs/mevzuat Yön. Md. 18/1'in ikinci cümlesi ve üçüncü cümlenin baş ve son parçası;
     // ortası Bakanlığın sistemini andığı için "…" ile atlanır.
     expect(metin).toContain(
       "“Kütüphaneye iadesi yapılmayan kitapların takibi kütüphaneci veya kütüphaneden sorumlu öğretmen tarafından yapılır. Öğrencilerin ve öğretmenlerin okuldan ayrılması sebebiyle … alınan ödünç kitabın kütüphaneye iadesi sağlanır.”",
@@ -2620,7 +2620,7 @@ describe("KilavuzPage — F7 ekran bağlantıları", () => {
 
 // ---------------------------------------------------------------------------
 // F8: Ayıklama ve Nadir Eserler, Yıl Sonu Raporu. Adlar `modules/ayiklama`
-// sabitlerinden; Md. 12/1 ve 12/2 alıntıları docs/mevzuat/meb-okul-kutuphaneleri-
+// sabitlerinden; Yön. Md. 12/1 ve 12/2 alıntıları docs/mevzuat/meb-okul-kutuphaneleri-
 // yonetmeligi.md'den birebir (sunucu tarafı `test_komisyon_belgeleri.py` ve
 // `test_yil_raporu_belgesi.py` aynı alıntıları depodaki metinle sınar).
 // ---------------------------------------------------------------------------
@@ -2640,7 +2640,9 @@ describe("KilavuzPage — Ayıklama ve Nadir Eserler (F8)", () => {
     // 10/1-b gerekçeli kalem hurdaya ayrılamaz; devir yalnız düzeye uygunsuzlukla.
     expect(metin).toContain("Devir yalnız bu gerekçeyle yapılır");
     expect(metin).toContain("hurdaya ayrılamaz: ölçüt listesinde bu seçenek yoktur");
-    expect(metin).toContain("Md. 10/4'e aykırı kitap okul kütüphanelerinde");
+    expect(metin).toContain(
+      "Okul Kütüphaneleri Yönetmeliği Md. 10/4'e aykırı kitap okul kütüphanelerinde",
+    );
     expect(metin).not.toContain("hiçbir kütüphanede");
     expect(metin).toContain("program bu gerekçedeki kaynağı devir yoluna bağlamaz");
   });
@@ -2724,7 +2726,7 @@ describe("KilavuzPage — Ayıklama ve Nadir Eserler (F8)", () => {
     expect(metin).toContain(
       "“Seçim ve Ayıklama Komisyonu tarafından tespit edilen el yazmaları ve nadir eserler listesi, Genel Müdürlüğe gönderilir.”",
     );
-    expect(metin).toContain("Destek Hizmetleri Genel Müdürlüğüdür (md. 4/1-c)");
+    expect(metin).toContain("Destek Hizmetleri Genel Müdürlüğüdür (Kütüphane Yön. Md. 4/1-c)");
     for (const ad of [
       "“El yazması / nadir eser”",
       "“Yeni liste”",
@@ -2737,7 +2739,7 @@ describe("KilavuzPage — Ayıklama ve Nadir Eserler (F8)", () => {
       expect(metin).toContain(ad);
     }
     expect(metin).toContain("gönderilmiş liste değişmez");
-    // Md. 12/1 alıntısı (ortası "…" ile).
+    // Yön. Md. 12/1 alıntısı (ortası "…" ile).
     expect(metin).toContain(
       "10 uncu maddenin birinci fıkrasının (b) bendine uygun olmayan kaynaklar uygun okullara veya kurumlara devredilir.”",
     );
@@ -2924,7 +2926,7 @@ describe("KilavuzPage — Seçim ve Ayıklama Komisyonu ve TMY yolları (F8)", (
       "(TMY md. 28/1, 28/4)",
       "(TMY md. 24)",
       "(TMY md. 28/5)",
-      "(md. 10/1-b)",
+      "(Kütüphane Yön. Md. 10/1-b)",
     ]) {
       expect(metin).toContain(atif);
     }
@@ -3024,7 +3026,7 @@ describe("KilavuzPage — Sayım (F9)", () => {
     expect(metin).toContain(
       "taşınır kayıt yetkilisinin de katıldığı en az üç kişilik sayım kurulu",
     );
-    expect(metin).toContain("(md. 32/2)");
+    expect(metin).toContain("(TMY md. 32/2)");
     // Madde 24 (25.09.2026 kullanıcı kararı): okutma görevli kipinde de açık; öbür işler yönetici.
     expect(metin).toContain("Sayım ekranı yalnız yönetici kipinde açılır.");
     expect(metin).toContain(
@@ -3064,11 +3066,13 @@ describe("KilavuzPage — Sayım (F9)", () => {
     expect(metin).toContain("“TMY 32/3 durdurması sürüyor” bandı");
     // Masadaki ileti ekrandakiyle (ve sunucununkiyle) birebir.
     expect(metin).toContain(`“${HIZMET_ARASI_SURUYOR}”`);
-    expect(metin).toContain("İade hiçbir durumda durmaz (Yönetmelik Md. 23/1-c)");
+    expect(metin).toContain(
+      "İade hiçbir durumda durmaz (Okul Kütüphaneleri Yönetmeliği Md. 23/1-c)",
+    );
     expect(metin).toContain("ancak harcama yetkilisinin onayıyla ya da sayımın iptaliyle kalkar");
     // Hizmet arası TMY'ye dayandırılmaz; ödünç 23/4'e göre ödünç takip sistemiyle izlenir.
     expect(metin).toContain("Taşınır Mal Yönetmeliğine dayanmaz");
-    expect(metin).toContain("(md. 23/4)");
+    expect(metin).toContain("(TMY md. 23/4)");
   });
 
   it("ödünçteki ve teslimdeki kitap: kurulun üç seçimi ekrandaki adlarla ve dayanakları", () => {
@@ -3078,8 +3082,8 @@ describe("KilavuzPage — Sayım (F9)", () => {
     for (const kod of ["COLLECT", "IN_PLACE", "BY_RECORD"] as const) {
       expect(metin).toContain(`“${SAYIM_BICIMI_TR[kod]}”`);
     }
-    expect(metin).toContain("md. 32/5'in birinci cümlesine kıyasen");
-    expect(metin).toContain("md. 32/5'in ikinci cümlesi");
+    expect(metin).toContain("TMY md. 32/5'in birinci cümlesine kıyasen");
+    expect(metin).toContain("TMY md. 32/5'in ikinci cümlesi");
     expect(metin).toContain("Ödünçteki, öğretmendeki ya da onarımdaki kitap noksan sayılmaz");
     expect(metin).toContain("Sınıf kitaplığında bulunmayan kitap noksandır");
     // K3: sınıf kitaplığında "Kayda göre alınır" yok; toplanamayan yerinde aranır.
@@ -3137,7 +3141,7 @@ describe("KilavuzPage — Sayım (F9)", () => {
     // Adım rayının adları ekranınkiyle aynı (ikinci sayım ve onay adımları metinde geçer).
     expect(SAYIM_ADIMLARI).toContain("İkinci sayım");
     expect(metin).toContain("ikinci sayım başlar");
-    expect(metin).toContain("(md. 32/6)");
+    expect(metin).toContain("(TMY md. 32/6)");
   });
 
   it("onayda: 32/7, durumu değişen düşülmez, hasar 27/1 ve 10/1-e, uzlaştırma, fazla 17/1", () => {
@@ -3151,7 +3155,7 @@ describe("KilavuzPage — Sayım (F9)", () => {
     ]) {
       expect(metin).toContain(`“${durum}”`);
     }
-    expect(metin).toContain("(md. 32/7)");
+    expect(metin).toContain("(TMY md. 32/7)");
     expect(metin).toContain("Onayda her noksan yeniden denetlenir");
     expect(metin).toContain("“Onayda durumu değişmişti — düşülmedi”");
     expect(metin).toContain("(TMY 27/1)");
@@ -3191,14 +3195,14 @@ describe("KilavuzPage — Sayım (F9)", () => {
     );
     expect(metin).toContain("Ekteki sayılar TKYS'deki cetvele aktarılır.");
     expect(metin).toContain(
-      "sağlandıktan sonra sayım kurulu düzenler; sayım kurulu ile taşınır kayıt yetkilisi imzalar (md. 32/9)",
+      "sağlandıktan sonra sayım kurulu düzenler; sayım kurulu ile taşınır kayıt yetkilisi imzalar (TMY md. 32/9)",
     );
     expect(metin).toContain(
-      "Cetvelin “Gelecek Yıla Devir” sütunundaki miktar, yıl sonu Sayım Tutanağının “Sayımda Bulunan Miktar” sütunundakine eşit olmalıdır (md. 10/1-ğ).",
+      "Cetvelin “Gelecek Yıla Devir” sütunundaki miktar, yıl sonu Sayım Tutanağının “Sayımda Bulunan Miktar” sütunundakine eşit olmalıdır (TMY md. 10/1-ğ).",
     );
     // Programın tutanağı nüsha düzeyindedir; resmî belgeler TKYS'de.
     expect(metin).toContain("Sayım tutanağı kütüphane materyalinin nüsha düzeyindeki dökümüdür.");
-    expect(metin).toContain("Taşınır kodu düzeyindeki resmî Sayım Tutanağı (md. 10/1-g)");
+    expect(metin).toContain("Taşınır kodu düzeyindeki resmî Sayım Tutanağı (TMY md. 10/1-g)");
     expect(metin).toContain("İptal edilmiş sayımın tutanağı basılmaz.");
     expect(metin).toContain("“Kayıp/hasar tutanağı” sütunu");
   });
@@ -3244,13 +3248,13 @@ describe("KilavuzPage — Sayım (F9)", () => {
     const metin = bolumMetni("sayim");
 
     expect(metin).toContain(
-      "ödünç, yönetmeliğin saydığı giriş ve çıkış hâllerinden değildir (md. 13/1)",
+      "ödünç, yönetmeliğin saydığı giriş ve çıkış hâllerinden değildir (TMY md. 13/1)",
     );
     expect(metin).toContain(
-      "Taşınır Teslim Belgesi düzenlenmeden ödünç takip sistemiyle izlenir (md. 23/4)",
+      "Taşınır Teslim Belgesi düzenlenmeden ödünç takip sistemiyle izlenir (TMY md. 23/4)",
     );
     expect(metin).toContain("Tutanağın “Dayanak” sütununda “Okul kararı” yazar");
-    expect(metin).toContain("(md. 32/3, ikinci cümle)");
+    expect(metin).toContain("(TMY md. 32/3, ikinci cümle)");
     expect(metin).toContain("“Okul kararı (isteğe bağlı)”");
     expect(metin).toContain("Hizmet arası teslimden geri almayı durdurmaz.");
     expect(metin).toContain("Yeni Teslim'de “Teslim et” kapalıdır");
@@ -3283,11 +3287,11 @@ describe("KilavuzPage — Sayım (F9)", () => {
     // Tasarım F8 ekleri 27: 10/1-e kesin hüküm gibi yazılmaz.
     expect(metin).toContain("o belge sayılıp sayılmayacağını harcama yetkilisi değerlendirir");
     expect(metin).not.toContain("komisyon kurulmadan harcama yetkilisince onaylanır");
-    expect(metin).toContain("(md. 27/3)");
+    expect(metin).toContain("(TMY md. 27/3)");
     expect(metin).toContain("Onay tek işlemdir. Önce seçilen durdurma ve hizmet arası kalkar");
     expect(metin).toContain(`“${ONAY_SONUCU_TR.RECONCILED}”`);
     expect(metin).toContain("“Bulundu (bedel teslim alınmıştı)”");
-    expect(metin).toContain("(md. 17/1, ikinci cümle); program değer yazmaz");
+    expect(metin).toContain("(TMY md. 17/1, ikinci cümle); program değer yazmaz");
     expect(metin).toContain("Önerisi olan kitap sayımda bulunamazsa noksandır.");
     expect(metin).toContain("Kayıttan düşülen kitap katalogdan ve Ağ Kataloğundan çıkar");
     for (const ad of [
@@ -3378,7 +3382,7 @@ describe("KilavuzPage — F9 ile değişen eski bölümler", () => {
 // F10: Raporlar ve Çok Okunanlar; Dökümler ve Dışa Aktarım. Ekran adları `modules/raporlar` ve
 // `modules/dokumler` sabitlerinden; mevzuat alıntıları sunucu tarafında `test_rapor_metinleri.py`
 // ile backend sabitleri ve docs/mevzuat'la eşitlenir. Kilitlenenler: profil yasağı (sayı yok,
-// k farklı üye, iç kullanım, ödünç ≠ okuma, başarı ilişkilendirmesi yok), Md. 7 kartının yalnız
+// k farklı üye, iç kullanım, ödünç ≠ okuma, başarı ilişkilendirmesi yok), Yön. Md. 7 kartının yalnız
 // bilgi olması, yasak sözcükler (sözlük: "okuduğu kitaplar", "okuma karnesi", "okuma puanı").
 // ---------------------------------------------------------------------------
 describe("KilavuzPage — Raporlar ve Çok Okunanlar (F10)", () => {
@@ -3542,7 +3546,7 @@ describe("KilavuzPage — Raporlar ve Çok Okunanlar (F10)", () => {
 
 // ---------------------------------------------------------------------------
 // F10: Dökümler ve Dışa Aktarım. Belge adları `modules/dokumler/api.ts` sabitlerinden; alıntılar
-// (Md. 11/1, TMY 9/1-ç, 34/3-a, KVKK 11/1) ve alıntısız atıflar sunucu tarafında
+// (Yön. Md. 11/1, TMY 9/1-ç, 34/3-a, KVKK 11/1) ve alıntısız atıflar sunucu tarafında
 // `test_dokum_metinleri.py` ve `test_rapor_dokum_kilavuz_metinleri.py` ile eşitlenir. Dışa aktarım
 // anlatımı docs/disa-aktarim.md ile çelişmez: kişisel veri yok, numara yeniden kullanılmaz,
 // yedek değildir; dosya Bakanlık sistemine doğrudan yüklenecek biçim diye sunulmaz.
@@ -3607,8 +3611,8 @@ describe("KilavuzPage — Dökümler ve Dışa Aktarım (F10)", () => {
     renderPage();
     const metin = bolumMetni("dokumler");
     expect(metin).toContain("Ciltletilmemiş süreli yayın dökümde yoktur");
-    expect(metin).toContain("Varlık İşlem Fişi düzenlenmez (md. 10/1-a-4)");
-    expect(metin).toContain("ciltletildikten sonra kayda alınır (md. 15/4)");
+    expect(metin).toContain("Varlık İşlem Fişi düzenlenmez (TMY md. 10/1-a-4)");
+    expect(metin).toContain("ciltletildikten sonra kayda alınır (TMY md. 15/4)");
     expect(metin).toContain("giriş tarihi programa aktarıldıkları gündür");
     expect(metin).toContain("döküm onun yerine geçmez");
   });
@@ -3620,12 +3624,12 @@ describe("KilavuzPage — Dökümler ve Dışa Aktarım (F10)", () => {
       `yalnız “${YIL_SONU_SAYIMI}” olarak işaretlenmiş ve onaylanmış sayımdan basılır`,
     );
     // F10 düzeltme turu: dayanak zinciri 34/3-a → 32/9 → 32/7 (32/9 TSDC'nin hükmüdür).
-    expect(metin).toContain("Taşınır Sayım ve Döküm Cetveline dayanır (md. 34/3-a)");
-    expect(metin).toContain("sonra düzenlenir (md. 32/7, 32/9)");
+    expect(metin).toContain("Taşınır Sayım ve Döküm Cetveline dayanır (TMY md. 34/3-a)");
+    expect(metin).toContain("sonra düzenlenir (TMY md. 32/7, 32/9)");
     expect(metin).toContain("iptal edilmiş olanlar listelenmez");
     expect(metin).toContain("resmî cetveller TKYS'dedir");
     expect(metin).toContain("fiyatı kayıtlı olmayan nüshalar ayrı sütunda sayılır");
-    expect(metin).toContain("(md. 34/2-c)");
+    expect(metin).toContain("(TMY md. 34/2-c)");
     // Sayım bölümü işareti ve ara sayımın ekini ekranın adlarıyla anlatır.
     const sayim = bolumMetni("sayim");
     expect(sayim).toContain(`taslaktaki “${YIL_SONU_SAYIMI}” kutusunu işaretleyin`);
@@ -3642,7 +3646,7 @@ describe("KilavuzPage — Dökümler ve Dışa Aktarım (F10)", () => {
     const metin = bolumMetni("dokumler");
     expect(metin).toContain("a) Kişisel veri işlenip işlenmediğini öğrenme");
     expect(metin).toContain("Döküm cevabın hazırlığıdır");
-    expect(metin).toContain("en geç otuz gün içinde sonuçlandırılır (md. 13/2)");
+    expect(metin).toContain("en geç otuz gün içinde sonuçlandırılır (KVKK md. 13/2)");
     expect(metin).toContain("cevabı okul müdürlüğü verir");
     expect(metin).toContain("Okul no şifreli saklandığı için numaranın tamamıyla aranır");
     expect(metin).toContain("Başka bir kişinin kaydı aynı belgeye girmez:");
@@ -3780,9 +3784,11 @@ describe("KilavuzPage — F11 yedekler, prova, görev devri ve güncelleme", () 
     renderPage();
     const yedek = bolumMetni("yedek");
     expect(yedek).toContain("programın dışındadır: program ona ulaşamaz, onu silemez");
-    // F11 düzeltme turu: Yönerge 10/5'in öznesi personeldir; düzeni okul müdürlüğü belirler.
+    // F11 düzeltme turu: BSG Yönergesi 10/5'in öznesi personeldir; düzeni okul müdürlüğü belirler.
     expect(yedek).toContain("okulun sorumluluğundadır: düzeni okul müdürlüğü belirler");
-    expect(yedek).toContain("güvenliğini onu kullanan personel sağlar (Yönerge md. 10/5:");
+    expect(yedek).toContain(
+      "güvenliğini onu kullanan personel sağlar (Bilgi ve Sistem Güvenliği Yönergesi md. 10/5:",
+    );
     expect(yedek).toContain("Önerilen düzen:");
     expect(yedek).toContain("USB bellekte son iki yedeği tutun");
     expect(yedek).toContain("Okul müdürlüğü başka bir düzen belirleyebilir");
@@ -3826,7 +3832,9 @@ describe("KilavuzPage — F11 yedekler, prova, görev devri ve güncelleme", () 
       expect(bolum).toContain(ad);
     }
     expect(bolum).toContain("devirden önce alınmış USB yedeklerini silin");
-    expect(bolum).toContain("gizli bilgi içeren atık evrak yok edilir (Yönerge md. 10/3)");
+    expect(bolum).toContain(
+      "gizli bilgi içeren atık evrak yok edilir (Bilgi ve Sistem Güvenliği Yönergesi md. 10/3)",
+    );
     // Sözlük §1: kişiler hep "görevi devreden / görevi devralan" diye anılır.
     expect(bolum).not.toMatch(/(?<!görevi )(?<!Görevi )devralanın/u);
   });
@@ -3846,7 +3854,7 @@ describe("KilavuzPage — F11 yedekler, prova, görev devri ve güncelleme", () 
     expect(bolum).not.toContain("devir günündeki");
     // Yeni parolayı görevi devralan belirler; devreden onu "teslim" etmez.
     expect(bolum).toContain("yeni parolanın ikinci görevliye kapalı zarfla bildirilmesi");
-    // Atıflar fıkranın öznesine ve koşuluna bağlı (Yönerge 6/4, KVKK 12/4).
+    // Atıflar fıkranın öznesine ve koşuluna bağlı (BSG Yönergesi 6/4, KVKK 12/4).
     expect(bolum).toContain("Çalışması sona eren kullanıcı");
     expect(bolum).toContain("görev değişikliğinde bu kural kıyasen uygulanır");
     expect(bolum).toContain("Veri sorumlusu okuldur");

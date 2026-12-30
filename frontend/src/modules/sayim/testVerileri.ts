@@ -115,8 +115,8 @@ export function sayim(ek: Partial<SayimAyrintisi> = {}): SayimAyrintisi {
         key: "return",
         label: "İade",
         selected: false,
-        text: "İade hiçbir durumda durdurulmaz (Yönetmelik Md. 23/1-c).",
-        basis: "Yönetmelik Md. 23/1-c",
+        text: "İade hiçbir durumda durdurulmaz (Okul Kütüphaneleri Yönetmeliği Md. 23/1-c).",
+        basis: "Okul Kütüphaneleri Yönetmeliği Md. 23/1-c",
       },
     ],
     basis_lines: [

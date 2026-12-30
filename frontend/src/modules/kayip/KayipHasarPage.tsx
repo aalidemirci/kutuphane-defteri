@@ -1,4 +1,4 @@
-// Kayıp ve Hasar (F7; Yönetmelik Md. 19, tasarım §9-9, D3). YALNIZ yönetici kipinde
+// Kayıp ve Hasar (F7; Yön. Md. 19, tasarım §9-9, D3). YALNIZ yönetici kipinde
 // açılır: görevli kipinde her adreste görevli ekranı durur ve dosya uçları görevli
 // izin listesinde değildir (§4.4 "kayıp dosyaları" kapalı). Menüde yoktur; Dolaşım
 // Masası sayfasının sağ üstündeki "Kayıp ve Hasar" bağlantısıyla açılır.
@@ -13,7 +13,7 @@
 // "Bedel teslim alındı" dosyası "Çözülmemiş dosyalar"da kalır (okulun açık işi) ama
 // kişiye yazılmaz; satırında "Okulun açık işi" notu durur.
 //
-// Md. 19 kademe kapısı sunucudadır: liste yanıtının `price_options_available` alanı
+// Yön. Md. 19 kademe kapısı sunucudadır: liste yanıtının `price_options_available` alanı
 // (liste boşken de gelir) "Çözüm" süzgecindeki bedel yollarını ve açıklamadaki bedel
 // cümlesini açar; ilkokul ve ortaokulda ikisi de görünmez. Ekran kademeyi kendisi
 // yorumlamaz.
@@ -72,7 +72,7 @@ export default function KayipHasarPage() {
   const [tazeleme, setTazeleme] = useState(0);
   const [acilan, setAcilan] = useState<DosyaTuru | null>(null);
   const [secili, setSecili] = useState<Dosya | null>(null);
-  // Md. 19: bedel seçenekleri sunuluyor mu? (sunucunun yanıtından; yalnız ortaöğretim)
+  // Yön. Md. 19: bedel seçenekleri sunuluyor mu? (sunucunun yanıtından; yalnız ortaöğretim)
   const [bedelVar, setBedelVar] = useState(false);
 
   const tazele = useCallback(() => setTazeleme((k) => k + 1), []);
@@ -192,8 +192,10 @@ export default function KayipHasarPage() {
           ? "; bedel teslim alınınca kişinin açık işi biter, dosya okulun açık işi olarak kalır"
           : ""}
         . Program tahsilat yapmaz
-        {bedelVar ? "; piyasa bedeli yalnız kaydedilir (Yönetmelik Md. 19)" : ""}. Kayıttan düşme
-        burada yalnız önerilir. Bu liste kişisel veri içerir.
+        {bedelVar
+          ? "; piyasa bedeli yalnız kaydedilir (Okul Kütüphaneleri Yönetmeliği Md. 19)"
+          : ""}
+        . Kayıttan düşme burada yalnız önerilir. Bu liste kişisel veri içerir.
       </p>
 
       {/* F9: TMY 32/3 durdurması kayıp bildirimini ve dosya çözümünü kapsar — kapsam

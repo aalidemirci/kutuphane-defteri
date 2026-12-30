@@ -86,10 +86,10 @@ describe("YilAkisiKartlari", () => {
     const { unmount } = ciz();
     expect(await screen.findByRole("heading", { name: "Yıl Sonu Raporu" })).toBeInTheDocument();
     expect(screen.getByText("Bu ders yılının raporu henüz hazırlanmadı.")).toBeInTheDocument();
-    // Md. 12/1'e yalnız maddenin söylediği atfedilir (Kılavuz 2.4'ün cümlesi değil).
+    // Yön. Md. 12/1'e yalnız maddenin söylediği atfedilir (Kılavuz 2.4'ün cümlesi değil).
     expect(
       screen.getByText(
-        "Kaynaklar gözden geçirilir ve tespit edilen hususlar raporla okul müdürlüğüne bildirilir (Yönetmelik Md. 12/1).",
+        "Kaynaklar gözden geçirilir ve tespit edilen hususlar raporla okul müdürlüğüne bildirilir (Okul Kütüphaneleri Yönetmeliği Md. 12/1).",
       ),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Yıl Sonu Raporu'nu aç" })).toHaveAttribute(

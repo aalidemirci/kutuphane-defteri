@@ -227,7 +227,7 @@ class LossDamageCaseListCreateView(APIView):
 
     GET süzgeçleri: `resolution`, `case_type` (LOST/DAMAGED), `open` (1: yalnız
     çözülmemişler), `copy`. Sayfalı yanıt ayrıca `price_options_available` taşır
-    (Md. 19 kademe kapısının yansıması — liste boşken de ekran bedel süzgecini
+    (Yön. Md. 19 kademe kapısının yansıması — liste boşken de ekran bedel süzgecini
     buna göre kurar). POST: `{case_type, copy_id | barcode, loan_id?,
     delivery_id?, membership_id?, responsible_note?, reported_on?,
     send_to_repair?}` — kayıpta ödünç ve teslim kendiliğinden bulunur ve kapanır.
@@ -300,7 +300,7 @@ class LossDamageCaseDetailView(APIView):
 class LossDamageCaseResolveView(APIView):
     """`POST library/loss-damage-cases/<pk>/resolve/` `{resolution, market_price?}`.
 
-    Bedel yolları yalnız ortaöğretimde (Md. 19); ilkokul ve ortaokulda 400.
+    Bedel yolları yalnız ortaöğretimde (Yön. Md. 19); ilkokul ve ortaokulda 400.
     Program tahsilat yapmaz — bedel yalnız kaydedilir.
     """
 

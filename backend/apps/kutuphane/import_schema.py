@@ -86,7 +86,7 @@ _YES_TOKENS = frozenset({"evet", "e", "x", "var", "1"})
 _NO_TOKENS = frozenset({"hayir", "h", "yok", "0"})
 
 #: "Kaynak Türü" değerleri. "Ders kitabı" ayrı bir kaynak türü DEĞİLDİR (kitaptır);
-#: danışma varsayılanını açmak için listede durur (§8.1, SU-24; Md. 14/1-a).
+#: danışma varsayılanını açmak için listede durur (§8.1, SU-24; Yön. Md. 14/1-a).
 TEXTBOOK = "Ders kitabı"
 DEFAULT_RESOURCE_TYPE = "Kitap"
 RESOURCE_TYPE_CHOICES: tuple[str, ...] = (
@@ -552,7 +552,7 @@ def resource_type_value(value: object) -> str:
 
 
 def defaults_to_reference(resource_type: object, subjects: object) -> bool:
-    """Kaynak türü ya da konulardan biri "Ders kitabı" mı? (§8.1, SU-24; Md. 14/1-a)
+    """Kaynak türü ya da konulardan biri "Ders kitabı" mı? (§8.1, SU-24; Yön. Md. 14/1-a)
 
     Doğruysa "Danışma Kaynağı" boş hücrede "Evet" sayılır. Konu virgül ya da
     noktalı virgülle ayrılmış liste olarak okunur; eşleşme TAMDIR ("Ders

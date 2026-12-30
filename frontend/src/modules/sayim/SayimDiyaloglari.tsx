@@ -161,9 +161,9 @@ export function OnayDiyalogu({
         <p className="text-body-medium text-on-surface">
           {`${formatNumber(ozet.results.MISSING)} noksan nüsha kayıttan düşülür (Taşınır Mal Yönetmeliği md. 32/7)`}
           {ozet.damage_write_off > 0 &&
-            `, hasar dosyasında kayıttan düşme önerilen ${formatNumber(ozet.damage_write_off)} nüsha kullanılamaz hâle gelen taşınır olarak düşülür (md. 27/1)`}
+            `, hasar dosyasında kayıttan düşme önerilen ${formatNumber(ozet.damage_write_off)} nüsha kullanılamaz hâle gelen taşınır olarak düşülür (Taşınır Mal Yönetmeliği md. 27/1)`}
           {kaydaGirecek > 0 &&
-            `, ${formatNumber(kaydaGirecek)} sayım fazlası “Sayım fazlası (kayda giriş)” edinimiyle kayda alınır (md. 17)`}
+            `, ${formatNumber(kaydaGirecek)} sayım fazlası “Sayım fazlası (kayda giriş)” edinimiyle kayda alınır (Taşınır Mal Yönetmeliği md. 17)`}
           . Onayda her noksan yeniden denetlenir: bu arada iade edilen ya da bulunan nüsha düşülmez.
           Seçilen durdurma ve hizmet arası kalkar. İşlem geri alınamaz.
         </p>

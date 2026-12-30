@@ -3,7 +3,7 @@
 // `serializers_teslim.py` ile BİREBİR.
 //
 // Teslim ödünç DEĞİLDİR (sözlük: "teslim", "geri alma"; "emanet", "zimmet" değil):
-// Md. 18 sayı sınırı ve on beş günlük süre uygulanmaz. Teslim VERME ve listeler
+// Yön. Md. 18 sayı sınırı ve on beş günlük süre uygulanmaz. Teslim VERME ve listeler
 // yalnız yönetici kipindedir; görevli kipinde açık TEK uç geri alma okutmasıdır ve
 // yanıtı daralır — teslim alanın kimliği (`delivery`) gelmez, nüsha özeti barkod +
 // eser adıdır. Ekran bir alanın yokluğunu "görevli kipi" diye okumaz; kipi prop'tan

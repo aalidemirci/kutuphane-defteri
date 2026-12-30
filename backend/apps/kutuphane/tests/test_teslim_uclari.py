@@ -313,7 +313,7 @@ class TestDosyaUclari:
     def test_liste_yaniti_kademe_kapisini_bos_listede_de_tasir(
         self, istemci: APIClient, kademe: str, beklenen: bool
     ) -> None:
-        """Ekran "Çözüm" süzgecindeki bedel yollarını bu alana göre kurar (Md. 19)."""
+        """Ekran "Çözüm" süzgecindeki bedel yollarını bu alana göre kurar (Yön. Md. 19)."""
         kademe_yaz(kademe)
         govde = istemci.get(DOSYA).json()
         assert govde["count"] == 0

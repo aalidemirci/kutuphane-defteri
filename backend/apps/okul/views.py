@@ -106,7 +106,7 @@ class GradeLevelsView(APIView):
 
     Liste okul içi sabitten gelir (`SchoolConfig.grade_levels`): 1-12, hazırlık
     bayrağı açıksa başta 0 (Hazırlık). Kademe (`SchoolConfig.kademe`, F1)
-    seviyeleri KISITLAMAZ; Md. 19 bedeli ve sınıf kitaplığı kuralları F6/F7'de
+    seviyeleri KISITLAMAZ; Yön. Md. 19 bedeli ve sınıf kitaplığı kuralları F6/F7'de
     ona bağlanır.
     """
 

@@ -1,4 +1,4 @@
-// Kişiler → Üyelik İstek Listesi (F6; tasarım §9-2, Md. 17/1 "üye olmak isteyen").
+// Kişiler → Üyelik İstek Listesi (F6; tasarım §9-2, Yön. Md. 17/1 "üye olmak isteyen").
 // Şube seçilir, şubedeki aktif öğrenciler sınıf listesi sırasıyla gelir; kütüphane
 // yöneticisi yalnız üye olmak isteyenleri işaretler ve "Seçilenleri üye yap" ile tek
 // işlemde üyelik açar (ya hepsi ya hiçbiri: listede biri bu arada üye olduysa ya da

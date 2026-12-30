@@ -517,7 +517,7 @@ class TestGradeLevelsApi:
         assert veri["prep_enabled"] is True
 
     def test_kademe_seviyeleri_kisitlamaz(self, client: APIClient) -> None:
-        """F1'de kademe yalnız saklanır; Md. 19 ve sınıf kitaplığı kuralları F6/F7'de."""
+        """F1'de kademe yalnız saklanır; Yön. Md. 19 ve sınıf kitaplığı kuralları F6/F7'de."""
         setup_service.update_school_config(fields={"kademe": SchoolLevel.ILKOKUL})
         veri = client.get("/api/v1/grade-levels/").json()
         assert [x["value"] for x in veri["levels"]] == list(range(1, 13))

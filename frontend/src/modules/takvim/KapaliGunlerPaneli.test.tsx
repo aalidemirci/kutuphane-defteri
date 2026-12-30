@@ -1,7 +1,7 @@
 // Kapalı Günler paneli testi: yıl seçimi, tür ve "tahmini" rozetleri, resmî ve dini
 // tatil tohumlama, onaylı silme, öğrenciye kapalı gün aralığı ekleme ve sihirbazda
 // yeniden kullanım için denetimli kip. Metinler sözlüğe uyar: ara tatil "öğrenciye
-// kapalı gün"dür, kaydırma "Md. 18 gereği" diye sunulmaz.
+// kapalı gün"dür, kaydırma "Yön. Md. 18 gereği" diye sunulmaz.
 
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";

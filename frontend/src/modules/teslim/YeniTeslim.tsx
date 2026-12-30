@@ -1,7 +1,7 @@
 // Teslimler → Yeni Teslim (U11, tasarım §9-11). Sınıf kitaplığına (şube) ya da
 // öğretmene toplu teslim — YALNIZ yönetici kipinde (§4.4 "Teslim verme" kapalı).
 //
-// Teslim ÖDÜNÇ DEĞİLDİR: Md. 18 sayı sınırı ve on beş günlük süre uygulanmaz; ekran
+// Teslim ÖDÜNÇ DEĞİLDİR: Yön. Md. 18 sayı sınırı ve on beş günlük süre uygulanmaz; ekran
 // sınır sormaz ve saymaz. Liste okutarak kurulur: her okutma sunucuda ön denetimden
 // geçer (yazma yok) ve yalnız rafta duran kitap listeye girer. "Teslim et" TEK
 // işlemdir: listedeki bir kitap bu arada teslim edilemez olduysa hiçbiri yapılmaz ve

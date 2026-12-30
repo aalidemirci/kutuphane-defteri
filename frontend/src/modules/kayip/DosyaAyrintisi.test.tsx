@@ -1,4 +1,4 @@
-// Kayıp/hasar dosyasının ayrıntısı (F7, Md. 19, D3). Çözüm düğmeleri YALNIZ sunucunun
+// Kayıp/hasar dosyasının ayrıntısı (F7, Yön. Md. 19, D3). Çözüm düğmeleri YALNIZ sunucunun
 // `allowed_resolutions` listesinden kurulur (kademe kapısı sunucudadır); ortaöğretim
 // dışında bedel seçeneği görünmez ve nedeni yazılır. Her çözüm onaydan geçer (başlık
 // soru, gövde sonuç); bedel yalnız kayıttır — borç/ceza dili yok. Bedel iki adımdır:

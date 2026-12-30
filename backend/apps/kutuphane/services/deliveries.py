@@ -1,10 +1,10 @@
 """Toplu teslim ve geri alma — sınıf kitaplığına ya da öğretmene teslim (U11; §9-11, §4.4).
 
 **Teslim ödünç DEĞİLDİR** (§9-11, sözlük "teslim"; "ödünç", "emanet", "zimmet"
-değil): Md. 18 sayı sınırı ve on beş günlük süre uygulanmaz, üyelik gerekmez,
+değil): Yön. Md. 18 sayı sınırı ve on beş günlük süre uygulanmaz, üyelik gerekmez,
 teslim alanın ödünç hakkından bir şey eksilmez. Kurallar:
 
-1. **Alan**: etkin ders yılının bir şubesi (sınıf kitaplığı — Md. 4/1-i) YA DA
+1. **Alan**: etkin ders yılının bir şubesi (sınıf kitaplığı — Yön. Md. 4/1-i) YA DA
    aktif bir öğretmen. Diğer personele teslim yapılmaz (tasarım "sınıf
    kitaplığına ya da öğretmene"; fail-closed). Teslim açıkken alan silinemez:
    öğretmende açık yükümlülüktür (kişi kayıt defteri), şubede silme reddedilir
@@ -284,7 +284,7 @@ def deliver(
 ) -> DeliveryBatch:
     """Toplu teslim: okutulan nüshaları şubeye YA DA öğretmene teslim eder (TEK işlem).
 
-    Md. 18 sayı sınırı UYGULANMAZ (teslim ödünç değildir). Listedeki nüshalardan
+    Yön. Md. 18 sayı sınırı UYGULANMAZ (teslim ödünç değildir). Listedeki nüshalardan
     biri teslim edilemiyorsa hiçbir teslim yapılmaz ve bütün gerekçeler
     `{"barcodes": [...]}` olarak döner (400). Tekrar okutulan nüsha bir kez
     sayılır. Yalnız yönetici kipinde (görevli kipinde `KipYetkisiz`). Sayım için

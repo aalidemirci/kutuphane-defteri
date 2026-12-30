@@ -7,8 +7,8 @@
   hatırlatma metnini ve gecikmiş kaynakları örter. Tek yüze basılan kâğıtta
   içeriği gizlemenin yolu budur. Pusulayı kütüphane yöneticisi ya da sınıf
   rehber öğretmeni dağıtır; sınıfta okunmaz, öğrenci görevliye dağıttırılmaz
-  (kılavuz). Uzatma, ceza ve harç YOKTUR; kaydırılmış iade tarihi "Md. 18
-  gereği" diye sunulmaz (§9-5). Md. 18'e yalnız süre cümlesinde atıf vardır.
+  (kılavuz). Uzatma, ceza ve harç YOKTUR; kaydırılmış iade tarihi "Yön. Md. 18
+  gereği" diye sunulmaz (§9-5). Yön. Md. 18'e yalnız süre cümlesinde atıf vardır.
 - **Gecikmiş ödünç listesi** (E4): toplu liste, YALNIZ yönetici kipinde açılır
   (uç görevli izin listesinde değildir). Her sayfanın dibinde "Kişisel veri
   içerir — asılmaz, çoğaltılmaz." dipnotu (KM-10, sözlük §5). Veri en aza
@@ -16,9 +16,9 @@
 - **Kütüphane aydınlatma metni** (E13, KVKK md. 10/1 + Aydınlatma Tebliği md. 4
   ve 5): veri sorumlusu, amaçlar, hukuki sebep ve yöntem, kimlerin gördüğü
   (masadaki öğrenci görevliler DAHİL), aktarım, saklama (F11: tasarım §6.4 kapsamı
-  aynen — süreler Kütüphane Politikası'ndan; TB16 kapandı), md. 11 hakları ve md. 13 başvuru
-  yolu. Okuma ödülü iç çıktısı (E20) amaçta, hukuki sebepte (Yönetmelik md. 8/1-c) ve
-  "kimler görür"de ayrıca yazılır (29.09.2026 kullanıcı kararı; Tebliğ md. 5/1-b, g).
+  aynen — süreler Kütüphane Politikası'ndan; TB16 kapandı), KVKK md. 11 hakları ve KVKK md. 13 başvuru
+  yolu. Okuma ödülü iç çıktısı (E20) amaçta, hukuki sebepte (Yön. md. 8/1-c) ve
+  "kimler görür"de ayrıca yazılır (29.09.2026 kullanıcı kararı; Aydınlatma Tebliği md. 5/1-b, g).
   Okul alanları `SchoolConfig`'ten (Okul Bilgileri ekranında düzenlenir);
   başvuru adresi ve e-posta basım isteğiyle gelir, saklanmaz. Kanun
   alıntıları `docs/mevzuat/6698-kvkk.md` metniyle BİREBİRDİR (test).

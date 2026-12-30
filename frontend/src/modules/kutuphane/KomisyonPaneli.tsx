@@ -1,4 +1,4 @@
-// Komisyon kararları — Seçim ve Ayıklama Komisyonu (Md. 4/1-ı, 10/1).
+// Komisyon kararları — Seçim ve Ayıklama Komisyonu (Yön. Md. 4/1-ı, 10/1).
 //
 // Program seçim ölçütlerini DENETLEMEZ; komisyonun kararını kayıt altına alır.
 // Kararın TÜRÜ bağlayıcıdır: bağış ancak "bağış değerlendirme" kararıyla
@@ -7,7 +7,7 @@
 // "kullanımda" rozetiyle bunu önceden söyler. F8: kararı kullanan kayıtlar (edinim,
 // bağış ön kaydı, ayıklama teklifi, nadir eserler listesi) sunucunun kişisiz `usage`
 // sayılarından yazılır; el yazması ve nadir eserler listesi de "Ayıklama" kararına
-// bağlanır (Md. 12 "Bakım, onarım ve ayıklama").
+// bağlanır (Yön. Md. 12 "Bakım, onarım ve ayıklama").
 //
 // Başkan adı ve katılımcılar KİŞİ ADIDIR: sunucuda şifreli saklanır; yönetici
 // parolası kurulmadan yazan istek 409 döner ve bant kullanıcıyı sihirbaza yollar.

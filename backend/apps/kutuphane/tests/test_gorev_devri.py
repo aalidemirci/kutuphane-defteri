@@ -15,7 +15,7 @@ Kanıtlanan maddeler:
   kişisiz sayıları, eski yedeklerin ve arşivin sayısı, dürüst sınır cümlesi; adlar
   yalnız PDF'tedir (saklanmaz, günlüğe ve dosya adına girmez); sayfa bütçesi gerçek
   uzunlukta veriyle en çok iki sayfa; "imha" sözcüğü yok (sözlük §1).
-* **Mevzuat atfı metinden doğrulanır** (KVKK 12/4, Yönerge 6/4).
+* **Mevzuat atfı metinden doğrulanır** (KVKK 12/4, BSG Yönergesi 6/4).
 * **Kapılar**: görevli kipinde 403, kilitliyken 423.
 """
 
@@ -279,7 +279,7 @@ def test_not_icerigi_durust_ve_kisisiz_sayilidir(client: APIClient) -> None:
         "Kayıtların şifreleme anahtarı değişmedi",
         "TESLİM EDİLENLER",
         # F11 düzeltme turu: yeni parolayı görevi devralan belirler; masa hesabının
-        # parolası değişir (Yönerge 6/4 "erişim hakları kaldırılır").
+        # parolası değişir (BSG Yönergesi 6/4 "erişim hakları kaldırılır").
         "görevi devralan belirledi",
         "Kütüphane masası Windows hesabının parolası değiştirildi",
         "Barkod okuyucu",

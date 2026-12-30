@@ -1,4 +1,4 @@
-"""Yıl sonu kütüphane raporu — Md. 12/1, Kılavuz 2.4 (F8; E9). KİŞİSEL VERİ YOK.
+"""Yıl sonu kütüphane raporu — Yön. Md. 12/1, Kılavuz 2.4 (F8; E9). KİŞİSEL VERİ YOK.
 
 Rapor ders yılı başına BİR kayıttır (DB kısıtı). Taslakta sayılar her okumada
 yeniden hesaplanır (`selectors_yil_raporu.annual_review_stats`); "Raporu

@@ -1,7 +1,7 @@
 """F3 ölçüm kapısı: 10.000 satırlık aktarım ve 10.000 nüshada katalog akıcılığı.
 
 Tasarım §14.1 F3: "10.000 satırlık sentetik dosya ölçülür · katalog listesi,
-arama ve sayfalama 10.000 nüshada akıcı." Md. 7/1'in 10.000 kitap eşiği de aynı
+arama ve sayfalama 10.000 nüshada akıcı." Yön. Md. 7/1'in 10.000 kitap eşiği de aynı
 büyüklüktür: ölçüm, programın hedeflediği en büyük okulun verisidir.
 
 **Varsayılan kapı koşusunda ATLANIR.** Ölçüm 10.000 eser ve 10.000 nüsha yazar;
@@ -39,7 +39,7 @@ from apps.kutuphane.models import CatalogImportSource, Copy, Work
 from apps.kutuphane.services import import_service as ia
 from apps.kutuphane.tests import sentetik_katalog
 
-#: Ölçümün satır sayısı (§14.1 F3 ve Md. 7/1 eşiği).
+#: Ölçümün satır sayısı (§14.1 F3 ve Yön. Md. 7/1 eşiği).
 SATIR_SAYISI = 10_000
 
 #: Kaba tavanlar (saniye). Geliştirme makinesinde ölçülen sürelerin birkaç katı:

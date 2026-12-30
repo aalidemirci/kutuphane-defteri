@@ -199,7 +199,7 @@ class Test93OduncVerilmeyenler:
         assert hata.value.message == "Ödünç verilmez — kütüphanede okunur."
 
     def test_servisin_sinir_ve_kaynak_icin_istisna_parametresi_yoktur(self) -> None:
-        """Md. 18 sayı sınırı ve Md. 16/1 kaynakları için gerekçe alanı bulunmaz."""
+        """Yön. Md. 18 sayı sınırı ve Yön. Md. 16/1 kaynakları için gerekçe alanı bulunmaz."""
         parametreler = set(inspect.signature(circulation.checkout).parameters)
         assert parametreler == {
             "copy",

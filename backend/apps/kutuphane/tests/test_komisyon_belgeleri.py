@@ -73,17 +73,19 @@ UYELER = [
 ]
 BAGISCI = "Deneme Bağışçıadı"
 
-_T_ARALIGI = re.compile(r"T (?=[a-zçğıöşü])")
+_T_ARALIGI = re.compile(r"(?:(?<=T)|(?<=\bY)) (?=[a-zçğıöşü])")
 
 
 def _metin(icerik: bytes) -> str:
     ham = "\n".join(s.extract_text() or "" for s in PdfReader(io.BytesIO(icerik)).pages)
-    return " ".join(_T_ARALIGI.sub("T", ham).split())
+    metin = " ".join(_T_ARALIGI.sub("", ham).split())
+    # Dar hücrede atıf tireden bölünür: "Md. 12/1-⏎a)".
+    return re.sub(r"(?<=\d-) (?=[a-zçğı]\W)", "", metin)
 
 
 def _sayfalar(icerik: bytes) -> list[str]:
     return [
-        " ".join(_T_ARALIGI.sub("T", s.extract_text() or "").split())
+        " ".join(_T_ARALIGI.sub("", s.extract_text() or "").split())
         for s in PdfReader(io.BytesIO(icerik)).pages
     ]
 
@@ -261,12 +263,12 @@ class TestAyiklamaBelgeleri:
         assert "Seçim ve Ayıklama Komisyonunun değerlendirmesine sunulur" in metin
         for kitap in kitaplar.values():
             assert barcode_module.format_barcode(kitap.barcode) in metin
-        assert "Aşırı kullanımdan yıpranmış (Md. 12/1-a)" in metin
-        assert "Bilimsel değeri kalmamış (Md. 12/1-b)" in metin
-        assert "Kurumun düzeyine uygun değil (Md. 12/1-c; 10/1-b)" in metin
-        # Md. 12/1 devri 10/1-b'ye uygun olmayan kaynak için öngörür; not bunu söyler.
-        assert "yaş ve gelişim düzeyine uygun olmayan kaynağın (Md. 10/1-b)" in metin
-        assert "(Md. 10/4)" in metin
+        assert "Aşırı kullanımdan yıpranmış (Kütüphane Yön. Md. 12/1-a)" in metin
+        assert "Bilimsel değeri kalmamış (Kütüphane Yön. Md. 12/1-b)" in metin
+        assert "Kurumun düzeyine uygun değil (Kütüphane Yön. Md. 12/1-c; 10/1-b)" in metin
+        # Yön. Md. 12/1 devri 10/1-b'ye uygun olmayan kaynak için öngörür; not bunu söyler.
+        assert "yaş ve gelişim düzeyine uygun olmayan kaynağın (Kütüphane Yön. Md. 10/1-b)" in metin
+        assert "(Kütüphane Yön. Md. 10/4)" in metin
         assert "Kayıttan düşme (TMY md. 27/1)" in metin
         assert "Hurdaya ayırma (TMY md. 28)" in metin
         assert f"Devir: MEB okulu (TMY md. 24/2) — {DEVRALAN_OKUL}" in metin
@@ -327,7 +329,10 @@ class TestAyiklamaBelgeleri:
         assert "HURDAYA AYRILAN KAYNAKLAR (TMY MD. 28)" in metin
         assert "KAYITTAN DÜŞÜLMEYEN KAYNAKLAR" in metin
         assert "Ekonomik değeri var; kullanılabilir." in metin
-        assert "Türkçenin doğru ve güzel kullanımını desteklemiyor (Md. 10/1-d)" in metin
+        assert (
+            "Türkçenin doğru ve güzel kullanımını desteklemiyor (Kütüphane Yön. Md. 10/1-d)"
+            in metin
+        )
         for uye in TMY_KOMISYONU.splitlines():
             assert uye in metin
         assert "komisyon kurulması gerekmeksizin" not in metin
@@ -408,7 +413,9 @@ class TestAyiklamaBelgeleri:
 
         assert "Devralacak" in metin and "Devralan okul ya da kurum" in metin
         assert "Deneme Halk Kütüphanesi" in metin
-        assert "(Taşınır Mal Yönetmeliği md. 31/1)" in metin and "(md. 24/1)" in metin
+        assert (
+            "(Taşınır Mal Yönetmeliği md. 31/1)" in metin and "(aynı Yönetmelik md. 24/1)" in metin
+        )
 
     def test_kurumu_yazilmamis_devir_kaleminde_devralan_bos_kalir(self) -> None:
         """Karardan sonra kurum yazılmamış olabilir: "Devralan — —" basılmaz (F8 düzeltme)."""
@@ -457,7 +464,7 @@ class TestAyiklamaBelgeleri:
         assert roller == {belgeler.UYE_ROLU}
 
     def test_yipranma_kalemi_27_1_lafziyla_ve_5_8_ile_basilir(self) -> None:
-        """Kalemler yalnız Md. 12/1 gerekçelidir (F8 ekleri 34 — hasar önerisi ayıklamaya
+        """Kalemler yalnız Yön. Md. 12/1 gerekçelidir (F8 ekleri 34 — hasar önerisi ayıklamaya
         konmaz): 27/1 paragrafı TMY'nin lafzıyla, 27/3 ve 5/8 ile; dayanak yalnız Ayıklama
         tutanağıdır, Kayıp/hasar tutanağı anılmaz."""
         batch = teklif()
@@ -471,7 +478,7 @@ class TestAyiklamaBelgeleri:
 
         assert "Yıpranma, kırılma veya bozulma gibi nedenlerle" in paragraflar
         assert "md. 27/3" in paragraflar and "md. 5/8" in paragraflar
-        assert gerekceler == ["Aşırı kullanımdan yıpranmış (Md. 12/1-a)"]
+        assert gerekceler == ["Aşırı kullanımdan yıpranmış (Kütüphane Yön. Md. 12/1-a)"]
         assert dayanak.endswith("kararı ve Ayıklama tutanağı")
         assert "harcama yetkilisince onaylanabilir" in notlar
         metin = _metin(belgeler.write_off_pdf(_t(batch)))

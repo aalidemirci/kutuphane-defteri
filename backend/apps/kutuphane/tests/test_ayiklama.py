@@ -1,4 +1,4 @@
-"""Ayıklama servisleri (F8 — Md. 12/1, D7, D14, D15; tasarım §10 E7, §14.1 F8 kod kapısı).
+"""Ayıklama servisleri (F8 — Yön. Md. 12/1, D7, D14, D15; tasarım §10 E7, §14.1 F8 kod kapısı).
 
 Kod kapısı maddeleri bu dosyadadır:
 
@@ -652,7 +652,7 @@ class TestKapilar:
 
 class TestKayittanDusmeOnerisi:
     """25.09.2026 kullanıcı kararı (F8 ekleri 34): kayıp ve hasar dosyasının kayıttan düşme
-    önerisi ayıklamaya konmaz — Md. 12/1'in bentleri kaybı ve hasarı saymaz; sayımda TMY
+    önerisi ayıklamaya konmaz — Yön. Md. 12/1'in bentleri kaybı ve hasarı saymaz; sayımda TMY
     27/1 yolundan, kayıp/hasar tutanağıyla komisyonsuz düşülür (F9)."""
 
     def test_hasar_dosyasinin_onerisi_aday_degildir_ve_teklife_eklenemez(self) -> None:
@@ -682,7 +682,7 @@ class TestKayittanDusmeOnerisi:
         assert [c.pk for c in selectors_ayiklama.damage_write_off_proposals()] == [kitap.pk]
 
     def test_teklif_surerken_yazilan_hasar_onerisi_uygulamayi_durdurmaz(self) -> None:
-        """Hasar önerisi yalnız eklemede engeldir: komisyonun Md. 12/1 kararı düşmez."""
+        """Hasar önerisi yalnız eklemede engeldir: komisyonun Yön. Md. 12/1 kararı düşmez."""
         batch = teklif()
         kitap = raftaki()
         kalem_ekle(batch, kitap)
@@ -852,7 +852,7 @@ class TestAyniKararinYenidenBaglanmasi:
 
 
 def test_suren_teklifte_nadir_isaretlenen_nusha_karar_baglanirken_reddedilir() -> None:
-    """Md. 12/2 tespitini komisyon yapar: karar bağlanırken nadir eser ayıklanamaz."""
+    """Yön. Md. 12/2 tespitini komisyon yapar: karar bağlanırken nadir eser ayıklanamaz."""
     kitap = raftaki("Sonradan Nadir Anlaşılan")
     batch = teklif()
     kalem = kalem_ekle(batch, kitap)
@@ -953,12 +953,14 @@ def test_iletiler_ayarlar_sekmesinin_adini_birebir_yazar() -> None:
 
 
 def test_iletiler_yonetmelige_metinde_olmayan_hukum_yuklemez() -> None:
-    """Md. 12/1 devri 10/1-b için ister; "yalnız" ve düzeye uygunsuzluğun devri programındır.
-    Md. 12/2 ayıklama yasağı koymaz; yasak programın kuralıdır."""
+    """Yön. Md. 12/1 devri 10/1-b için ister; "yalnız" ve düzeye uygunsuzluğun devri programındır.
+    Yön. Md. 12/2 ayıklama yasağı koymaz; yasak programın kuralıdır."""
     assert "program düzeye uygunsuzluğu yalnız devir yoluna bağlar" in (
         weeding.LEVEL_ONLY_TRANSFER_MESSAGE
     )
     assert weeding.TRANSFER_ONLY_LEVEL_MESSAGE.startswith("Programda devir yalnız")
-    assert "(Md. 10/1-b)" in weeding.TRANSFER_ONLY_LEVEL_MESSAGE
-    assert weeding.RARE_MESSAGE.endswith("listesi Genel Müdürlüğe gönderilir (Md. 12/2).")
-    assert "ayıklanamaz (Md. 12/2)" not in weeding.RARE_MESSAGE
+    assert "(Kütüphane Yön. Md. 10/1-b)" in weeding.TRANSFER_ONLY_LEVEL_MESSAGE
+    assert weeding.RARE_MESSAGE.endswith(
+        "listesi Genel Müdürlüğe gönderilir (Okul Kütüphaneleri Yönetmeliği Md. 12/2)."
+    )
+    assert "ayıklanamaz (Okul Kütüphaneleri Yönetmeliği Md. 12/2)" not in weeding.RARE_MESSAGE

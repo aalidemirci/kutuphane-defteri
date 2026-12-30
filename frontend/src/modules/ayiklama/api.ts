@@ -33,7 +33,7 @@ export const TEKLIF_DURUMU_TR: Record<TeklifDurumu, string> = {
   CANCELLED: "İptal edildi",
 };
 
-/** Ayıklama gerekçesi — `WeedingReason` (Md. 12/1 a-ç). */
+/** Ayıklama gerekçesi — `WeedingReason` (Yön. Md. 12/1 a-ç). */
 export type Gerekce = "WORN" | "OBSOLETE" | "LEVEL_MISMATCH" | "CRITERIA_MISMATCH";
 
 export const GEREKCE_TR: Record<Gerekce, string> = {
@@ -43,12 +43,12 @@ export const GEREKCE_TR: Record<Gerekce, string> = {
   CRITERIA_MISMATCH: "10. maddedeki ölçütlere uygun değil",
 };
 
-/** Gerekçenin Md. 12/1 bendi (ekranda etiketin yanında). */
+/** Gerekçenin Yön. Md. 12/1 bendi (ekranda etiketin yanında). */
 export const GEREKCE_BENDI: Record<Gerekce, string> = {
-  WORN: "Md. 12/1-a",
-  OBSOLETE: "Md. 12/1-b",
-  LEVEL_MISMATCH: "Md. 12/1-c; 10/1-b",
-  CRITERIA_MISMATCH: "Md. 12/1-ç",
+  WORN: "Kütüphane Yön. Md. 12/1-a",
+  OBSOLETE: "Kütüphane Yön. Md. 12/1-b",
+  LEVEL_MISMATCH: "Kütüphane Yön. Md. 12/1-c; 10/1-b",
+  CRITERIA_MISMATCH: "Kütüphane Yön. Md. 12/1-ç",
 };
 
 /** TMY yolu — `WeedingTmyPath`. */
@@ -305,7 +305,7 @@ export interface RaporSayilari {
   };
   acquisitions: {
     copies_by_method: Record<string, number>;
-    /** Yalnız Md. 10/5 yolları (Bakanlık gönderimi, satın alma, bağış, değişim). */
+    /** Yalnız Yön. Md. 10/5 yolları (Bakanlık gönderimi, satın alma, bağış, değişim). */
     total_copies: number;
     works: number;
     /** Kayıt içi girişler (programa aktarım, sayım fazlası) — kazandırılan sayılmaz. */
@@ -515,7 +515,7 @@ export const ayiklamaApi = {
         : `${TEKLIF}${id}/documents/${tur}/?kind=${bicim}`,
     ),
 
-  // --- Nadir eserler (Md. 12/2) ------------------------------------------------
+  // --- Nadir eserler (Yön. Md. 12/2) ------------------------------------------------
   nadirNushalar: (
     s: { unsent?: boolean; limit?: number; offset?: number } = {},
   ): Promise<Paginated<NadirNusha>> => {

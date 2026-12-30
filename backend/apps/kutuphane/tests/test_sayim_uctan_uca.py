@@ -8,7 +8,7 @@ tek sınar; bu test aynı sayımda birbirlerini bozmadıklarını gösterir):
    başlat: anlık görüntü.
 2. Sürerken: edinim ve yeni nüsha reddedilir (32/3), programa aktarım TMY'siz iletiyle
    reddedilir (K4), kayıp bildirimi reddedilir (D4), yeni ödünç ve yeni teslim reddedilir
-   (hizmet arası — madde 27); iade GEÇER ve o turda "bulundu" sayılır (Md. 23/1-c); anlık
+   (hizmet arası — madde 27); iade GEÇER ve o turda "bulundu" sayılır (Yön. Md. 23/1-c); anlık
    görüntü iadeden etkilenmez.
 3. Okutma (rafta, hasar önerili, yerinde sayılan sınıf kitaplığı), üye kartı kaydedilmez,
    etiketsiz kitap sayım fazlası olarak yazılır.
@@ -226,7 +226,7 @@ def test_sayim_uctan_uca_durdurma_hizmet_arasi_iade_onay_ve_tutanak() -> None:
     assert teslim_reddi.value.code == circulation.RED_HIZMET_ARASI
     assert tazele_nusha(teslim_edilmeyecek).status == CopyStatus.AVAILABLE
 
-    # İade GEÇER (Md. 23/1-c) — ne durdurma ne hizmet arası iadeyi durdurur.
+    # İade GEÇER (Yön. Md. 23/1-c) — ne durdurma ne hizmet arası iadeyi durdurur.
     circulation.return_copy(copy=iade_edilecek.copy)
     assert tazele_nusha(iade_edilecek.copy).status == CopyStatus.AVAILABLE
     # Anlık görüntü sayım sırasındaki değişiklikten etkilenmez.

@@ -6,8 +6,8 @@ ve kayıp ekranlarında, ilişik belgelerinde görülen SUNUCU iletilerini bireb
 kopyaların sunucudaki sabitlerle aynı kaldığını denetler. Sunucu bir iletiyi, sınırı ya
 da tarih penceresini değiştirirse kılavuz da değişmek zorunda kalır.
 
-Mevzuat alıntıları (Md. 18/1 ve 19/1) ilgili MADDENİN içinde aranır (CLAUDE.md §2-13).
-Md. 18/1'in üçüncü cümlesinin ortası Bakanlığın sistemini andığı için kılavuzda "…" ile
+Mevzuat alıntıları (Yön. Md. 18/1 ve 19/1) ilgili MADDENİN içinde aranır (CLAUDE.md §2-13).
+Yön. Md. 18/1'in üçüncü cümlesinin ortası Bakanlığın sistemini andığı için kılavuzda "…" ile
 atlanır; her parça ayrı ayrı aranır.
 
 Kılavuzun konum kuralları da burada kaynak metinde sınanır: "İlişiği yoktur" belgesi
@@ -37,7 +37,7 @@ from apps.okul.models import SchoolLevel
 _KILAVUZ = Path("frontend") / "src" / "modules" / "kilavuz" / "KilavuzPage.tsx"
 _YONETMELIK = Path("docs") / "mevzuat" / "meb-okul-kutuphaneleri-yonetmeligi.md"
 _TMY = Path("docs") / "mevzuat" / "tasinir-mal-yonetmeligi.md"
-_OKY = Path("docs") / "mevzuat" / "ortaogretim-kurumlari-yonetmeligi-ilgili-maddeler.md"
+_OKY = Path("docs") / "mevzuat" / "ortaogretim-kurumlari-yonetmeligi.md"
 
 _AYLAR = {
     1: "Ocak",
@@ -224,7 +224,7 @@ def test_kilavuz_alintisi_mevzuat_metniyle_birebir(yol: Path, numara: int, alint
 
 
 def test_evrak_alintilari_kilavuzdakiyle_ayni_kaynaktan() -> None:
-    """Tutanağın Md. 19 ve belgenin Md. 18 parçası kılavuzdaki alıntının içindedir."""
+    """Tutanağın Yön. Md. 19 ve belgenin Yön. Md. 18 parçası kılavuzdaki alıntının içindedir."""
     metin = _kilavuz()
     assert teslim_belgeleri.MD19_ALINTI in metin
     assert ilisik_belgeleri.MD18_ALINTI in metin
@@ -244,7 +244,7 @@ def test_evrak_alintilari_kilavuzdakiyle_ayni_kaynaktan() -> None:
             _OKY,
             164,
             "aldığı kitap, araç- gereç ve malzemeyi, eksik vermek veya kötü kullanmak",
-            "Ortaöğretim Kurumları Yönetmeliği'nde (md. 164/1-g)",
+            "Ortaöğretim Kurumları Yönetmeliği md. 164/1-g'ye göre",
         ),
     ],
 )

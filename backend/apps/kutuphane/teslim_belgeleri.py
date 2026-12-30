@@ -9,10 +9,10 @@
 - **Geri alma dökümü** (E15): geri alma okutmasında kapanan teslimler ya da bir
   teslim listesinin (belge no) güncel durumu — geri alınan, teslimde kalan, kayba
   dönüşen.
-- **Kayıp/hasar tutanağı** (E6, Md. 19): kurumsal biçim, imza alanları. Kişinin
+- **Kayıp/hasar tutanağı** (E6, Yön. Md. 19): kurumsal biçim, imza alanları. Kişinin
   adı üyelikten ya da öğretmene teslimden çözülür (ŞİFRELİ alan); sorumlu notu da
-  şifrelidir. Md. 19 (bedel) YALNIZ ortaöğretimde anılır — ilkokul ve ortaokulda
-  bedel ve Md. 19 alıntısı basılmaz. Program tahsilat yapmaz: piyasa bedeli
+  şifrelidir. Yön. Md. 19 (bedel) YALNIZ ortaöğretimde anılır — ilkokul ve ortaokulda
+  bedel ve Yön. Md. 19 alıntısı basılmaz. Program tahsilat yapmaz: piyasa bedeli
   kayıttır, tutanak "ödeme ya da tahsilat belgesi değildir" der; bedelin
   belirlendiği ve teslim alındığı tarihler (iki adım) bedel satırında yazar. Disiplin
   süreci anılmaz (OKY 164/1-g programın işi değildir — §9-9).
@@ -64,7 +64,7 @@ TUTANAK_ADI: Final = "Kayıp-Hasar Tutanağı"
 #: Tek listede en çok satır (toplu teslim sınırıyla aynı ölçek).
 MAX_ROWS: Final = 500
 
-#: Md. 19/1'in birinci cümlesi — docs/mevzuat ile BİREBİR (test sınar).
+#: Yön. Md. 19/1'in birinci cümlesi — docs/mevzuat ile BİREBİR (test sınar).
 MD19_ALINTI: Final = (
     "Ortaöğretim okul kütüphanelerinde hasara uğratılan veya kaybedilen kaynak ilgili kişiden "
     "temin edilir, temin edilememesi hâlinde o günkü piyasa bedeli, hasara uğratan veya "
@@ -354,7 +354,7 @@ def _ortaogretim() -> bool:
 
 
 def _bedel_metni(case: LossDamageCase) -> str:
-    """Piyasa bedeli satırı: tutar ve Md. 19'un iki adımının tarihleri (tek satır — sayfa bütçesi).
+    """Piyasa bedeli satırı: tutar ve Yön. Md. 19'un iki adımının tarihleri (tek satır — sayfa bütçesi).
 
     Örnek: "1.234,50 TL (kayıt); 12.09.2026 tarihinde belirlendi, 20.09.2026 tarihinde
     teslim alındı". Program tahsilat yapmaz; "teslim alındı" yalnız kayıttır.

@@ -164,7 +164,7 @@ def test_kartta_sinif_yok_okul_adi_baslik_tur_numara_ve_konum_kalibi_var() -> No
 
 
 def test_diger_personel_kartinda_md20_atfi_yok() -> None:
-    """Md. 20/1 kullanıcı kartını öğretmen ve öğrenciye öngörür; diğer personele atıf basılmaz."""
+    """Yön. Md. 20/1 kullanıcı kartını öğretmen ve öğrenciye öngörür; diğer personele atıf basılmaz."""
     personele_odunc_ac()
     ogretmen = uye(personel(member_kind=MemberKind.TEACHER))
     diger = uye(personel(member_kind=MemberKind.STAFF))

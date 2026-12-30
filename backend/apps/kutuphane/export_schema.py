@@ -249,7 +249,7 @@ EXTRA_COLUMNS: Final[tuple[ExportColumn, ...]] = (
         "is_rare_or_manuscript",
         "El Yazması / Nadir Eser",
         ExportKind.YES_NO,
-        "Nüshanın el yazması ya da nadir eser işareti (Md. 12/2).",
+        "Nüshanın el yazması ya da nadir eser işareti (Okul Kütüphaneleri Yönetmeliği Md. 12/2).",
     ),
     ExportColumn(
         "classification_source",

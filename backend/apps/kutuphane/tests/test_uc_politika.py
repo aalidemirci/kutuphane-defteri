@@ -1,7 +1,7 @@
 """Kütüphane politikası ve koleksiyon özeti uçları (F2 sözleşmesi §4).
 
 Politikanın iki kuralı burada uçtan uca sınanır: **ödünç süresi ayar DEĞİLDİR**
-(D19, Md. 18 "on beş gün") ve **PUT kısmidir** — bir sekmeden yapılan kayıt öbür
+(D19, Yön. Md. 18 "on beş gün") ve **PUT kısmidir** — bir sekmeden yapılan kayıt öbür
 sekmenin ayarlarını varsayılana döndürmez.
 """
 
@@ -39,7 +39,7 @@ class TestPolitikaUcu:
         assert not LibraryPolicy.objects.exists(), "okuma satır yazmamalı"
 
     def test_odunc_suresi_salt_okunur_ve_on_bes_gundur(self, istemci: APIClient) -> None:
-        """D19: Md. 18 süreyi sabitler; gövdede gönderilen değer yok sayılır."""
+        """D19: Yön. Md. 18 süreyi sabitler; gövdede gönderilen değer yok sayılır."""
         yanit = istemci.put(POLITIKA, {"loan_period_days": 30}, format="json")
 
         assert yanit.status_code == 200, yanit.json()
@@ -137,7 +137,7 @@ class TestOzetUcu:
         assert istemci.get(OZET).json()["next_barcode"] == govde["next_barcode"]
 
     def test_ozet_kisisel_veri_tasimaz(self, istemci: APIClient) -> None:
-        """Pano kartı ve Md. 7 eşiği için; ad, numara ya da üye bilgisi YOKTUR."""
+        """Pano kartı ve Yön. Md. 7 eşiği için; ad, numara ya da üye bilgisi YOKTUR."""
         ortak.nusha()
 
         govde: dict[str, Any] = istemci.get(OZET).json()

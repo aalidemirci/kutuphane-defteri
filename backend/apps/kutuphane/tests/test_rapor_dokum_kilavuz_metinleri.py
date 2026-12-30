@@ -124,7 +124,7 @@ def test_raporlar_bolumundeki_her_alinti_atif_yapilan_metinde_birebir() -> None:
     assert len(alintilar) == len(kaynaklar), alintilar
     for alinti in alintilar:
         assert any(alinti in kaynak for kaynak in kaynaklar.values()), alinti
-    # Md. 7/1 fıkranın İLK cümlesidir; Kılavuz 7'nin alıntısı son maddenin ilk cümlesidir.
+    # Yön. Md. 7/1 fıkranın İLK cümlesidir; Kılavuz 7'nin alıntısı son maddenin ilk cümlesidir.
     md_7 = next(a for a in alintilar if a.startswith("Kitap sayısı"))
     assert kaynaklar["Yönetmelik Md. 7/1"].startswith(md_7)
     kilavuz_7 = next(a for a in alintilar if a.startswith("En çok kitap okuyan"))
@@ -206,33 +206,34 @@ def test_dokumler_alintisiz_atiflari_fikranin_metnine_dayanir() -> None:
     metin = _bolum("dokumler")
     # TMY 10/1-a-4: süreli yayın için Varlık İşlem Fişi düzenlenmez (ciltletilmiş olan hariç).
     assert (
-        "dergi ve gazete gibi süreli yayınlar için Varlık İşlem Fişi düzenlenmez (md. 10/1-a-4)"
+        "dergi ve gazete gibi süreli yayınlar için Varlık İşlem Fişi düzenlenmez (TMY md. 10/1-a-4)"
         in (metin)
     )
     md_10_1 = _fikra(_TMY, 10, 1)
     assert "süreli yayınlardan ciltletilmiş olanlar hariç" in md_10_1
     assert "4) Dergi ve gazete gibi süreli yayınlar" in _bent(md_10_1, "a", "b")
     # TMY 15/4: cilt birliği sağlananlar ciltletildikten sonra kayda alınır.
-    assert "cilt birliği sağlananlar ciltletildikten sonra kayda alınır (md. 15/4)" in metin
+    assert "cilt birliği sağlananlar ciltletildikten sonra kayda alınır (TMY md. 15/4)" in metin
     assert "cilt birliği sağlananlar, ciltletildikten sonra" in _fikra(_TMY, 15, 4)
     # TMY 34/1: yönetim hesabının büyüklükleri.
-    assert "Taşınır mal yönetim hesabının büyüklükleri (md. 34/1)" in metin
+    assert "Taşınır mal yönetim hesabının büyüklükleri (TMY md. 34/1)" in metin
     assert "önceki yıldan devredilen, yılı içinde giren, çıkan ve ertesi yıla devredilen" in (
         _fikra(_TMY, 34, 1)
     )
     # TMY 34/2-c ve 34/3-a ikinci cümle: Kütüphane Yönetim Hesabı Cetveli kimin hesabındadır.
-    assert "kütüphane olarak faaliyet gösteren harcama birimlerinin hesabındadır (md. 34/2-c)" in (
-        metin
+    assert (
+        "kütüphane olarak faaliyet gösteren harcama birimlerinin hesabındadır (TMY md. 34/2-c)"
+        in (metin)
     )
     assert "kütüphane olarak faaliyet gösteren harcama birimlerinde Müze/Kütüphane Yönetim" in (
         _bent(_fikra(_TMY, 34, 2), "c", "ç")
     )
-    assert "gerekli görürse bu cetveli ayrıca düzenleyebilir (md. 34/3-a)" in metin
+    assert "gerekli görürse bu cetveli ayrıca düzenleyebilir (TMY md. 34/3-a)" in metin
     assert "kütüphane materyalleri bulunan kamu idareleri, gerekli görülmesi hâlinde" in (
         _bent(_fikra(_TMY, 34, 3), "a", "b")
     )
     # KVKK 13/2: otuz gün.
-    assert "en geç otuz gün içinde sonuçlandırılır (md. 13/2)" in metin
+    assert "en geç otuz gün içinde sonuçlandırılır (KVKK md. 13/2)" in metin
     assert "en geç otuz gün içinde" in _fikra(_KVKK, 13, 2)
 
 
@@ -289,10 +290,10 @@ def test_bakanlik_sistemi_ayari_adi_varsayilani_ve_aydinlatma_metni() -> None:
 # ---------------------------------------------------------------------------
 def test_sayim_bolumunun_yil_sonu_isareti_atiflari_metne_dayanir() -> None:
     metin = _bolum("sayim")
-    assert "Cetvel yıl sonu hesabı için düzenlenir (md. 10/1-ğ, 32/9)" in metin
+    assert "Cetvel yıl sonu hesabı için düzenlenir (TMY md. 10/1-ğ, 32/9)" in metin
     assert "yıl sonu hesaplarına" in _bent(_fikra(_TMY, 10, 1), "ğ", "h")
     assert "yıl sonu hesabını oluşturur" in _fikra(_TMY, 32, 9)
-    assert "harcama yetkilisinin gerekli gördüğü ara sayımdır (md. 32/1)" in metin
+    assert "harcama yetkilisinin gerekli gördüğü ara sayımdır (TMY md. 32/1)" in metin
     assert "harcama yetkilisinin gerekli gördüğü durum ve zamanlarda" in _fikra(_TMY, 32, 1)
 
 

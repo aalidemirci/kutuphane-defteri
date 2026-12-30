@@ -1,14 +1,14 @@
-"""El yazması ve nadir eserler listesi — Md. 12/2 (F8; D14, E8).
+"""El yazması ve nadir eserler listesi — Yön. Md. 12/2 (F8; D14, E8).
 
-Md. 12/2: "Seçim ve Ayıklama Komisyonu tarafından tespit edilen el yazmaları ve
+Yön. Md. 12/2: "Seçim ve Ayıklama Komisyonu tarafından tespit edilen el yazmaları ve
 nadir eserler listesi, Genel Müdürlüğe gönderilir."
 
 KURALLAR (testle kilitli — `tests/test_nadir_eser.py`):
 
 1. Listeye yalnız `Copy.is_rare_or_manuscript` işaretli, canlı ve elde bulunan
    (kayıttan düşülmemiş, devredilmemiş) nüsha girer.
-2. Liste bir **komisyon kararına bağlıdır** (D14: OYS'de bağ yoktu). Karar Md.
-   12'nin kararıdır ve "Ayıklama" türündedir (D7 — Md. 12 "Bakım, onarım ve
+2. Liste bir **komisyon kararına bağlıdır** (D14: OYS'de bağ yoktu). Karar Yön. Md.
+   12'nin kararıdır ve "Ayıklama" türündedir (D7 — Yön. Md. 12 "Bakım, onarım ve
    ayıklama" başlığı altındadır; ayrı bir karar türü açılmadı). Karar hazırlık
    sırasında boş olabilir, gönderimden önce bağlanır (DB kısıtı).
 3. Gönderim tarihi (ve varsa gönderme yazısının sayısı) yazılınca liste
@@ -67,7 +67,8 @@ ALREADY_LISTED_MESSAGE = "Nüsha bu listede zaten var."
 ITEM_NOT_IN_SUBMISSION_MESSAGE = "Satır bu listeye ait değil."
 NO_ITEMS_MESSAGE = "Listede en az bir nüsha olmalıdır."
 DECISION_REQUIRED_MESSAGE = (
-    "Liste, Seçim ve Ayıklama Komisyonunun kararına bağlıdır (Md. 12/2): önce kararı seçin."
+    "Liste, Seçim ve Ayıklama Komisyonunun kararına bağlıdır (Okul Kütüphaneleri Yönetmeliği Md. "
+    "12/2): önce kararı seçin."
 )
 SENT_ON_REQUIRED_MESSAGE = "Gönderim tarihini yazın."
 SENT_IN_FUTURE_MESSAGE = "Gönderim tarihi bugünden sonra olamaz."

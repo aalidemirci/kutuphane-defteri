@@ -10,7 +10,7 @@
 //    pusulası (kişinin BÜTÜN açık ödünçleri) ve sınıf kitaplıkları.
 // 3. Son sınıflar ve okuldan ayrılanlar — açık ödünç ve teslim listesi (ilişik listesi).
 // 4. İlişik ve belgeler — mezuniyetten önce "Kütüphaneden ilişiği yoktur" belgeleri.
-// 5. Yıl sonu raporu (F8) — Md. 12/1: kaynaklar gözden geçirilir, tespit edilen hususlar
+// 5. Yıl sonu raporu (F8) — Yön. Md. 12/1: kaynaklar gözden geçirilir, tespit edilen hususlar
 //    raporla okul müdürlüğüne bildirilir. Adım kayıt yazmaz; Yıl Sonu Raporu ekranına
 //    götürür. "Tamam" işareti rapor sonlandırılınca konur (sunucunun `steps`'ine girmez,
 //    `annual_review` alanından okunur).
@@ -571,7 +571,7 @@ function IlisikAdimi({ ozet }: { ozet: YilSonuOzeti }) {
 }
 
 // ---------------------------------------------------------------------------
-// 5. Yıl sonu raporu (F8 — Md. 12/1, E9)
+// 5. Yıl sonu raporu (F8 — Yön. Md. 12/1, E9)
 // ---------------------------------------------------------------------------
 
 function RaporAdimi({ ozet }: { ozet: YilSonuOzeti }) {
@@ -592,8 +592,9 @@ function RaporAdimi({ ozet }: { ozet: YilSonuOzeti }) {
       />
       <p className="max-w-3xl text-body-medium text-on-surface">
         Ders yılı sonunda kütüphane kaynakları gözden geçirilir ve tespit edilen hususlar raporla
-        okul müdürlüğüne bildirilir (Yönetmelik Md. 12/1). Rapor kitap durumunu, yıl içinde
-        kazandırılan, ayıklanan ve devredilen kaynakları ve kişisiz ödünç sayılarını taşır.
+        okul müdürlüğüne bildirilir (Okul Kütüphaneleri Yönetmeliği Md. 12/1). Rapor kitap durumunu,
+        yıl içinde kazandırılan, ayıklanan ve devredilen kaynakları ve kişisiz ödünç sayılarını
+        taşır.
       </p>
       <MetinBaglantisi to={YIL_SONU_RAPORU_ADRESI}>Yıl Sonu Raporu'nu aç</MetinBaglantisi>
     </Card>

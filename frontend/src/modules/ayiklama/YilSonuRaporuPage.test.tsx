@@ -1,4 +1,4 @@
-// Yıl Sonu Raporu (F8; Md. 12/1, E9): etkin yılın raporu yoksa "Raporu hazırla" · rapor
+// Yıl Sonu Raporu (F8; Yön. Md. 12/1, E9): etkin yılın raporu yoksa "Raporu hazırla" · rapor
 // alanları (sayı, tarih, tespit edilen hususlar — "Kişi adı yazmayın.") · sonlandırma ve
 // geri alma (onaylı) · kişisiz sayılar · belge basımı · ders yılı seçici. Uydurma veri.
 

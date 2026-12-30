@@ -4,9 +4,9 @@ Kütüphane masasında internet yoksa özellik ölmez: künyesi eksik eserlerin
 **ISBN listesi dışa aktarılır** → internetli **başka bir cihazda** doldurulur →
 dosya geri aktarılır ve aynı ön izleme/onay ekranından geçer.
 
-**Ayrı cihaz demektir** (Yönerge 11/18): kurum bilgisayarına telefon, mobil
+**Ayrı cihaz demektir** (BSG Yönergesi 11/18): kurum bilgisayarına telefon, mobil
 modem ya da kişisel erişim noktası bağlanarak internet alınamaz. Taşımada
-Yönerge 10/4-10/5'teki taşınabilir bellek kuralları geçerlidir. Bu iki cümle
+BSG Yönergesi 10/4-10/5'teki taşınabilir bellek kuralları geçerlidir. Bu iki cümle
 kılavuza ve dosyanın "Bilgi" sayfasına yazılır.
 
 **Dosya kişisel veri taşımaz** (§8.5): satırlar kitap künyesidir; ödünç, üye,
@@ -56,6 +56,7 @@ from apps.kutuphane.kunye.oneri import (
     KunyeOnerisi,
     gecerli_yil,
 )
+from apps.kutuphane.mevzuat import YONERGE
 from apps.kutuphane.models import Work
 
 #: Belgenin adı (indirme adı ve ekrandaki kart başlığı).
@@ -97,14 +98,15 @@ KAYNAK_ADI = "Çevrimdışı künye dosyası"
 #: "Yönerge = Bilgi ve Sistem Güvenliği Yönergesi" diye sabitlenmiştir
 #: (CLAUDE.md §2-13: atıf depodaki metinden doğrulanır). Okul bu dosyayı
 #: BTR'ye ya da müdürlüğe gösterdiğinde ad tutmalıdır.
-YONERGE_ADI = "Millî Eğitim Bakanlığı Bilgi ve Sistem Güvenliği Yönergesi"
+YONERGE_ADI = YONERGE
 
 BILGI_SATIRLARI: tuple[str, ...] = (
     "Bu dosya, künyesi eksik eserlerin ISBN listesidir.",
     "Boş hücreleri internete bağlı BAŞKA bir cihazda doldurun, dosyayı programa geri yükleyin.",
     "Kurum bilgisayarına telefon, mobil modem ya da kişisel erişim noktası bağlanarak "
-    f"internet alınamaz ({YONERGE_ADI} 11/18).",
-    "Taşınabilir bellekle taşırken Yönerge 10/4 ve 10/5 kuralları geçerlidir.",
+    f"internet alınamaz ({YONERGE_ADI} md. 11/18).",
+    "Taşınabilir bellekle taşırken Bilgi ve Sistem Güvenliği Yönergesi md. 10/4 ve 10/5 "
+    "kuralları geçerlidir.",
     "“Eser No” ve “ISBN” sütunlarını DEĞİŞTİRMEYİN: eşleşme bu iki sütundan yapılır.",
     "Çevirmen sütunu yoktur; çeviri eserde çevirmeni programda elle yazın.",
     "Dosyaya öğrenci, veli ya da personel bilgisi yazmayın; bu dosya yalnız kitap künyesi taşır.",

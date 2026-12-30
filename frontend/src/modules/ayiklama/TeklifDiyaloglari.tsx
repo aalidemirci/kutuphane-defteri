@@ -53,7 +53,7 @@ export const HASAR_ONERILERI_BASLIGI = "Hasar dosyalarının kayıttan düşme �
 
 /**
  * Ayıklamaya KONMAYAN kayıttan düşme önerileri (25.09.2026 kullanıcı kararı, tasarım F8 ekleri
- * 34): Md. 12/1'in bentleri kaybı ve hasarı saymaz; kayıp ve hasar dosyasının önerisi sayımda
+ * 34): Yön. Md. 12/1'in bentleri kaybı ve hasarı saymaz; kayıp ve hasar dosyasının önerisi sayımda
  * kayıp/hasar tutanağıyla düşülür. Liste yalnız "öneri nereye gitti" sorusunu cevaplar;
  * seçim yoktur.
  */
@@ -75,7 +75,7 @@ function OneriListesi({ baslik, oneriler }: { baslik: string; oneriler: Kayittan
   );
 }
 
-/** Gerekçe seçeneklerinin etiketi: ad + bent ("Aşırı kullanımdan yıpranmış (Md. 12/1-a)"). */
+/** Gerekçe seçeneklerinin etiketi: ad + bent ("Aşırı kullanımdan yıpranmış (Yön. Md. 12/1-a)"). */
 function gerekceSecenekleri() {
   return kodSecenekleri(GEREKCE_TR).map((s) => ({
     ...s,
@@ -129,7 +129,7 @@ function GerekceAlanlari({
         }}
         options={gerekceSecenekleri()}
         error={errors.reason}
-        helperText="Yönetmelik Md. 12/1'de sayılan nedenler."
+        helperText="Okul Kütüphaneleri Yönetmeliği Md. 12/1'de sayılan nedenler."
       />
       <Select
         label="TMY yolu"
@@ -144,7 +144,7 @@ function GerekceAlanlari({
           gerekce === ""
             ? "Önce gerekçeyi seçin; yol gerekçeye göre kendiliğinden gelir."
             : gerekce === "LEVEL_MISMATCH"
-              ? "Md. 12/1, yaş ve gelişim düzeyine uygun olmayan kaynağın (Md. 10/1-b) uygun okullara veya kurumlara devrini ister; program kurumun düzeyine uygun olmayan kaynağı da devir yoluna bağlar."
+              ? "Okul Kütüphaneleri Yönetmeliği Md. 12/1, yaş ve gelişim düzeyine uygun olmayan kaynağın (Kütüphane Yön. Md. 10/1-b) uygun okullara veya kurumlara devrini ister; program kurumun düzeyine uygun olmayan kaynağı da devir yoluna bağlar."
               : gerekce === "WORN"
                 ? "Kendiliğinden seçilir. Ekonomik ömrü bittiyse hurdaya ayırma (TMY 28) seçilebilir."
                 : "Gerekçeye göre kendiliğinden seçilir."
@@ -754,7 +754,7 @@ export function OnayDiyalogu({
         {hata && <ErrorBand hata={hata} />}
         <p className="text-body-small text-on-surface-variant">
           Kayıttan düşmeyi ve devri harcama yetkilisi onaylar (Taşınır Mal Yönetmeliği md. 10/1-e,
-          28/4; devirde md. 24, 31). Onay, imzalı belgenin tarihiyle işlenir; nüshalar ancak
+          28/4; devirde TMY md. 24, 31). Onay, imzalı belgenin tarihiyle işlenir; nüshalar ancak
           “Uygula” ile kayıttan düşülür ya da devredilir.
         </p>
         {kurumsuz.length > 0 && (

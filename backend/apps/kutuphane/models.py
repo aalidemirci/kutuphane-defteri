@@ -10,7 +10,7 @@ fazlarında (F7-F9) eklenir.
 Bu fazın kararları (tasarım §6.2, F2 sözleşmesi §1):
 
 - **`LibraryPolicy`'de ödünç süresi alanı YOKTUR** (D19, CLAUDE.md §2-6).
-  Md. 18: "Bir kitabı ödünç alma süresi on beş gündür." OYS'nin 1-15 arası
+  Yön. Md. 18: "Bir kitabı ödünç alma süresi on beş gündür." OYS'nin 1-15 arası
   ayarlanabilir alanı ALINMADI: mevzuatın sabit koyduğu bir süreyi ayara
   açmak, okulu farkında olmadan hükme aykırı bir uygulamaya sokar.
 - **Türkçe anahtar alanları** (`search_key`, `sort_key`, `author_sort_key`,
@@ -41,15 +41,15 @@ Bu fazın kararları (tasarım §6.2, F2 sözleşmesi §1):
   (gerekçeler şifreli). Kurallar `services.memberships` ve
   `services.circulation`'dadır.
 - **F7 (teslim, kayıp, hasar, onarım)**: `Delivery` (sınıf kitaplığına ya da
-  öğretmene teslim — ödünç DEĞİLDİR, U11), `LossDamageCase` (Md. 19; sorumlu
+  öğretmene teslim — ödünç DEĞİLDİR, U11), `LossDamageCase` (Yön. Md. 19; sorumlu
   notu şifreli, bedel yalnız kayıt) ve `CopyRepair` (D3: onarıma gönder /
   onarımdan dön). `Loan`'a "Kayba dönüştü" durumu eklenir. Kurallar
   `services.deliveries` ve `services.loss_damage`'dadır.
 - **F8 (ayıklama, nadir eser, yıl sonu raporu)**: `WeedingBatch` + `WeedingItem`
-  (Md. 12/1; D15 — kalem silme, teklifi geri çekme; E7 tablosu gerekçeden TMY
+  (Yön. Md. 12/1; D15 — kalem silme, teklifi geri çekme; E7 tablosu gerekçeden TMY
   yoluna DB kısıtıdır; TMY komisyonu adları ve harcama yetkilisi şifreli),
-  `RareWorksSubmission` + satırları (Md. 12/2; D14 — komisyon kararı bağı) ve
-  `AnnualLibraryReview` (Md. 12/1, E9 — kişisiz, sonlandırılınca dondurulur).
+  `RareWorksSubmission` + satırları (Yön. Md. 12/2; D14 — komisyon kararı bağı) ve
+  `AnnualLibraryReview` (Yön. Md. 12/1, E9 — kişisiz, sonlandırılınca dondurulur).
   Kurallar `services.weeding`, `services.rare_works`, `services.annual_review`.
 - **F9 (sayım)**: `StockTake` + `StockTakeItem` (TMY 32 — başlangıçta anlık
   görüntü; iki AYRI seçenek: TMY 32/3 durdurması ve sayım için hizmet arası;
@@ -79,6 +79,7 @@ from django.utils import timezone
 from apps.kutuphane import card_numbers, keys
 from apps.kutuphane import isbn as isbn_module
 from apps.kutuphane.import_schema import MAX_COPIES_PER_ROW
+from apps.kutuphane.mevzuat import HURDA_KOMISYONU_EN_AZ, SAYIM_KURULU_EN_AZ
 from shared.crypto import EncryptedCharField, EncryptedTextField, blind_index
 from shared.models import BaseModel
 
@@ -132,9 +133,9 @@ class ClassificationSource(models.TextChoices):
 
 
 class AcquisitionMethod(models.TextChoices):
-    """Edinim yolu (Md. 10/5 kapalı listesi + iki kayıt-içi giriş).
+    """Edinim yolu (Yön. Md. 10/5 kapalı listesi + iki kayıt-içi giriş).
 
-    Md. 10/5 *dışarıdan sağlama* yollarını sayar: MINISTRY/PURCHASE/DONATION/
+    Yön. Md. 10/5 *dışarıdan sağlama* yollarını sayar: MINISTRY/PURCHASE/DONATION/
     EXCHANGE. INVENTORY_FOUND (sayım fazlasının kayda alınması — TMY Md. 17,
     32/7) ve EXISTING_STOCK (mevcut koleksiyonun programa ilk aktarımı — dış
     edinim değil, kayıt işlemi) kayıt-içi girişlerdir.
@@ -157,7 +158,7 @@ class CopyStatus(models.TextChoices):
     bayrağından (`is_reference`) türetilir.
 
     DELIVERED (U11): sınıf kitaplığına ya da öğretmene teslim. Teslim ödünç
-    DEĞİLDİR, Md. 18 sayı sınırı uygulanmaz (§9-11); açık teslimi olan nüsha
+    DEĞİLDİR, Yön. Md. 18 sayı sınırı uygulanmaz (§9-11); açık teslimi olan nüsha
     `Delivery` kaydıyla eşleşir (`services.deliveries`). IN_REPAIR'in giriş ve
     çıkış yolu `services.loss_damage`'dadır (D3; kayıt `CopyRepair`).
     LOST: kayıp bildirimiyle girilir, dosya çözülünce (bulundu, aynısı temin
@@ -168,7 +169,7 @@ class CopyStatus(models.TextChoices):
     WITHDRAWN_DAMAGED (F9): hasar dosyasında kayıttan düşme önerilen nüshanın
     sayımda TMY 27/1 yolundan (kullanılamaz hâle gelme), kayıp/hasar tutanağıyla
     komisyonsuz — harcama yetkilisinin onayıyla (10/1-e) — düşülmesi (tasarım F8
-    ekleri 34). "Ayıklandı" DEĞİLDİR: hasar Md. 12/1'in bentlerinden değildir.
+    ekleri 34). "Ayıklandı" DEĞİLDİR: hasar Yön. Md. 12/1'in bentlerinden değildir.
     """
 
     AVAILABLE = "AVAILABLE", "Rafta"
@@ -195,7 +196,7 @@ TERMINAL_COPY_STATUSES: tuple[str, ...] = (
 
 
 class CommissionDecisionType(models.TextChoices):
-    """Seçim ve Ayıklama Komisyonu karar türü (Md. 4/1-ı, 10/1).
+    """Seçim ve Ayıklama Komisyonu karar türü (Yön. Md. 4/1-ı, 10/1).
 
     Tür denetimi D7'nin düzeltmesidir: OYS türü kaydediyor ama kullanırken
     denetlemiyordu — bir ayıklama kararı bağış edinimine, bir bağış kararı
@@ -232,9 +233,9 @@ class LibraryPolicy(BaseModel):
     """Kütüphane politikası — tek satır (singleton, pk=1). Kişisel veri taşımaz.
 
     Sayısal sınırlar koda gömülmez, buradan okunur; mevzuatın üst sınırı
-    validator ile zorlanır (üstüne çıkılamaz — Md. 18).
+    validator ile zorlanır (üstüne çıkılamaz — Yön. Md. 18).
 
-    **Ödünç süresi alanı YOKTUR** (D19): Md. 18 süreyi "on beş gün" olarak
+    **Ödünç süresi alanı YOKTUR** (D19): Yön. Md. 18 süreyi "on beş gün" olarak
     sabitler. Süre `shared`/servis sabitidir (F6), ayar değildir.
 
     `staff_loans_enabled` (diğer personele ödünç): Yönetmelikte ayrıca
@@ -434,7 +435,7 @@ class LibraryPolicy(BaseModel):
 
 
 class Section(BaseModel):
-    """Bölüm — kontrollü liste (Md. 4/1-a, 6/1; sözlük: "bölüm", "raf" değil).
+    """Bölüm — kontrollü liste (Yön. Md. 4/1-a, 6/1; sözlük: "bölüm", "raf" değil).
 
     Yönetmeliğin "alan"ı ortaöğretimde konu bölümüdür. Serbest metin yerine
     kontrollü liste seçildi (tasarım §6.2): Excel'den gelen "Edebiyat", "edebiyat
@@ -495,9 +496,9 @@ def _with_derived_update_fields(kwargs: dict[str, Any], derived: tuple[str, ...]
 
 
 class Work(BaseModel):
-    """Eser — bibliyografik künye (Md. 8/1-a, 11/1). Kişisel veri taşımaz.
+    """Eser — bibliyografik künye (Yön. Md. 8/1-a, 11/1). Kişisel veri taşımaz.
 
-    Üç katalog ekseni (kaynak adı / yazar adı / konu — Md. 11/1) hem aramada hem
+    Üç katalog ekseni (kaynak adı / yazar adı / konu — Yön. Md. 11/1) hem aramada hem
     sıralamada Türkçe anahtar alanlarıyla çalışır (T7, D2):
 
     - `search_key`: ad + yazar + konu + ISBN, katlanmış. Arama ham alanlarda
@@ -656,7 +657,7 @@ class Work(BaseModel):
 
 
 class Copy(BaseModel):
-    """Nüsha — fiziksel taşınır (TMY Kütüphane Defteri, Md. 9/1-ç). Kişisel veri yok.
+    """Nüsha — fiziksel taşınır (Kütüphane Defteri, TMY md. 9/1-ç). Kişisel veri yok.
 
     **Tanımlayıcı tablosu** (SU-11, UY-22, sözlük §1):
 
@@ -673,7 +674,7 @@ class Copy(BaseModel):
     sorusunun iki cevabı olamaz.
 
     Durum geçişleri YALNIZ servislerdedir. `is_loanable` ödünç verilebilirliğin
-    TEK türetimidir (Md. 14/1-a, 16/1).
+    TEK türetimidir (Yön. Md. 14/1-a, 16/1).
     """
 
     work = models.ForeignKey(
@@ -794,7 +795,7 @@ class Copy(BaseModel):
 
     @property
     def is_loanable(self) -> bool:
-        """Ödünç verilebilirliğin TEK türetimi (Md. 14/1-a, 16/1; §9-3).
+        """Ödünç verilebilirliğin TEK türetimi (Yön. Md. 14/1-a, 16/1; §9-3).
 
         Ödünç verilmeyenler: danışma kaynağı, piyasada mevcudu olmayan eser,
         süreli yayın ve DİJİTAL kaynak (e-kitap, e-veri tabanı — rafta durmaz,
@@ -863,15 +864,15 @@ class CopyCounter(models.Model):
 
 
 class CommissionDecision(BaseModel):
-    """Seçim ve Ayıklama Komisyonu kararı (Md. 4/1-ı, 10/1).
+    """Seçim ve Ayıklama Komisyonu kararı (Yön. Md. 4/1-ı, 10/1).
 
     Komisyon başkanı ilçe millî eğitim müdürlüğü şube müdürüdür; program
     kullanıcısı değildir — başkan ve katılımcılar serbest metindir ve KİŞİ ADI
     taşıdıkları için ŞİFRELİDİR (§6.3). Başkanın unvanı şifrelenmez: kişiyi tek
     başına tanımlamaz ve listelerde süzgeç olarak kullanılır.
 
-    Program seçim kriterlerini (Md. 10/1 a-f) DENETLEMEZ; komisyonun kararını
-    kayıt altına alır (Md. 10/1-2).
+    Program seçim kriterlerini (Yön. Md. 10/1 a-f) DENETLEMEZ; komisyonun kararını
+    kayıt altına alır (Yön. Md. 10/1-2).
     """
 
     decision_type = models.CharField(
@@ -902,10 +903,10 @@ class CommissionDecision(BaseModel):
 
 
 class Acquisition(BaseModel):
-    """Edinim partisi (Md. 10/5 + TMY dayanaklı iki kayıt-içi giriş).
+    """Edinim partisi (Yön. Md. 10/5 + TMY dayanaklı iki kayıt-içi giriş).
 
     Her nüsha bir edinimden gelir (`Copy.acquisition` zorunlu). Bağışta
-    (DONATION) komisyon kararı ZORUNLUDUR (Md. 10/3 — DB kısıtı); kararın
+    (DONATION) komisyon kararı ZORUNLUDUR (Yön. Md. 10/3 — DB kısıtı); kararın
     TÜRÜNÜN denetimi servistedir (D7).
 
     `source_note` bağışçının ya da satıcının adını taşıyabilir → ŞİFRELİDİR
@@ -949,7 +950,7 @@ class Acquisition(BaseModel):
             models.Index(fields=["method", "date"], name="kutuphane_acq_method_idx"),
         ]
         constraints = [
-            # Md. 10/3: bağış Seçim ve Ayıklama Komisyonu değerlendirmesinden geçer.
+            # Yön. Md. 10/3: bağış Seçim ve Ayıklama Komisyonu değerlendirmesinden geçer.
             models.CheckConstraint(
                 name="ck_acquisition_donation_needs_commission",
                 condition=~models.Q(method=AcquisitionMethod.DONATION)
@@ -978,7 +979,7 @@ class DonationItemDecision(models.TextChoices):
 
 
 class DonationIntake(BaseModel):
-    """Bağış ön kaydı — komisyon kararına kadar NÜSHA AÇILMAZ (SU-23, Md. 10/3).
+    """Bağış ön kaydı — komisyon kararına kadar NÜSHA AÇILMAZ (SU-23, Yön. Md. 10/3).
 
     Okula bağış gelir gelmez kataloğa girmek iki yanlış doğurur: komisyon
     reddederse kayıttan düşme işlemi gerekir, kabul ederse edinim tarihi
@@ -1916,7 +1917,7 @@ class MemberType(models.TextChoices):
 
     Öğrenci üyeliği öğrenci türündedir; personelde tür `Personnel.member_kind`'dan
     okunur. Saklanmamasının nedeni tutarlılıktır: personelin türü e-Okul
-    aktarımında değişirse (öğretmen → diğer personel) Md. 18 sayı sınırı da
+    aktarımında değişirse (öğretmen → diğer personel) Yön. Md. 18 sayı sınırı da
     kendiliğinden değişmelidir; üyelik satırındaki eski bir kopya bunu bozardı.
     """
 
@@ -1938,13 +1939,13 @@ class TerminationReason(models.TextChoices):
     OYS nedeni doğrulamıyordu ve boş kalabiliyordu (D12). Burada DB kısıtı hem
     listeyi hem zorunluluğu söyler. Serbest metin YOKTUR (kişisel bilgi yazılmasın).
 
-    - `LEFT_SCHOOL`: ayrılış kancası yazar (Md. 16/3'ün amacına uygun olarak
+    - `LEFT_SCHOOL`: ayrılış kancası yazar (Yön. Md. 16/3'ün amacına uygun olarak
       yerel kayıtta da üyelik sonlanır — §9-8). Elle seçilmez: ayrılan kişi
       Kişiler ekranında "Ayrıldı olarak işaretle" ile işlenir.
     - `MERGED`: personel birleştirmesinde hedefin zaten aktif üyeliği varsa
       kaynağın üyeliği bu nedenle sonlanır. Elle seçilmez.
     - `MEMBER_REQUEST`, `RECORD_ERROR`: yöneticinin elle sonlandırması
-      (`MANUAL_TERMINATION_REASONS`). Üyelik isteğe bağlıdır (Md. 17/1).
+      (`MANUAL_TERMINATION_REASONS`). Üyelik isteğe bağlıdır (Yön. Md. 17/1).
     """
 
     LEFT_SCHOOL = "LEFT_SCHOOL", "Okuldan ayrıldı"
@@ -1961,7 +1962,7 @@ MANUAL_TERMINATION_REASONS: tuple[str, ...] = (
 
 
 class Membership(BaseModel):
-    """Kütüphane üyeliği (Md. 16-17, 20) — kişi verisi taşır.
+    """Kütüphane üyeliği (Yön. Md. 16-17, 20) — kişi verisi taşır.
 
     Üye XOR ile öğrenciye YA DA personele bağlanır (DB kısıtı). Kişi başına tek
     AKTİF üyelik vardır (kısmi teklik kısıtları); dönen kişiye YENİ satır ve
@@ -2228,7 +2229,7 @@ class LoanStatus(models.TextChoices):
     """Ödünç durumu. "Gecikmiş" DURUM DEĞİLDİR: `status=OPEN` ve `due_date < bugün`
     sorgusudur (selectors).
 
-    LOST_CONVERTED (F7, Md. 19): ödünçteki nüsha kayıp bildirilince ödünç KAPANIR
+    LOST_CONVERTED (F7, Yön. Md. 19): ödünçteki nüsha kayıp bildirilince ödünç KAPANIR
     ve kayıp dosyasına (`LossDamageCase`) dönüşür. Kapanan ödünç sayı sınırına ve
     gecikmeye sayılmaz; kişinin yükümlülüğü çözülmemiş kayıp dosyası olarak sürer
     (ilişik listesi). Nüsha bulunursa ödünç yeniden AÇILMAZ, dosya "Bulundu" ile
@@ -2243,7 +2244,7 @@ class OverrideReason(models.TextChoices):
     """Gecikme engeli istisnasının gerekçesi — kapalı liste (§4.4, §6.2; D12).
 
     İstisna YALNIZ politika kuralı olan gecikme engeline (`block_loan_if_overdue`)
-    ve YALNIZ yönetici kipinde tanınır. Md. 18 sayı sınırı ve Md. 16/1
+    ve YALNIZ yönetici kipinde tanınır. Yön. Md. 18 sayı sınırı ve Yön. Md. 16/1
     kaynakları hiçbir kipte istisna almaz — onlar için gerekçe alanı YOKTUR.
     Seçilen gerekçeye ayrıca açıklama zorunludur (`Loan.override_note`).
     """
@@ -2268,7 +2269,7 @@ OVERRIDE_NOTE_HELP = "Sağlık ya da aile bilgisi yazmayın."
 
 
 class Loan(BaseModel):
-    """Ödünç kaydı (Md. 18, 21-23) — kişi verisi taşır (üyelik bağı).
+    """Ödünç kaydı (Yön. Md. 18, 21-23) — kişi verisi taşır (üyelik bağı).
 
     **Ödünç ≠ okuduğu kitap** (tasarım §3, §9-14): bu kayıt bir kitabın kimde
     olduğunu ve ne zaman döneceğini tutar; üye bazında konu ya da sınıf
@@ -2276,7 +2277,7 @@ class Loan(BaseModel):
 
     - `membership` SET_NULL: saklama süresi sonunda kişi bağı koparılır (§6.4,
       F11); ödünç satırı kişisiz istatistik için kalır.
-    - `due_date` iade tarihidir: `verilme günü + 15` (Md. 18, sabit) ve kapalı
+    - `due_date` iade tarihidir: `verilme günü + 15` (Yön. Md. 18, sabit) ve kapalı
       güne rastlarsa izleyen ilk açık gün (`services.circulation`). Uzatma, ceza
       ve harç YOKTUR — model bunlar için alan taşımaz.
     - **Bir nüshada tek açık ödünç** (§9-7): kısmi teklik kısıtı yarışta da
@@ -2287,7 +2288,7 @@ class Loan(BaseModel):
     - `override_reason` + `override_note`: gecikme engeli istisnası (kapalı
       liste + açıklama); ikisi de ŞİFRELİDİR (§6.3), ikisi birlikte dolar.
     - `cardless` + `cardless_reason`: kartsız ödünç (U12) işaretli kayıttır ve
-      gerekçesi (kapalı liste) ŞİFRELİDİR; Md. 23/1-a'dan sapma olarak kayda geçer.
+      gerekçesi (kapalı liste) ŞİFRELİDİR; Yön. Md. 23/1-a'dan sapma olarak kayda geçer.
     """
 
     copy = models.ForeignKey(
@@ -2418,7 +2419,7 @@ class Loan(BaseModel):
 
 
 # ---------------------------------------------------------------------------
-# F7 — teslim (U11), kayıp ve hasar (Md. 19), onarım (D3) — tasarım §6.2, §9-9, §9-11
+# F7 — teslim (U11), kayıp ve hasar (Yön. Md. 19), onarım (D3) — tasarım §6.2, §9-9, §9-11
 # ---------------------------------------------------------------------------
 class DeliveryRecipientKind(models.TextChoices):
     """Teslim alanın türü (sözlük: "sınıf kitaplığına teslim", "öğretmene teslim").
@@ -2444,7 +2445,7 @@ class DeliveryStatus(models.TextChoices):
 class Delivery(BaseModel):
     """Toplu teslim satırı — bir nüshanın sınıf kitaplığına ya da öğretmene teslimi (U11).
 
-    **Teslim ödünç DEĞİLDİR** (§9-11, sözlük): Md. 18 sayı sınırı ve on beş
+    **Teslim ödünç DEĞİLDİR** (§9-11, sözlük): Yön. Md. 18 sayı sınırı ve on beş
     günlük süre uygulanmaz, üyelik gerekmez; teslim alanın ödünç hakkından bir
     şey eksilmez. Aynı toplu teslimin satırları aynı belge no'yu taşır (E15
     teslim listesi; şube tesliminde Dayanıklı Taşınırlar Listesi işlevi — TMY
@@ -2586,16 +2587,16 @@ class CaseType(models.TextChoices):
 
 
 class CaseResolution(models.TextChoices):
-    """Kayıp/hasar dosyasının çözüm durumu — OYS `CaseResolution`'dan UYARLA (Md. 19).
+    """Kayıp/hasar dosyasının çözüm durumu — OYS `CaseResolution`'dan UYARLA (Yön. Md. 19).
 
-    Md. 19/1: "Ortaöğretim okul kütüphanelerinde hasara uğratılan veya kaybedilen
+    Yön. Md. 19/1: "Ortaöğretim okul kütüphanelerinde hasara uğratılan veya kaybedilen
     kaynak ilgili kişiden temin edilir, temin edilememesi hâlinde o günkü piyasa
     bedeli, hasara uğratan veya kaybeden kişiden alınır. Kaynak bedeli ile mevcudu
     varsa aynısı yoksa kaybedilenin kaydı silinerek başka eser satın alınır."
 
     - **Bedel yolları YALNIZ ortaöğretimde** (`PRICE_RESOLUTIONS`; kapı
       `services.loss_damage` — `SchoolConfig.kademe`). İlkokul ve ortaokulda
-      Md. 19 uygulanmaz: yalnız "Bulundu", "Aynısı temin edildi", "Onarıldı" ve
+      Yön. Md. 19 uygulanmaz: yalnız "Bulundu", "Aynısı temin edildi", "Onarıldı" ve
       "Kayıttan düşme önerildi" yolları vardır.
     - **Bedel iki adımdır** (25.09.2026 kullanıcı kararı): "Bedel belirlendi"
       (`PRICE_DETERMINED`; o günkü piyasa bedeli kaydedilir, kişinin açık işi
@@ -2609,7 +2610,7 @@ class CaseResolution(models.TextChoices):
     - OYS'nin `WRITTEN_OFF`'u ("Kayıttan düşüldü") ALINMADI: kayıttan düşme bir
       TMY işlemidir (sayım — F9); burada yalnız ÖNERİ işaretlenir
       (`WRITE_OFF_PROPOSED`, `LossDamageCase.write_off_proposed_at`). "Bedelle
-      başka eser alındı" da eski nüshanın kaydının silinmesini ister (Md. 19);
+      başka eser alındı" da eski nüshanın kaydının silinmesini ister (Yön. Md. 19);
       o da öneri işaretini taşır.
     - `REPAIRED` ("Onarıldı") OYS'de yoktu: D3 hasar dosyasının onarımla
       kapanmasıdır, bedel yolu değildir.
@@ -2655,7 +2656,7 @@ PERSON_OPEN_RESOLUTIONS: tuple[str, ...] = (
     CaseResolution.PENDING,
     CaseResolution.PRICE_DETERMINED,
 )
-#: Bedel yolları — YALNIZ ortaöğretimde başlar (Md. 19; `SchoolConfig.kademe`).
+#: Bedel yolları — YALNIZ ortaöğretimde başlar (Yön. Md. 19; `SchoolConfig.kademe`).
 PRICE_RESOLUTIONS: tuple[str, ...] = (
     CaseResolution.PRICE_DETERMINED,
     CaseResolution.PRICE_RECEIVED,
@@ -2698,14 +2699,14 @@ RESPONSIBLE_NOTE_HELP = (
 
 
 class LossDamageCase(BaseModel):
-    """Kayıp/hasar dosyası (Md. 19) — OYS'den UYARLA; kişi verisi taşır.
+    """Kayıp/hasar dosyası (Yön. Md. 19) — OYS'den UYARLA; kişi verisi taşır.
 
     - `copy` PROTECT; `membership`, `loan`, `delivery` SET_NULL: saklama süresi
       sonunda kişi bağı koparılır (§6.4, F11), dosya kişisiz istatistik (E9)
       için kalır.
     - `responsible_note` ŞİFRELİDİR (§6.3): üye olmayan sorumlunun adı ya da kısa
       açıklama. Anahtar yokken boş olmayan değer yazılmaz (fail-closed, 409).
-    - `market_price` YALNIZ KAYITTIR (Md. 19 "o günkü piyasa bedeli"): program
+    - `market_price` YALNIZ KAYITTIR (Yön. Md. 19 "o günkü piyasa bedeli"): program
       tahsilat yapmaz, ödeme alanı yoktur. Bedel yolları yalnız ortaöğretimde
       açılır (servis kapısı; DB kısıtı bedel yolunda bedelin dolu olmasını ister).
       İki adımın zamanı ayrı tutulur (E6): `price_determined_at` bedelle birlikte
@@ -2840,7 +2841,7 @@ class LossDamageCase(BaseModel):
                     )
                 ),
             ),
-            # Bedel yolunda bedel kaydı dolu (Md. 19).
+            # Bedel yolunda bedel kaydı dolu (Yön. Md. 19).
             models.CheckConstraint(
                 name="ck_lossdamagecase_price",
                 condition=~models.Q(resolution__in=PRICE_RESOLUTIONS)
@@ -2960,8 +2961,8 @@ class CopyRepair(BaseModel):
 
 
 # ---------------------------------------------------------------------------
-# F8 — ayıklama (Md. 12/1), nadir eser listesi (Md. 12/2), yıl sonu kütüphane
-# raporu (Md. 12/1, Kılavuz 2.4) — tasarım §6.2, §10 E7-E9, §13 D14-D15
+# F8 — ayıklama (Yön. Md. 12/1), nadir eser listesi (Yön. Md. 12/2), yıl sonu kütüphane
+# raporu (Yön. Md. 12/1, Kılavuz 2.4) — tasarım §6.2, §10 E7-E9, §13 D14-D15
 # ---------------------------------------------------------------------------
 class WeedingBatchStatus(models.TextChoices):
     """Ayıklama teklifinin yaşam döngüsü (OYS `WeedingBatchStatus` UYARLA — D15).
@@ -2969,7 +2970,7 @@ class WeedingBatchStatus(models.TextChoices):
     OYS'de zincir DRAFT → PROPOSED → APPROVED | REJECTED idi; teklifi geri çekme
     ve kalem silme yoktu (D15), Seçim ve Ayıklama Komisyonunun kararı ile
     harcama yetkilisinin onayı tek adımdı. Burada iki karar ayrıdır: ayıklamaya
-    Seçim ve Ayıklama Komisyonu karar verir (Md. 12/1), kayıttan düşmeyi ve
+    Seçim ve Ayıklama Komisyonu karar verir (Yön. Md. 12/1), kayıttan düşmeyi ve
     devri harcama yetkilisi onaylar (TMY 10/1-e, 28/4; devirde 24, 31). Nüsha
     durumu YALNIZ "Uygulandı" adımında değişir (teklif ≠ onay).
 
@@ -3003,14 +3004,14 @@ OPEN_WEEDING_STATUSES: tuple[str, ...] = (
 
 
 class WeedingReason(models.TextChoices):
-    """Ayıklama gerekçesi — KAPALI liste, Md. 12/1'in bentleri (a-ç).
+    """Ayıklama gerekçesi — KAPALI liste, Yön. Md. 12/1'in bentleri (a-ç).
 
-    Md. 12/1: "Ayıklama kapsamında; a) Aşırı kullanımdan dolayı yıpranan,
+    Yön. Md. 12/1: "Ayıklama kapsamında; a) Aşırı kullanımdan dolayı yıpranan,
     b) Bilimsel değeri kalmayan, c) Kurumun düzeyine uygun olmayan, ç) 10 uncu
     maddede belirtilen kriterlere uygun olmayan, eserler ayıklanır."
 
     `LEVEL_MISMATCH` 12/1-c ile 10/1-b'yi (yaş ve gelişim düzeyine uygunsuzluk)
-    birlikte karşılar: Md. 12/1 "10 uncu maddenin birinci fıkrasının (b)
+    birlikte karşılar: Yön. Md. 12/1 "10 uncu maddenin birinci fıkrasının (b)
     bendine uygun olmayan kaynaklar uygun okullara veya kurumlara devredilir"
     der. Bu yüzden 10/1-b gerekçesi `CRITERIA_MISMATCH` altında SEÇİLEMEZ
     (`WeedingCriterion.AGE_LEVEL`) ve düzeye uygunsuzluk yalnız devir yoluna
@@ -3024,11 +3025,11 @@ class WeedingReason(models.TextChoices):
 
 
 class WeedingCriterion(models.TextChoices):
-    """`CRITERIA_MISMATCH` (Md. 12/1-ç) kaleminde uyulmayan Md. 10 ölçütü.
+    """`CRITERIA_MISMATCH` (Yön. Md. 12/1-ç) kaleminde uyulmayan Yön. Md. 10 ölçütü.
 
-    Metinler Md. 10/1 bentlerinin ve 10/4'ün lafzından kısaltılmıştır.
+    Metinler Yön. Md. 10/1 bentlerinin ve 10/4'ün lafzından kısaltılmıştır.
     `AGE_LEVEL` (10/1-b) listede YALNIZ reddedilmek için vardır: 10/1-b'ye uygun
-    olmayan kaynak Md. 12/1 gereği DEVREDİLİR, 12/1-ç yoluyla hurdaya
+    olmayan kaynak Yön. Md. 12/1 gereği DEVREDİLİR, 12/1-ç yoluyla hurdaya
     ayrılamaz. Servis ve DB kısıtı bu seçimi reddeder; kullanıcı "Kurumun
     düzeyine uygun değil" gerekçesine yönlendirilir.
     """
@@ -3043,7 +3044,7 @@ class WeedingCriterion(models.TextChoices):
     PROHIBITED = "10_4", "Kütüphanede bulundurulamaz (Md. 10/4)"
 
 
-#: `CRITERIA_MISMATCH` kaleminde seçilebilen ölçütler (10/1-b HARİÇ — Md. 12/1).
+#: `CRITERIA_MISMATCH` kaleminde seçilebilen ölçütler (10/1-b HARİÇ — Yön. Md. 12/1).
 CRITERIA_MISMATCH_CRITERIA: tuple[str, ...] = tuple(
     deger for deger in WeedingCriterion.values if deger != WeedingCriterion.AGE_LEVEL
 )
@@ -3052,7 +3053,7 @@ CRITERIA_MISMATCH_CRITERIA: tuple[str, ...] = tuple(
 class WeedingTmyPath(models.TextChoices):
     """Ayıklanan nüshanın Taşınır Mal Yönetmeliği'ndeki çıkış yolu (tasarım §10 E7).
 
-    Md. 12/1: ayıklanan kaynakların "Taşınır Mal Yönetmeliği hükümlerine göre
+    Yön. Md. 12/1: ayıklanan kaynakların "Taşınır Mal Yönetmeliği hükümlerine göre
     kayıtlardan düşümü yapılır"; 10/1-b'ye uygun olmayanlar devredilir.
 
     - `TMY_27`: yıpranma, kırılma ya da bozulmayla kullanılamaz hâle gelen
@@ -3083,7 +3084,7 @@ WEEDING_TRANSFER_PATHS: tuple[str, ...] = (WeedingTmyPath.TMY_24_2, WeedingTmyPa
 #: varsayılandır. Yıpranma 27/1'e, ekonomik ömrü bittiyse 28'e; bilimsel değer
 #: kaybı ve 10. madde ölçütlerine aykırılık 28'e gider (10/4'e aykırı kitap okul
 #: kütüphanelerinde ve sınıf kitaplıklarında bulundurulamaz; program bu gerekçeyi
-#: devir yoluna bağlamaz); düzeye uygunsuzluk YALNIZ devredilir (Md. 12/1, 10/1-b'ye
+#: devir yoluna bağlamaz); düzeye uygunsuzluk YALNIZ devredilir (Yön. Md. 12/1, 10/1-b'ye
 #: uygun olmayan kaynağın devrini ister; program kurumun düzeyine uygunsuzluğu da bu
 #: yolda toplar). Devir YALNIZ düzeye uygunsuzlukla yapılır. DB kısıtı
 #: (`ck_weedingitem_e7_path`) ve servis bu sözlükten kurulur.
@@ -3124,11 +3125,11 @@ WEEDING_EXCLUDED_STATES: tuple[str, ...] = (
     WeedingItemState.NOT_APPROVED,
 )
 #: TMY komisyonunun en az üye sayısı (TMY 10/1-e ve 28/1: "en az üç kişiden").
-TMY_COMMISSION_MIN_MEMBERS = 3
+TMY_COMMISSION_MIN_MEMBERS = HURDA_KOMISYONU_EN_AZ.deger
 
 
 class WeedingBatch(BaseModel):
-    """Ayıklama teklifi — OYS `WeedingBatch` UYARLA (Md. 12/1, D15; tasarım §6.2, E7).
+    """Ayıklama teklifi — OYS `WeedingBatch` UYARLA (Yön. Md. 12/1, D15; tasarım §6.2, E7).
 
     Kişi adları ŞİFRELİDİR (§6.3): `tmy_commission_members` (Kayıttan Düşme
     Teklif ve Onay Tutanağını imzalayan ve 28/1'e göre hurdaya ayırmayı
@@ -3374,7 +3375,7 @@ class WeedingItem(BaseModel):
             ),
             # E7 tablosu (tasarım §10): gerekçe ⇒ izin verilen TMY yolları.
             models.CheckConstraint(name="ck_weedingitem_e7_path", condition=_e7_yol_kosulu()),
-            # Ölçüt yalnız 12/1-ç kaleminde ve 10/1-b dışında (Md. 12/1: 10/1-b devredilir).
+            # Ölçüt yalnız 12/1-ç kaleminde ve 10/1-b dışında (Yön. Md. 12/1: 10/1-b devredilir).
             models.CheckConstraint(
                 name="ck_weedingitem_criterion",
                 condition=models.Q(
@@ -3416,19 +3417,19 @@ class WeedingItem(BaseModel):
 
 
 class RareWorksSubmissionStatus(models.TextChoices):
-    """El yazması ve nadir eserler listesinin durumu (Md. 12/2)."""
+    """El yazması ve nadir eserler listesinin durumu (Yön. Md. 12/2)."""
 
     DRAFT = "DRAFT", "Hazırlanıyor"
     SENT = "SENT", "Genel Müdürlüğe gönderildi"
 
 
 class RareWorksSubmission(BaseModel):
-    """El yazması ve nadir eserler listesi — Md. 12/2 (D14; E8). Kişisiz.
+    """El yazması ve nadir eserler listesi — Yön. Md. 12/2 (D14; E8). Kişisiz.
 
-    Md. 12/2: "Seçim ve Ayıklama Komisyonu tarafından tespit edilen el yazmaları
+    Yön. Md. 12/2: "Seçim ve Ayıklama Komisyonu tarafından tespit edilen el yazmaları
     ve nadir eserler listesi, Genel Müdürlüğe gönderilir." Liste bir komisyon
     kararına bağlıdır (D14: OYS'de bağ yoktu); karar gönderimden önce bağlanır
-    (DB kısıtı). Karar Md. 12'nin kararıdır: "Ayıklama" türündedir (D7 —
+    (DB kısıtı). Karar Yön. Md. 12'nin kararıdır: "Ayıklama" türündedir (D7 —
     `services.rare_works`).
 
     Nüshanın nadir/el yazması olduğu `Copy.is_rare_or_manuscript` bayrağıdır ve
@@ -3520,9 +3521,9 @@ class RareWorksSubmissionItem(BaseModel):
 
 
 class AnnualLibraryReview(BaseModel):
-    """Yıl sonu kütüphane raporu — Md. 12/1, Kılavuz 2.4 (E9). KİŞİSEL VERİ YOK.
+    """Yıl sonu kütüphane raporu — Yön. Md. 12/1, Kılavuz 2.4 (E9). KİŞİSEL VERİ YOK.
 
-    Md. 12/1: "Her ders yılı sonunda kütüphane kaynakları ... gözden geçirilir ve
+    Yön. Md. 12/1: "Her ders yılı sonunda kütüphane kaynakları ... gözden geçirilir ve
     tespit edilen hususlar raporla okul müdürlüğüne bildirilir." Kılavuz 2.4:
     "kütüphanedeki kitap durumu, kazandırılan ve ayıklanan kaynaklar okul
     yönetimine raporlanır."
@@ -3613,7 +3614,7 @@ LOCKING_STOCKTAKE_STATUSES: tuple[str, ...] = (
     StockTakeStatus.COMPLETED,
 )
 #: Sayım kurulunun en az üye sayısı (TMY 32/2: "en az üç kişiden oluşturulan sayım kurulu").
-STOCKTAKE_COMMITTEE_MIN_MEMBERS = 3
+STOCKTAKE_COMMITTEE_MIN_MEMBERS = SAYIM_KURULU_EN_AZ.deger
 
 
 class CountBasis(models.TextChoices):
@@ -3670,7 +3671,7 @@ class StockTakeResult(models.TextChoices):
 
     - Sayılmadı: sayım sürerken okutulmamış kalem (tamamlanınca kalmaz).
     - Bulundu: okutuldu ya da sayım sırasında kütüphaneye döndü (iade, geri alma,
-      bulunma, onarımdan dönüş — Md. 23/1-c: iade hiçbir durumda kilitlenmez ve
+      bulunma, onarımdan dönüş — Yön. Md. 23/1-c: iade hiçbir durumda kilitlenmez ve
       o turda "bulundu" sayılır).
     - Kayda göre alındı: ödünçte ya da teslimde, kayıt esas alındı (32/5'e kıyasen).
     - Noksan: bulunamadı — ikinci sayımdan (32/6) sonra da; düşüm teklifine
@@ -3732,7 +3733,7 @@ class StockTake(BaseModel):
        dayandırılmaz (ödünç TMY'de giriş-çıkış değildir — 13/1, 23/4); en fazla
        32/3'ün ikinci cümlesi (kurulun önlem alma görevi) anılabilir.
 
-    **İade ve teslimden geri alma hiçbir durumda kilitlenmez** (Md. 23/1-c; D18).
+    **İade ve teslimden geri alma hiçbir durumda kilitlenmez** (Yön. Md. 23/1-c; D18).
     Seçilen kilitler "Sürüyor"dan onaya ya da iptale dek sürer (D17;
     `LOCKING_STOCKTAKE_STATUSES`). Seçenekler başlatmadan sonra değişmez.
 
@@ -3754,7 +3755,7 @@ class StockTake(BaseModel):
     )
     # F9 ekleri K6 (25.09.2026 ana oturum kararı, F10'a devredildi): TMY 32/1 yıl sonu
     # sayımını harcama yetkilisinin gerekli gördüğü sayımdan ayırır; Taşınır Sayım ve
-    # Döküm Cetveli ve taşınır mal yönetim hesabı YIL SONU sayımına dayanır (10/1-ğ, 32/9,
+    # Döküm Cetveli ve taşınır mal yönetim hesabı YIL SONU sayımına dayanır (TMY 10/1-ğ, 32/9,
     # 34/2-a, 34/3-a). İşaretsiz sayımın eki "Ara sayım — sayılar cetvele aktarılmaz"
     # başlığını alır; Yönetim hesabı cetveli hazırlığı yalnız işaretli ve onaylanmış
     # sayımdan basılır. Onaya dek değişebilir (`services.stocktake.update_stocktake`).

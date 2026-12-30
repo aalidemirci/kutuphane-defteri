@@ -149,7 +149,7 @@ KART_KILIDI_PENCERE_MESSAGE = (
 KART_KILIDI_ACILDI_MESSAGE = "Kart okutma yeniden açıldı."
 
 #: Yönetici kipindeki üye bağlamında gösterilen açık ödünç satırı üst sınırı
-#: (Md. 18 sınırı 3/5'tir; sınır, bozuk bir aktarımda yanıtın büyümesine karşı sigorta).
+#: (Yön. Md. 18 sınırı 3/5'tir; sınır, bozuk bir aktarımda yanıtın büyümesine karşı sigorta).
 UYE_ACIK_ODUNC_LISTESI_SINIRI: Final = 50
 
 

@@ -250,7 +250,7 @@ describe("Eser Ayrıntısı — nüsha düzenleme", () => {
   });
 });
 
-// F7: nüsha penceresindeki "Kayıp, Hasar ve Onarım" bölümü (D3, Md. 19, U11).
+// F7: nüsha penceresindeki "Kayıp, Hasar ve Onarım" bölümü (D3, Yön. Md. 19, U11).
 describe("Eser Ayrıntısı — kayıp, hasar ve onarım", () => {
   async function nushaPenceresi(user: ReturnType<typeof userEvent.setup>) {
     ekranaBas();

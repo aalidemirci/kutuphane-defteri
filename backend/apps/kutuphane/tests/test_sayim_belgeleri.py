@@ -511,7 +511,7 @@ class TestEk:
         satirlar = {s[0]: s[1] for s in _hucreler(ek["tables"][0])}
         for buyukluk in (
             "Önceki yıldan devir (yıl başında kayıtta olan)",
-            "Yıl içinde giren (Yönetmelik Md. 10/5 yolları ve sayım fazlası)",
+            "Yıl içinde giren (Kütüphane Yön. Md. 10/5 yolları ve sayım fazlası)",
             "Programa aktarım (mevcut koleksiyonun kaydı; taşınır girişi değildir)",
             "Yıl içinde çıkan (kayıttan düşme ve devir)",
             belgeler.GELECEK_YIL_SATIRI,

@@ -1,7 +1,7 @@
-// Kayıp/hasar dosyasının ayrıntısı ve çözüm adımları (Md. 19; tasarım §9-9, D3).
+// Kayıp/hasar dosyasının ayrıntısı ve çözüm adımları (Yön. Md. 19; tasarım §9-9, D3).
 //
 // ÇÖZÜM DÜĞMELERİ YALNIZ SUNUCUNUN LİSTESİNDEN kurulur (`allowed_resolutions`):
-// Md. 19 kademe kapısı sunucudadır. İlkokul ve ortaokulda bedel yolları listede
+// Yön. Md. 19 kademe kapısı sunucudadır. İlkokul ve ortaokulda bedel yolları listede
 // hiç yoktur; ekran bunun sebebini söyler ama kademeyi kendisi yorumlamaz.
 //
 // Her çözüm onaydan geçer (docs/sozluk.md §3: başlık soru, gövde sonuç). Onay AYRI
@@ -42,9 +42,10 @@ import { MetinAlani } from "../kutuphane/ortak";
 import { BEDEL_SORULAN, SORUMLU_NOTU_YARDIMI, TUTANAK_ADI, kayipApi } from "./api";
 import type { Cozum, Dosya } from "./api";
 
-/** Bedel seçenekleri sunulmayan okulda dosyada görünen açıklama (Md. 19). */
+/** Bedel seçenekleri sunulmayan okulda dosyada görünen açıklama (Yön. Md. 19). */
 export const BEDEL_YOK_NOTU =
-  "Bedel seçenekleri yalnız ortaöğretim okullarında sunulur (Yönetmelik Md. 19). Okulun " +
+  "Bedel seçenekleri yalnız ortaöğretim okullarında sunulur (Okul Kütüphaneleri Yönetmeliği Md. " +
+  "19). Okulun " +
   "kademesi Ayarlar → Okul Bilgileri'nde seçilir.";
 
 /** "Bedel teslim alındı" dosyasında görünen açıklama: kişinin işi bitti, dosya okulun işi. */
@@ -76,7 +77,7 @@ export const KAYITTAN_DUSULMUS_NOTU =
 
 /**
  * Açık dosyanın nüshası sayımda kayıttan düşülmüşse (F9 — noksan 32/7 ya da hasar 27/1):
- * sunucu bulunma çözümlerini listeden çıkarır; temin ve bedel yolları açık kalır (Md. 19
+ * sunucu bulunma çözümlerini listeden çıkarır; temin ve bedel yolları açık kalır (Yön. Md. 19
  * yükümlülüğü sürer) ama eski kayda dokunmaz.
  */
 export const SAYIMDA_DUSULMUS_NOTU =

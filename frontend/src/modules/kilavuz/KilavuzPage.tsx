@@ -74,17 +74,17 @@
 // kataloglanır ve etiketlenir, sonra ödünç verilir): "Üyelik, Kart ve Belgeler" ile
 // "Dolaşım Masası". Üyelik bölümü AYDINLATMA METNİYLE açılır, çünkü metin e-Okul
 // aktarımından önce duyurulur (tasarım §3; KVKK 10/1 "elde edilmesi sırasında");
-// Kişiler bölümü de buna ipucuyla bağlanır. Sonra üyelik isteğe bağlıdır (Md. 16/1,
+// Kişiler bölümü de buna ipucuyla bağlanır. Sonra üyelik isteğe bağlıdır (Yön. Md. 16/1,
 // 17/1 — yalnız "üye olmak koşuluyla" / "üye olmak isteyen" parçaları alıntılanır,
 // çünkü maddelerin geri kalanı Bakanlığın sistemini anar) → istek listesi → kart
 // basımı (PDF basıldı saymaz) → kartı yenile ve sonlandırma → gecikme ve pusula
 // (dağıtım kuralı §9-13'ün cümlesi) → masa kartı (KVKK 12/1) → düzensiz kapanış.
 // Dolaşım bölümü masadaki işin sırasıyladır: kim alabilir → ödünç ver → süre ve
-// ödünç sınırı (Md. 18/1'in ilk ve son cümlesi, arası "…") → iade tarihinin kayması
-// İKİ AYRI kuraldır ve Yönetmeliğe bağlanmaz ("Md. 18 gereği" denmez) → gecikme
+// ödünç sınırı (Yön. Md. 18/1'in ilk ve son cümlesi, arası "…") → iade tarihinin kayması
+// İKİ AYRI kuraldır ve Yönetmeliğe bağlanmaz ("Yön. Md. 18 gereği" denmez) → gecikme
 // engeli ve gerekçeli istisna → iade → başka üyedeki kitap → kart ve etiket
 // iletileri → okutma kutusu → görevli kipinde masa (gördüğü, görmediği, gizlilik) →
-// kartsız ödünç (Md. 23/1-a'dan sapma) → yönetici kipinde masa. Ekran ve düğme adları
+// kartsız ödünç (Yön. Md. 23/1-a'dan sapma) → yönetici kipinde masa. Ekran ve düğme adları
 // `modules/dolasim` ve `modules/uyelik` sabitlerinden; iletiler sunucudan
 // (`services/circulation.py`, `services/masa.py`, `selectors_dolasim.py`) birebir.
 // "uzatma", "ceza", "okuma geçmişi", "okuduğu kitap" kılavuzda geçmez (sözlük §1);
@@ -99,16 +99,16 @@
 //   değildir) → geri alma (sekme, masadaki öneri, görevli kipi) → teslim listesi
 //   (şubede TMY 23/6'ya kıyasen notu) → sayımdaki yeri kısaca (AT-1; TMY 32/5'e
 //   kıyasen, sayım kurulu seçer — sayım ekranı F9).
-// - "Kayıp, Hasar ve Onarım" (D3, Md. 19): kayıp bildirmek (ödünç/teslim "Kayba
+// - "Kayıp, Hasar ve Onarım" (D3, Yön. Md. 19): kayıp bildirmek (ödünç/teslim "Kayba
 //   dönüştü", "Bulundu" yeniden açmaz) → hasar dosyası → çözümler (düğmeler sunucunun
-//   listesinden; bedel yolları YALNIZ ortaöğretimde, Md. 19/1 birebir) → program
+//   listesinden; bedel yolları YALNIZ ortaöğretimde, Yön. Md. 19/1 birebir) → program
 //   tahsilat yapmaz ve disiplin sürecini başlatmaz (OKY 164/1-g yalnız atıf: maddenin
 //   metni kılavuzun yasak sözcüğünü taşır) → tutanak → onarım.
 // - "İlişik Listesi" (§8.3, §9-8): açık iş tanımı, sıra (son sınıf → ayrılan →
 //   diğer), sınıf kitaplıkları, basılı liste (kaynak adı yok, dipnot) ve "Kütüphaneden
 //   ilişiği yoktur" belgesi. Belge karne ya da diploma ön koşulu DEĞİLDİR; kılavuz bunu
 //   tek bir olumsuz cümleyle söyler (test "karne"/"diploma"nın başka yerde geçmediğini
-//   sınar) ve Md. 18/1'in ikinci ve üçüncü cümlesini alıntılar — üçüncü cümlenin ortası
+//   sınar) ve Yön. Md. 18/1'in ikinci ve üçüncü cümlesini alıntılar — üçüncü cümlenin ortası
 //   Bakanlığın sistemini andığı için "…" ile atlanır.
 // - "Yıl Sonu ve Yıl Başı" (§8.3): Genel Bakış kartlarının pencereleri
 //   (`services/yil_akislari.py`), yıl sonunun ve yıl başının dörder adımı (adım rayındaki
@@ -124,24 +124,25 @@
 //
 // F8 iki bölüm yazar ve ikisi de Yıl Sonu ve Yıl Başı'nın ardından gelir (ayıklama
 // kılavuzun takviminde Ağustos'un bakım işidir, rapor ders yılının sonudur):
-// - "Ayıklama ve Nadir Eserler" (Md. 12, tasarım §10 E7): ne ayıklanır (Md. 12/1 alıntısı) →
+// - "Ayıklama ve Nadir Eserler" (Yön. Md. 12, tasarım §10 E7): ne ayıklanır (Yön. Md. 12/1
+// alıntısı) →
 //   "Ayıklama kayıttan düşme değildir" (sözlük: ayıklama ≠ kayıttan düşme; komisyon kararı
 //   ile harcama yetkilisinin onayı iki ayrı adım) → "Seçim ve Ayıklama Komisyonu ve
-//   kararları" (Md. 10/1 alıntısı; üç karar türü ve neye bağlandıkları; bağış kararı ve
+//   kararları" (Yön. Md. 10/1 alıntısı; üç karar türü ve neye bağlandıkları; bağış kararı ve
 //   toplu kataloglama özetle, adımları Katalog bölümünde; kataloglama taşınır kaydı değildir
 //   — TMY 16/1; hurdaya ayırmayı değerlendiren TMY 28/1 komisyonu ayrı komisyondur) →
 //   gerekçeden TMY yoluna sade dille (E7 tablosu; 27/1 · 5/8 · 27/3, 28/1 · 28/4, 24 · 24/2 ·
 //   31; 10/1-b devredilir, hurdaya ayrılamaz; imha yalnız 28/5 bağlamında) → teklif adım adım
 //   (ekrandaki adlarla) → konamayan kitaplar ve kayıp nüshanın önerisi → belgeler ("imha"
-//   yalnız İmha tutanağının adında ve 28/5 bağlamında) → el yazması ve nadir eserler (Md.
-//   12/2 alıntısı; Genel Müdürlük md. 4/1-c; adımlar ekrandaki adlarla).
-// - "Yıl Sonu Raporu" (Md. 12/1 ve Uygulama Kılavuzu 2.4 alıntısı, E9): hazırla → alanlar
+//   yalnız İmha tutanağının adında ve 28/5 bağlamında) → el yazması ve nadir eserler (Yön. Md.
+//   12/2 alıntısı; Genel Müdürlük Yön. Md. 4/1-c; adımlar ekrandaki adlarla).
+// - "Yıl Sonu Raporu" (Yön. Md. 12/1 ve Uygulama Kılavuzu 2.4 alıntısı, E9): hazırla → alanlar
 //   ("Kişi adı yazmayın.") → basım (resmî yazı düzeni, ad basılmaz) → sonlandır/geri al;
 //   rapor kişisizdir ve eşik "Çok okunanlar için en az üye sayısı"dır.
 // Katalog bölümündeki "sonraki sürüm" sözleri kalktı: nadir eser ve ayıklama kararı artık
 // işliyor; bağış kararına bağış ön kayıt listesi, edinim tarihinin kuralı ve katalogdaki
 // karşılık seçimi eklendi. Adlar `modules/ayiklama` ve `modules/kutuphane/BagisPaneli`
-// sabitlerinden. Komisyonun bileşimi yazılmaz, yalnız Md. 4/1-ı'ya gönderilir: bentteki
+// sabitlerinden. Komisyonun bileşimi yazılmaz, yalnız Yön. Md. 4/1-ı'ya gönderilir: bentteki
 // "zümre" sözcüğü kılavuzun kalıntı taramasına takılır. Kayıp nüshanın kaydını sayım
 // kapatır; F9'dan beri o cümleler Sayım bölümüne gönderir ("sonraki bir sürümde" sözü kalktı).
 // 25.09.2026 kullanıcı kararları (tasarım F8 ekleri 13, 14, 34, 35): Katalog bölümüne
@@ -152,66 +153,64 @@
 // konmadığı (iki bilgi kutusu); Yıl Sonu Raporu'na ekranın dönem uyarısı.
 //
 // F9 bölümü "Sayım" Yıl Sonu Raporu'nun ardından gelir (TMY 32/1: yıl sonlarında sayım). Sıra
-// kullanıcının sorusunun sırasıdır: sayımı kim yapar (md. 32/1, 32/2; program sayımı mali yıla
-// bağlar) → iki AYRI seçenek (TMY 32/3 durdurması — md. 32/3'ün ilk cümlesi alıntı; kapsadığı ve
-// kapsamadığı işler `services/tmy_kapisi.py`'deki listeyle birebir: kayıpta bedelin iki adımı,
-// hasarda öneri yazmayan çözümler, onarım, teslim, ödünç ve iade durmaz; sayım için hizmet arası
-// — okul kararı, TMY'ye dayandırılmaz: ödünç md. 13/1'in giriş-çıkış hâllerinden değildir, md.
-// 23/4'e göre ödünç takip sistemiyle izlenir; tutanağın "Dayanak" sütunu en fazla 32/3'ün ikinci
-// cümlesini anar) ve iadenin hiç durmaması (Yönetmelik md. 23/1-c, alıntısız: fıkra kılavuzun
+// kullanıcının sorusunun sırasıdır: sayımı kim yapar (TMY md. 32/1, 32/2; program sayımı mali yıla
+// bağlar) → iki AYRI seçenek (TMY 32/3 durdurması — TMY md. 32/3'ün ilk cümlesi alıntı; kapsadığı
+// ve kapsamadığı işler `services/tmy_kapisi.py`'deki listeyle birebir: kayıpta bedelin iki adımı,
+// hasarda öneri yazmayan çözümler, onarım, teslim, ödünç ve iade durmaz; sayım için hizmet arası —
+// okul kararı, TMY'ye dayandırılmaz: ödünç TMY md. 13/1'in giriş-çıkış hâllerinden değildir, TMY
+// md. 23/4'e göre ödünç takip sistemiyle izlenir; tutanağın "Dayanak" sütunu en fazla 32/3'ün
+// ikinci cümlesini anar) ve iadenin hiç durmaması (Yön. md. 23/1-c, alıntısız: fıkra kılavuzun
 // yasak sözcüğünü taşır) → ödünçteki ve teslimdeki kitap (kurulun seçicileri ve seçenekleri
-// `CountBasis`; md. 32/5'e kıyasen, 23/4; 32/5'in metni kalıntı taramasına takılan bir sözcük
-// taşıdığı için alıntılanmaz) → sayım adım adım (ekrandaki adlarla) → onayda ne olur (32/7;
-// 27/1; 10/1-e TAKDİR diliyle — "onaylanabilir … harcama yetkilisi değerlendirir", F8 ekleri
-// 27; 27/3; 17/1 ilk cümle alıntı, ikinci cümle sade) → sayım fazlası → Sayım tutanağı ve eki
-// (10/1-g, 32/8; 34/1 alıntı; cetveli program düzenlemez, TKYS'de düzenlenir — 32/9 kurul
-// düzenler ve kurul ile taşınır kayıt yetkilisi imzalar; 10/1-ğ "Gelecek Yıla Devir" = "Sayımda
-// Bulunan Miktar") → iptal → sayımdan önce dosyaları gözden geçirme ipucu. "imha" bu bölümde
-// geçmez (yalnız Ayıklama'da — test). Dolaşım Masası, Kipler, Katalog (edinim), Kayıp ve Hasar
-// ile Ayıklama bölümlerine birer cümlelik gönderme eklendi. Adlar `modules/sayim` sabitlerinden;
-// "sayım kilidi" ve "dondurma" kılavuzda geçmez (sözlük §1). Sunucu tarafı
-// `test_sayim_kilavuz_metinleri.py` (atıflar fıkranın metninde, adlar koddan).
-// 25.09.2026 kararları (tasarım F9 ekleri 24-27, K1-K7): sayım okutması görevli kipinde de
-// açıktır (Kipler ve Sayım bölümleri); hizmet arası yeni teslimi de durdurur ve masada
-// açılışta görünür (Dolaşım Masası, Teslimler, Sayım); kayıp dosyasında "Bulundu" durdurmanın
-// kapsamında değildir (Kayıp ve Hasar, Sayım); onarımdaki nüsha için kurulun seçimi, sınıf
-// kitaplığında "Kayda göre alınır" yok; programa aktarım durdurma süresince kapalı ama TMY'ye
-// dayanmaz (İçe Aktarma, Sayım); ekin gelecek yıla devrinden onayda hasarla düşülen çıkarılır.
+// `CountBasis`; TMY md. 32/5'e kıyasen, 23/4; 32/5'in metni kalıntı taramasına takılan bir sözcük
+// taşıdığı için alıntılanmaz) → sayım adım adım (ekrandaki adlarla) → onayda ne olur (32/7; 27/1;
+// 10/1-e TAKDİR diliyle — "onaylanabilir … harcama yetkilisi değerlendirir", F8 ekleri 27; 27/3;
+// 17/1 ilk cümle alıntı, ikinci cümle sade) → sayım fazlası → Sayım tutanağı ve eki (TMY 10/1-g,
+// 32/8; 34/1 alıntı; cetveli program düzenlemez, TKYS'de düzenlenir — 32/9 kurul düzenler ve kurul
+// ile taşınır kayıt yetkilisi imzalar; 10/1-ğ "Gelecek Yıla Devir" = "Sayımda Bulunan Miktar") →
+// iptal → sayımdan önce dosyaları gözden geçirme ipucu. "imha" bu bölümde geçmez (yalnız
+// Ayıklama'da — test). Dolaşım Masası, Kipler, Katalog (edinim), Kayıp ve Hasar ile Ayıklama
+// bölümlerine birer cümlelik gönderme eklendi. Adlar `modules/sayim` sabitlerinden; "sayım kilidi"
+// ve "dondurma" kılavuzda geçmez (sözlük §1). Sunucu tarafı `test_sayim_kilavuz_metinleri.py`
+// (atıflar fıkranın metninde, adlar koddan). 25.09.2026 kararları (tasarım F9 ekleri 24-27,
+// K1-K7): sayım okutması görevli kipinde de açıktır (Kipler ve Sayım bölümleri); hizmet arası yeni
+// teslimi de durdurur ve masada açılışta görünür (Dolaşım Masası, Teslimler, Sayım); kayıp
+// dosyasında "Bulundu" durdurmanın kapsamında değildir (Kayıp ve Hasar, Sayım); onarımdaki nüsha
+// için kurulun seçimi, sınıf kitaplığında "Kayda göre alınır" yok; programa aktarım durdurma
+// süresince kapalı ama TMY'ye dayanmaz (İçe Aktarma, Sayım); ekin gelecek yıla devrinden onayda
+// hasarla düşülen çıkarılır.
 //
 // F10 bölümleri "Raporlar ve Çok Okunanlar" ile "Dökümler ve Dışa Aktarım" İçe Aktarma'nın
 // ardından gelir. Raporlar bölümü: dört sekme (adlar `modules/raporlar/api.ts::RAPOR_SEKMELERI`),
 // istatistik (dönem kuralı yıl sonu raporununki; kişisizlik notu ve eşik altı "—"; konu kırılımı
-// yok) → Md. 7/1 alıntısı ve Genel Bakış'ın bilgi kartı (yalnız bilgi, yorum yok; yalnız "Kitap"
-// türü) → çok okunanlar (15/1-ğ kısmi alıntı; en az k FARKLI üye, 3-10, varsayılan 5; sayı yok;
-// dönem listesi Ağ Kataloğu vitrininde, ay listesi afişte; "Yeniden hesapla") → Ayın Kitapları
-// afişi (Kılavuz 6.2 ALINTISIZ: metni kılavuzun yasakladığı bir sözcük taşır) → okuma ödülü iç
-// çıktısı (Kılavuz 7 son maddesi birebir; öneridir; iç kullanım; sayı ve okul no yok; ödünç ≠
-// okuma; Kılavuz 7'nin ders başarısı önerisini program yapmaz — profil yasağı). Metinler ekran
-// sabitleriyle `KilavuzPage.test.tsx`'te, alıntılar backend sabitleriyle
-// `test_rapor_metinleri.py`'de eşitlenir.
-// Kılavuz turu (26.09.2026): istatistikte küçük grupların NEDEN gizlendiği (KVKK md. 6/1'e
-// alıntısız atıf: kimin hangi kitabı aldığı inanç, düşünce ya da sağlık hakkında fikir
-// verebilir; tasarım §3 "ödünç verisi md. 6'ya kayabilir"), çok okunanlarda pencere başına en
-// çok on eser (`populer.EN_COK_SIRA`) ve kapanan pencerenin bir daha yazılmaması, afişin
-// asılabilir olması (kişi bilgisi yok) ile iç çıktının asılmaması arasındaki ayrım.
-// "Dökümler ve Dışa Aktarım" bölümü: dışa aktarım (docs/disa-aktarim.md ile çelişmez: kişisel
-// veri yok, Bilgi sayfasındaki şema sürümü, Numara Sayaçları, geri yüklemede numara yeniden
-// kullanılmaz, ödünçteki ve teslimdeki nüsha "Rafta" açılır; yedek DEĞİLDİR) → Bakanlık
-// sistemine geçişte taşınabilirlik (o sistemin veri alma biçimi bilinmiyor — tasarım §3; dosya
-// ona doğrudan yüklenecek biçim diye sunulmaz; kişi kayıtları dosyaya girmez, program hiçbir
-// yere göndermez) → alfabetik katalog dökümü (Md. 11/1 birebir; eksen adları
+// yok) → Yön. Md. 7/1 alıntısı ve Genel Bakış'ın bilgi kartı (yalnız bilgi, yorum yok; yalnız
+// "Kitap" türü) → çok okunanlar (Yön. Md. 15/1-ğ kısmi alıntı; en az k FARKLI üye, 3-10,
+// varsayılan 5; sayı yok; dönem listesi Ağ Kataloğu vitrininde, ay listesi afişte; "Yeniden
+// hesapla") → Ayın Kitapları afişi (Kılavuz 6.2 ALINTISIZ: metni kılavuzun yasakladığı bir sözcük
+// taşır) → okuma ödülü iç çıktısı (Kılavuz 7 son maddesi birebir; öneridir; iç kullanım; sayı ve
+// okul no yok; ödünç ≠ okuma; Kılavuz 7'nin ders başarısı önerisini program yapmaz — profil
+// yasağı). Metinler ekran sabitleriyle `KilavuzPage.test.tsx`'te, alıntılar backend sabitleriyle
+// `test_rapor_metinleri.py`'de eşitlenir. Kılavuz turu (26.09.2026): istatistikte küçük grupların
+// NEDEN gizlendiği (KVKK md. 6/1'e alıntısız atıf: kimin hangi kitabı aldığı inanç, düşünce ya da
+// sağlık hakkında fikir verebilir; tasarım §3 "ödünç verisi KVKK md. 6'ya kayabilir"), çok
+// okunanlarda pencere başına en çok on eser (`populer.EN_COK_SIRA`) ve kapanan pencerenin bir daha
+// yazılmaması, afişin asılabilir olması (kişi bilgisi yok) ile iç çıktının asılmaması arasındaki
+// ayrım. "Dökümler ve Dışa Aktarım" bölümü: dışa aktarım (docs/disa-aktarim.md ile çelişmez:
+// kişisel veri yok, Bilgi sayfasındaki şema sürümü, Numara Sayaçları, geri yüklemede numara
+// yeniden kullanılmaz, ödünçteki ve teslimdeki nüsha "Rafta" açılır; yedek DEĞİLDİR) → Bakanlık
+// sistemine geçişte taşınabilirlik (o sistemin veri alma biçimi bilinmiyor — tasarım §3; dosya ona
+// doğrudan yüklenecek biçim diye sunulmaz; kişi kayıtları dosyaya girmez, program hiçbir yere
+// göndermez) → alfabetik katalog dökümü (Yön. Md. 11/1 birebir; eksen adları
 // `katalog_dokumu.AXES`) → Taşınır Kütüphane Defteri dökümü (TMY 9/1-ç birebir; ciltletilmemiş
-// süreli yayın girmez — 10/1-a-4, 15/4 alıntısız; programa aktarımın giriş tarihi notu) →
-// yönetim hesabı cetveli hazırlığı (34/3-a birinci cümle birebir; 34/2-c ve 34/3-a ikinci cümle
+// süreli yayın girmez — 10/1-a-4, 15/4 alıntısız; programa aktarımın giriş tarihi notu) → yönetim
+// hesabı cetveli hazırlığı (TMY 34/3-a birinci cümle birebir; 34/2-c ve 34/3-a ikinci cümle
 // alıntısız; yalnız yıl sonu işaretli ve onaylanmış sayım) → kişi dökümü (KVKK 11/1 a-b bentleri
-// birebir, 13/2 alıntısız; okul no kör indeksle tam eşleşme, aday seçimi, indirme adında ad
-// yok) → "Bakanlık sistemi kullanımda" ayarı (varsayılan kapalı, yalnız hatırlatma; konum dili).
-// Kılavuz Bakanlığın sistemini sözlüğün kısa adıyla ("Bakanlık sistemi") ve YALNIZ bu bölümde
-// anar; öbür bölümlerde yalnız ayarın adı geçer (künye getirmenin konum dili bozulmasın — test).
-// Yeni bilgisayara taşıma, Yedek bölümünün alt başlığıdır (docs/kurulum.md §7'nin özeti; geri
-// yükleme aracı yedek klasöründeki dosyaları listeler — `desktop/restore.py`). Kişiler (Ayrılış
-// Havuzu), İlişik Listesi ve Katalog (Kütüphane Politikası) bölümleri ayara birer cümleyle
-// gönderir.
+// birebir, 13/2 alıntısız; okul no kör indeksle tam eşleşme, aday seçimi, indirme adında ad yok) →
+// "Bakanlık sistemi kullanımda" ayarı (varsayılan kapalı, yalnız hatırlatma; konum dili). Kılavuz
+// Bakanlığın sistemini sözlüğün kısa adıyla ("Bakanlık sistemi") ve YALNIZ bu bölümde anar; öbür
+// bölümlerde yalnız ayarın adı geçer (künye getirmenin konum dili bozulmasın — test). Yeni
+// bilgisayara taşıma, Yedek bölümünün alt başlığıdır (docs/kurulum.md §7'nin özeti; geri yükleme
+// aracı yedek klasöründeki dosyaları listeler — `desktop/restore.py`). Kişiler (Ayrılış Havuzu),
+// İlişik Listesi ve Katalog (Kütüphane Politikası) bölümleri ayara birer cümleyle gönderir.
 // Tamamlama turu (26.09.2026): okuma ödülünün seçicileri (sıra sınırları
 // `raporlar/api.ts::ODUL_SIRA_*`; eşitler yüzünden çıktı sıra sayısından uzun olabilir —
 // `selectors_okuma_odulu.adaylar`), yönetim hesabı kartının yalnız yıl sonu sayımlarını
@@ -233,12 +232,12 @@
 //   USB'deki yedeğin kuralı Yedek bölümünde) → resmî belgelerin izi ve ibare (§6.2 metni
 //   birebir).
 // - Yedek bölümüne "USB bellekteki yedekler" (§6.4 "dış kopyalar okulun elindedir; kural
-//   kılavuzda yazılıdır"): okulun sorumluluğu (Yönerge 10/5), İndirilenler'de kopya bırakmama,
+//   kılavuzda yazılıdır"): okulun sorumluluğu (BSG Yönergesi 10/5), İndirilenler'de kopya bırakmama,
 //   önerilen düzen (son iki yedek — okul müdürlüğü başka düzen belirleyebilir), saklama işleminden
 //   ve görev devrinden sonra yeni yedek + eskilerin silinmesi, kayıp bellekte bildirim (KVKK 12/5,
 //   alıntısız; kararı okul müdürlüğü verir) ve "Geri yükleme provası" (program kendi denetiminde
 //   sınar; okul isterse başka bir demirbaş bilgisayarda, kurtarma anahtarıyla, sonra siler).
-// - "Görev Devri" (üç adım, ekrandaki alan adlarıyla; TB17/TB23 dürüst dille; KVKK 12/4, Yönerge
+// - "Görev Devri" (üç adım, ekrandaki alan adlarıyla; TB17/TB23 dürüst dille; KVKK 12/4, BSG Yönergesi
 //   6/4 ve 10/3 alıntısız) ve "Güncelleme" (yalnız "Şimdi denetle"; hedef GitHub — sözlük "Sürüm"
 //   satırı kılavuzun bu bölümünde hizmetin adını anmaya izin verir; ulaşılamama iletisi sunucunun
 //   `updates.ULASILAMADI_MESAJI`'yla birebir; program indir.okulapp.org'a istek atmaz).
@@ -259,24 +258,23 @@
 // adres "sabit adres ayırma" diye anlatılır.
 //
 // Mevzuat atıfları yalnız `docs/mevzuat/`'taki tam metinlerden alınır; alıntılar
-// BİREBİR, madde numarası uydurulmaz: Yönerge 11/6, 11/8, 11/12, 11/22 (yalnız
+// BİREBİR, madde numarası uydurulmaz: BSG Yönergesi 11/6, 11/8, 11/12, 11/22 (yalnız
 // ilk cümlesi) ve 11/23 (meb-bilgi-ve-sistem-guvenligi-yonergesi.md; atıf
-// haritası docs/mevzuat/BENIOKU.md §3.3), Yönetmelik 7/1 (ilk cümle), 10/1 (ilk iki cümle),
+// haritası docs/mevzuat/BENIOKU.md §3.3), Yön. Md. 7/1 (ilk cümle), 10/1 (ilk iki cümle),
 // 10/3, 10/5, 11/1, 12/1 (ayıklama: ortası "…"; yıl sonu raporu: ilk cümle), 12/2, 14/1-a,
 // 15/1-ğ (başı "…"), 16/1, 17/1 (yalnız "üye olmak isteyen" parçası), 18/1, 19/1 ve 23/1-a
 // (meb-okul-kutuphaneleri-yonetmeligi.md), Uygulama Kılavuzu 2.4 ve 7 (son maddenin ilk
-// cümlesi; 6.2 alıntısız) (…-uygulama-kilavuzu.md), TBK 93 (6098-…-md92-93.md), KVKK 10/1 (yalnız "elde
-// edilmesi sırasında" parçası), 11/1 (giriş ile a ve b bentleri, sonu "…") ve 12/1
-// (6698-kvkk.md); Taşınır Mal Yönetmeliği 9/1-ç, 17/1 (ilk cümle), 32/3 (ilk cümle), 34/1
-// (ikinci cümle) ve 34/3-a (birinci cümle). Alıntısız atıflar: Yönetmelik 4/1-c,
-// 4/1-ı, 10/1-b, 10/4, 23/1-c; KVKK 6/1 ve 13/2; Taşınır Mal Yönetmeliği 5/8, 10/1-a-4,
-// 10/1-e, 10/1-g, 10/1-ğ, 13/1, 15/4, 16/1, 17/1 (ikinci cümle), 23/4, 23/6, 24, 24/2, 27/1,
-// 27/3, 28 (1, 4, 5), 31, 32/1, 32/2, 32/3 (ikinci cümle), 32/5, 32/6, 32/7, 32/8, 32/9, 34/2-c
-// ve 34/3-a (ikinci cümle) (tasinir-mal-yonetmeligi.md;
-// 23/6 ve 32/5'in metni kılavuzun kalıntı taramasına takılan bir sözcük taşır) ve
-// Ortaöğretim Kurumları Yönetmeliği 164/1-g (…-ilgili-maddeler.md). F11: KVKK 4/2-d (birebir),
-// 7/1, 12/4 ve 12/5 (alıntısız); Yönerge 6/4, 10/3 ve 10/5 (alıntısız; 10/5 sade aktarım).
-// F10 alıntıları sunucu
+// cümlesi; 6.2 alıntısız) (…-uygulama-kilavuzu.md), TBK 93 (6098-turk-borclar-kanunu.md), KVKK
+// 10/1 (yalnız "elde edilmesi sırasında" parçası), 11/1 (giriş ile a ve b bentleri, sonu "…") ve
+// 12/1 (6698-kvkk.md); Taşınır Mal Yönetmeliği 9/1-ç, 17/1 (ilk cümle), 32/3 (ilk cümle), 34/1
+// (ikinci cümle) ve 34/3-a (birinci cümle). Alıntısız atıflar: Yönetmelik 4/1-c, 4/1-ı, 10/1-b,
+// 10/4, 23/1-c; KVKK 6/1 ve 13/2; Taşınır Mal Yönetmeliği 5/8, 10/1-a-4, 10/1-e, 10/1-g, 10/1-ğ,
+// 13/1, 15/4, 16/1, 17/1 (ikinci cümle), 23/4, 23/6, 24, 24/2, 27/1, 27/3, 28 (1, 4, 5), 31, 32/1,
+// 32/2, 32/3 (ikinci cümle), 32/5, 32/6, 32/7, 32/8, 32/9, 34/2-c ve 34/3-a (ikinci cümle)
+// (tasinir-mal-yonetmeligi.md; 23/6 ve 32/5'in metni kılavuzun kalıntı taramasına takılan bir
+// sözcük taşır) ve Ortaöğretim Kurumları Yönetmeliği 164/1-g
+// (ortaogretim-kurumlari-yonetmeligi.md). F11: KVKK 4/2-d (birebir), 7/1, 12/4 ve 12/5
+// (alıntısız); BSG Yönergesi 6/4, 10/3 ve 10/5 (alıntısız; 10/5 sade aktarım). F10 alıntıları sunucu
 // tarafında `test_rapor_metinleri.py` ve `test_dokum_metinleri.py` belge sabitleriyle, bütün F10
 // atıfları (alıntılı ve alıntısız) `test_rapor_dokum_kilavuz_metinleri.py` ile atıf yapılan
 // fıkranın metninde aranır.
@@ -1791,8 +1789,8 @@ export default function KilavuzPage() {
         <p>
           Ödünç almak için üye olmak gerekir; üyelik isteğe bağlıdır ve kimse kendiliğinden üye
           olmaz. Yönetmelik ödünç verme servisinden öğrenci ve öğretmenin “üye olmak koşuluyla”
-          yararlanacağını söyler ve üyeliği “üye olmak isteyen” kişiye bağlar (md. 16/1 ve 17/1).
-          e-Okul listesini aktarmak da üyelik açmaz. Üyelik ekranları{" "}
+          yararlanacağını söyler ve üyeliği “üye olmak isteyen” kişiye bağlar (Kütüphane Yön. Md.
+          16/1 ve 17/1). e-Okul listesini aktarmak da üyelik açmaz. Üyelik ekranları{" "}
           <Ekran to="/kisiler?tab=uyeler">Kişiler → Üyeler</Ekran>,{" "}
           <Ekran to="/kisiler?tab=uyelik-istekleri">Kişiler → Üyelik İstek Listesi</Ekran> ve{" "}
           <Ekran to="/kisiler?tab=kart-basimi">Kişiler → Kart Basımı</Ekran> sekmeleridir; hepsi
@@ -1804,7 +1802,7 @@ export default function KilavuzPage() {
           Kişiler → Üyeler sekmesinin altındaki “Üyelik Belgeleri” bölümünden kütüphane aydınlatma
           metnini basın ve e-Okul listelerini programa aktarmadan önce öğrencilere ve personele
           duyurun. 6698 sayılı Kişisel Verilerin Korunması Kanunu bilgilendirmenin kişisel verilerin
-          “elde edilmesi sırasında” yapılmasını ister (md. 10/1); bu programda o an listelerin
+          “elde edilmesi sırasında” yapılmasını ister (KVKK md. 10/1); bu programda o an listelerin
           aktarılmasıdır. Listeleri daha önce aktardıysanız metni şimdi duyurun.
         </p>
         <p>
@@ -1953,13 +1951,13 @@ export default function KilavuzPage() {
 
       {/* ------------------------------------------------------------------ */}
       {/* F6 — Dolaşım Masası. Sıra masadaki işin sırasıdır: kim alabilir → ödünç ver →
-          süre ve ödünç sınırı (Md. 18/1'in iki cümlesi; kaydırma İKİ AYRI kuraldır ve
-          Yönetmeliğe bağlanmaz — "Md. 18 gereği" denmez) → gecikme engeli ve gerekçeli
+          süre ve ödünç sınırı (Yön. Md. 18/1'in iki cümlesi; kaydırma İKİ AYRI kuraldır ve
+          Yönetmeliğe bağlanmaz — "Yön. Md. 18 gereği" denmez) → gecikme engeli ve gerekçeli
           istisna → iade → başka üyedeki kitap → kart ve etiket iletileri → okutma kutusu →
-          görevli kipinde masa (gördüğü, görmediği, gizlilik) → kartsız ödünç (Md. 23/1-a'dan
+          görevli kipinde masa (gördüğü, görmediği, gizlilik) → kartsız ödünç (Yön. Md. 23/1-a'dan
           sapma) → yönetici kipinde masa. Ekran adları `modules/dolasim` sabitlerinden,
           iletiler `services/circulation.py` ve `services/masa.py`'den birebir (sözlük §4.10).
-          Md. 18/1'in orta cümleleri Bakanlığın sistemini adıyla andığı için alıntıda "…" ile
+          Yön. Md. 18/1'in orta cümleleri Bakanlığın sistemini adıyla andığı için alıntıda "…" ile
           atlanır (kılavuzda o ad geçmez). */}
       <Bolum id="dolasim">
         <p>
@@ -2403,12 +2401,12 @@ export default function KilavuzPage() {
       </Bolum>
 
       {/* ------------------------------------------------------------------ */}
-      {/* F7 — Kayıp, hasar ve onarım (Md. 19, D3; tasarım §9-9). Adlar `modules/kayip`
+      {/* F7 — Kayıp, hasar ve onarım (Yön. Md. 19, D3; tasarım §9-9). Adlar `modules/kayip`
           sabitlerinden (KAYIP_BASLIGI, HASAR_BASLIGI, COZUM_TR, BEDEL_YOK_NOTU,
           SORUMLU_NOTU_YARDIMI, TUTANAK_ADI, NUSHA_ISLEMLERI_BASLIGI, OKULUN_ACIK_ISI_ETIKETI)
           ve masadan (KAYIP_BILDIRILDI). Çözüm düğmeleri ekranda sunucunun listesinden
           kurulur; kılavuz bedel yollarının YALNIZ ortaöğretimde göründüğünü ve bedelin iki
-          adımını (25.09.2026 kullanıcı kararı) söyler. Md. 19/1 birebir. */}
+          adımını (25.09.2026 kullanıcı kararı) söyler. Yön. Md. 19/1 birebir. */}
       <Bolum id="kayip-hasar">
         <p>
           Kaybolan ya da hasar gören kitap için bir <strong>dosya</strong> açılır: kayıp dosyası ya
@@ -2543,9 +2541,9 @@ export default function KilavuzPage() {
           Bu yüzden bedel seçenekleri yalnız okulun kademesi{" "}
           <Ekran to="/ayarlar?tab=okul">Ayarlar → Okul Bilgileri</Ekran>&apos;nde “Ortaöğretim
           (lise)” seçiliyse görünür. İlkokul ve ortaokulda dosya penceresinde “Bedel seçenekleri
-          yalnız ortaöğretim okullarında sunulur (Yönetmelik Md. 19). …” notu durur ve dosya
-          yukarıdaki çözümlerle kapanır. Ortaöğretimde beş çözüm daha vardır; ilk ikisi bedelin iki
-          adımıdır:
+          yalnız ortaöğretim okullarında sunulur (Okul Kütüphaneleri Yönetmeliği Md. 19). …” notu
+          durur ve dosya yukarıdaki çözümlerle kapanır. Ortaöğretimde beş çözüm daha vardır; ilk
+          ikisi bedelin iki adımıdır:
         </p>
         <ul className="list-disc space-y-2 pl-5">
           <li>
@@ -2594,8 +2592,8 @@ export default function KilavuzPage() {
             yalnız dosyanın bilgisidir ve basılı tutanakta “(kayıt)” diye yazar. “Bedel teslim
             alındı” da yalnız bir kayıttır. Program disiplin sürecini de başlatmaz ve dosyayı
             kimseye bildirmez. Kütüphaneden alınan kitabı eksik vermek ya da kötü kullanmak
-            Ortaöğretim Kurumları Yönetmeliği&apos;nde (md. 164/1-g) bir disiplin konusudur; o süreç
-            okulun işidir, programın değil.
+            Ortaöğretim Kurumları Yönetmeliği md. 164/1-g&apos;ye göre bir disiplin konusudur; o
+            süreç okulun işidir, programın değil.
           </p>
         </Ipucu>
 
@@ -2637,7 +2635,7 @@ export default function KilavuzPage() {
           (ILISIK_LISTESI_BASLIGI, KAPSAM_SECENEKLERI, ILISIK_BELGESI_ADI,
           ILISIK_LISTESI_ADI, LISTE_DIPNOTU); ret iletisi `ilisik_belgeleri.NOT_CLEAR_MESSAGE`.
           Belge karne ya da diploma ön koşulu DEĞİLDİR: iki sözcük yalnız bu olumsuz
-          cümlede geçer. Md. 18/1'in ikinci cümlesi ve üçüncü cümlenin baş ve son parçası
+          cümlede geçer. Yön. Md. 18/1'in ikinci cümlesi ve üçüncü cümlenin baş ve son parçası
           birebir; üçüncü cümlenin ortası Bakanlığın sistemini andığı için "…". */}
       <Bolum id="ilisik">
         <p>
@@ -2877,11 +2875,11 @@ export default function KilavuzPage() {
           </li>
           <li>
             <strong>Bağış değerlendirme</strong>: okula bağışlanan kitaplar komisyonca
-            değerlendirilir (md. 10/3). Bağış ön kaydının “Komisyon kararını uygula” penceresinde bu
-            türdeki karar seçilip “Kararı uygula” denince kabul edilen kitaplar tek işlemde
-            kataloglanır — künyeleri açılır, nüshaları numaralanır; katalogda zaten bulunan kitabın
-            nüshaları var olan esere eklenir. Reddedilenler gerekçesiyle kayıtta kalır. Adımlar
-            Katalog bölümünün “Edinimler ve bağışlar” kısmındadır.
+            değerlendirilir (Kütüphane Yön. Md. 10/3). Bağış ön kaydının “Komisyon kararını uygula”
+            penceresinde bu türdeki karar seçilip “Kararı uygula” denince kabul edilen kitaplar tek
+            işlemde kataloglanır — künyeleri açılır, nüshaları numaralanır; katalogda zaten bulunan
+            kitabın nüshaları var olan esere eklenir. Reddedilenler gerekçesiyle kayıtta kalır.
+            Adımlar Katalog bölümünün “Edinimler ve bağışlar” kısmındadır.
           </li>
           <li>
             <strong>Ayıklama</strong>: ayıklama teklifi ve el yazması ve nadir eserler listesi
@@ -2898,44 +2896,46 @@ export default function KilavuzPage() {
 
         <AltBaslik>Gerekçe ve Taşınır Mal Yönetmeliği yolu</AltBaslik>
         <p>
-          Her kaleme Md. 12/1&apos;deki gerekçelerden biri seçilir; kaynağın Taşınır Mal
-          Yönetmeliği&apos;ndeki yolu (“TMY yolu”) gerekçeye göre kendiliğinden gelir:
+          Her kaleme Okul Kütüphaneleri Yönetmeliği Md. 12/1&apos;deki gerekçelerden biri seçilir;
+          kaynağın Taşınır Mal Yönetmeliği&apos;ndeki yolu (“TMY yolu”) gerekçeye göre kendiliğinden
+          gelir:
         </p>
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            <strong>Aşırı kullanımdan yıpranmış</strong> (md. 12/1-a): “Kullanılmaz hâle gelme
-            nedeniyle kayıttan düşme (TMY 27/1)”. Yıpranarak kullanılamaz hâle gelen kaynak Kayıttan
-            Düşme Teklif ve Onay Tutanağı ve Varlık İşlem Fişiyle kayıtlardan çıkarılır. Olağan
-            kullanımdan doğan yıpranmada kimseden sorumluluk aranmaz (TMY md. 5/8); kusur olup
-            olmadığını harcama yetkilisi değerlendirir (TMY md. 27/3). Ekonomik ömrü bittiyse
-            “Hurdaya ayırma nedeniyle kayıttan düşme (TMY 28)” seçilebilir.
+            <strong>Aşırı kullanımdan yıpranmış</strong> (Kütüphane Yön. Md. 12/1-a): “Kullanılmaz
+            hâle gelme nedeniyle kayıttan düşme (TMY 27/1)”. Yıpranarak kullanılamaz hâle gelen
+            kaynak Kayıttan Düşme Teklif ve Onay Tutanağı ve Varlık İşlem Fişiyle kayıtlardan
+            çıkarılır. Olağan kullanımdan doğan yıpranmada kimseden sorumluluk aranmaz (TMY md.
+            5/8); kusur olup olmadığını harcama yetkilisi değerlendirir (TMY md. 27/3). Ekonomik
+            ömrü bittiyse “Hurdaya ayırma nedeniyle kayıttan düşme (TMY 28)” seçilebilir.
           </li>
           <li>
-            <strong>Bilimsel değeri kalmamış</strong> (md. 12/1-b) ve{" "}
-            <strong>10. maddedeki ölçütlere uygun değil</strong> (md. 12/1-ç): “Hurdaya ayırma
-            nedeniyle kayıttan düşme (TMY 28)”. Kaynağı, harcama yetkilisinin belirlediği ve biri
-            işin uzmanı en az üç kişilik bir komisyon değerlendirir; hurdaya ayrılmasına karar
-            verilen kaynak harcama yetkilisinin onayıyla kayıtlardan çıkarılır (TMY md. 28/1, 28/4).
-            İkinci gerekçede “Uyulmayan ölçüt” de seçilir. Md. 10/4&apos;e aykırı kitap okul
-            kütüphanelerinde, sınıf kitaplıklarında ve gezici kütüphanelerde bulundurulamaz; program
-            bu gerekçedeki kaynağı devir yoluna bağlamaz.
+            <strong>Bilimsel değeri kalmamış</strong> (Kütüphane Yön. Md. 12/1-b) ve{" "}
+            <strong>10. maddedeki ölçütlere uygun değil</strong> (Kütüphane Yön. Md. 12/1-ç):
+            “Hurdaya ayırma nedeniyle kayıttan düşme (TMY 28)”. Kaynağı, harcama yetkilisinin
+            belirlediği ve biri işin uzmanı en az üç kişilik bir komisyon değerlendirir; hurdaya
+            ayrılmasına karar verilen kaynak harcama yetkilisinin onayıyla kayıtlardan çıkarılır
+            (TMY md. 28/1, 28/4). İkinci gerekçede “Uyulmayan ölçüt” de seçilir. Okul Kütüphaneleri
+            Yönetmeliği Md. 10/4&apos;e aykırı kitap okul kütüphanelerinde, sınıf kitaplıklarında ve
+            gezici kütüphanelerde bulundurulamaz; program bu gerekçedeki kaynağı devir yoluna
+            bağlamaz.
           </li>
           <li>
-            <strong>Kurumun düzeyine uygun değil</strong> (md. 12/1-c; öğrencilerin yaş ve gelişim
-            düzeyine uygunsuzluk da buradadır): kayıttan düşülmez, devredilir. “Başka bir MEB
-            okuluna devir (TMY 24/2)” Millî Eğitim Bakanlığına bağlı başka bir okula, yani aynı kamu
-            idaresinin başka bir harcama birimine devirdir; “Başka bir kamu idaresine bedelsiz devir
-            (TMY 31)” Bakanlık dışında, kaynağa ihtiyacı olan bir kamu idaresine devirdir. Çıkış
-            Varlık İşlem Fişiyle yapılır (TMY md. 24). “Devralacak okul ya da kurum” onaydan önce
-            yazılmış olmalıdır; komisyon kararından sonra da düzeltilebilir.
+            <strong>Kurumun düzeyine uygun değil</strong> (Kütüphane Yön. Md. 12/1-c; öğrencilerin
+            yaş ve gelişim düzeyine uygunsuzluk da buradadır): kayıttan düşülmez, devredilir. “Başka
+            bir MEB okuluna devir (TMY 24/2)” Millî Eğitim Bakanlığına bağlı başka bir okula, yani
+            aynı kamu idaresinin başka bir harcama birimine devirdir; “Başka bir kamu idaresine
+            bedelsiz devir (TMY 31)” Bakanlık dışında, kaynağa ihtiyacı olan bir kamu idaresine
+            devirdir. Çıkış Varlık İşlem Fişiyle yapılır (TMY md. 24). “Devralacak okul ya da kurum”
+            onaydan önce yazılmış olmalıdır; komisyon kararından sonra da düzeltilebilir.
           </li>
         </ul>
         <p>
           Devir yalnız bu gerekçeyle yapılır; bu gerekçedeki kaynak da yalnız devredilir.
-          Yönetmelik, yaş ve gelişim düzeyine uygun olmayan kaynağın (md. 10/1-b) uygun okullara
-          veya kurumlara devredileceğini söyler; program bu kaynağı kurumun düzeyine uygun olmayan
-          kaynakla aynı gerekçede toplar. Yaş ve gelişim düzeyine uygun olmayan kaynak “10.
-          maddedeki ölçütlere uygun değil” gerekçesiyle hurdaya ayrılamaz: ölçüt listesinde bu
+          Yönetmelik, yaş ve gelişim düzeyine uygun olmayan kaynağın (Kütüphane Yön. Md. 10/1-b)
+          uygun okullara veya kurumlara devredileceğini söyler; program bu kaynağı kurumun düzeyine
+          uygun olmayan kaynakla aynı gerekçede toplar. Yaş ve gelişim düzeyine uygun olmayan kaynak
+          “10. maddedeki ölçütlere uygun değil” gerekçesiyle hurdaya ayrılamaz: ölçüt listesinde bu
           seçenek yoktur.
         </p>
         <p>
@@ -3013,13 +3013,14 @@ export default function KilavuzPage() {
         </p>
         <p>
           Kayıp ve Hasar&apos;da kayıttan düşme önerisiyle kapanan dosyaların kitapları da
-          ayıklamaya konmaz. Kayıp ve hasar, Md. 12/1&apos;in ayıklama gerekçelerinden değildir: bu
-          kitapların kaydı sayımda, kayıp/hasar tutanağına dayanarak kapanır ve bunun için Seçim ve
-          Ayıklama Komisyonu kararı gerekmez (Sayım bölümü). “Kalem ekle” penceresinin altında iki
-          bilgi kutusu bu kitapları gerekçesiyle yazar: “Kayıp nüshaların kayıttan düşme önerileri”
-          ve “Hasar dosyalarının kayıttan düşme önerileri”. Bu kitaplar aday listesinde yoktur;
-          numarasını okutursanız pencere “Hasar dosyasında kayıttan düşme önerilen nüsha ayıklamaya
-          konmaz (Md. 12/1 gerekçelerinden değildir); sayımda kayıttan düşülür.” yazar.
+          ayıklamaya konmaz. Kayıp ve hasar, Okul Kütüphaneleri Yönetmeliği Md. 12/1&apos;in
+          ayıklama gerekçelerinden değildir: bu kitapların kaydı sayımda, kayıp/hasar tutanağına
+          dayanarak kapanır ve bunun için Seçim ve Ayıklama Komisyonu kararı gerekmez (Sayım
+          bölümü). “Kalem ekle” penceresinin altında iki bilgi kutusu bu kitapları gerekçesiyle
+          yazar: “Kayıp nüshaların kayıttan düşme önerileri” ve “Hasar dosyalarının kayıttan düşme
+          önerileri”. Bu kitaplar aday listesinde yoktur; numarasını okutursanız pencere “Hasar
+          dosyasında kayıttan düşme önerilen nüsha ayıklamaya konmaz (Okul Kütüphaneleri Yönetmeliği
+          Md. 12/1 gerekçelerinden değildir); sayımda kayıttan düşülür.” yazar.
         </p>
 
         <AltBaslik>Ayıklama belgeleri</AltBaslik>
@@ -3034,8 +3035,9 @@ export default function KilavuzPage() {
             yol, teklif edenin imzası.
           </li>
           <li>
-            <strong>Ayıklama tutanağı</strong>: Md. 12/1&apos;in tutanağı — komisyonun ayıklanmasına
-            karar verdiği ve vermediği kaynaklar, komisyon başkanının ve üyelerinin imzası.
+            <strong>Ayıklama tutanağı</strong>: Okul Kütüphaneleri Yönetmeliği Md. 12/1&apos;in
+            tutanağı — komisyonun ayıklanmasına karar verdiği ve vermediği kaynaklar, komisyon
+            başkanının ve üyelerinin imzası.
           </li>
           <li>
             <strong>Kayıttan düşme teklif listesi</strong>: Kayıttan Düşme Teklif ve Onay Tutanağına
@@ -3064,7 +3066,7 @@ export default function KilavuzPage() {
         <p>
           El yazması ve nadir eser ayıklanmaz: Seçim ve Ayıklama Komisyonu bunları tespit eder ve
           listesi Genel Müdürlüğe gönderilir. Yönetmelikte Genel Müdürlük, Destek Hizmetleri Genel
-          Müdürlüğüdür (md. 4/1-c).
+          Müdürlüğüdür (Kütüphane Yön. Md. 4/1-c).
         </p>
         <Mevzuat kaynak={`${YONETMELIK}, md. 12/2`}>
           “Seçim ve Ayıklama Komisyonu tarafından tespit edilen el yazmaları ve nadir eserler
@@ -3152,9 +3154,9 @@ export default function KilavuzPage() {
         </p>
         <p>
           Kazandırılan kaynaklar Yönetmeliğin 10. maddesinin beşinci fıkrasındaki yollardan
-          (Bakanlıktan gönderilen, satın alma, bağış ve değişim) gelen nüshalardır (md. 10/5).
-          Mevcut koleksiyonun programa aktarımı ve sayım fazlasının kayda alınması ayrı satırda
-          “kayıt içi giriş” olarak yazılır ve kazandırılan sayılmaz.
+          (Bakanlıktan gönderilen, satın alma, bağış ve değişim) gelen nüshalardır (Kütüphane Yön.
+          Md. 10/5). Mevcut koleksiyonun programa aktarımı ve sayım fazlasının kayda alınması ayrı
+          satırda “kayıt içi giriş” olarak yazılır ve kazandırılan sayılmaz.
         </p>
         <Ipucu>
           <p>
@@ -3176,7 +3178,7 @@ export default function KilavuzPage() {
           Kütüphane materyali taşınırdır: yıl sonlarında ve harcama yetkilisinin gerekli gördüğü
           durum ve zamanlarda sayılır (Taşınır Mal Yönetmeliği md. 32/1). Sayımı, harcama
           yetkilisinin ya da görevlendirdiği kişinin başkanlığında, taşınır kayıt yetkilisinin de
-          katıldığı en az üç kişilik <strong>sayım kurulu</strong> yapar (md. 32/2). Program
+          katıldığı en az üç kişilik <strong>sayım kurulu</strong> yapar (TMY md. 32/2). Program
           okutmayı, sonuçları ve Sayım tutanağını hazırlar; ekran Katalog sayfasının sağ üstündeki{" "}
           <Ekran to="/katalog/sayim">Sayım</Ekran> bağlantısıyla açılır. Sayım ekranı yalnız
           yönetici kipinde açılır. Kitaplar görevli kipinde de okutulur: sayım sürerken Görevli Kipi
@@ -3237,22 +3239,22 @@ export default function KilavuzPage() {
             teslimi durdurur: masada ödünç verilmez, sınıf kitaplığına ve öğretmene teslim yapılmaz;
             iade alınır, teslimden geri alınır. İsterseniz “Okul kararı (isteğe bağlı)” alanına
             kararın tarihini ve sayısını yazın. Taşınır Mal Yönetmeliğine dayanmaz: ödünç,
-            yönetmeliğin saydığı giriş ve çıkış hâllerinden değildir (md. 13/1); okuyucuya verilen
-            kütüphane materyali Taşınır Teslim Belgesi düzenlenmeden ödünç takip sistemiyle izlenir
-            (md. 23/4). Tutanağın “Dayanak” sütununda “Okul kararı” yazar; yanında yalnız, sayım
-            yapılırken gerekli önlemleri almanın sayım kurulunun görevi olduğu anılır (md. 32/3,
-            ikinci cümle). Dolaşım Masası&apos;nda ve Teslimler → Yeni Teslim&apos;de “Sayım için
-            hizmet arası — yeni ödünç ve teslim yapılamıyor. İade ve teslimden geri alma açık.”
-            şeridi durur; şerit iki kipte de ekran açılırken çıkar, Yeni Teslim&apos;de “Teslim et”
-            kapalıdır. Hizmet arası kalkınca şerit de dakika içinde kalkar (masada ilk başarılı
-            ödünçte hemen). Hizmet arası teslimden geri almayı durdurmaz.
+            yönetmeliğin saydığı giriş ve çıkış hâllerinden değildir (TMY md. 13/1); okuyucuya
+            verilen kütüphane materyali Taşınır Teslim Belgesi düzenlenmeden ödünç takip sistemiyle
+            izlenir (TMY md. 23/4). Tutanağın “Dayanak” sütununda “Okul kararı” yazar; yanında
+            yalnız, sayım yapılırken gerekli önlemleri almanın sayım kurulunun görevi olduğu anılır
+            (TMY md. 32/3, ikinci cümle). Dolaşım Masası&apos;nda ve Teslimler → Yeni Teslim&apos;de
+            “Sayım için hizmet arası — yeni ödünç ve teslim yapılamıyor. İade ve teslimden geri alma
+            açık.” şeridi durur; şerit iki kipte de ekran açılırken çıkar, Yeni Teslim&apos;de
+            “Teslim et” kapalıdır. Hizmet arası kalkınca şerit de dakika içinde kalkar (masada ilk
+            başarılı ödünçte hemen). Hizmet arası teslimden geri almayı durdurmaz.
           </li>
           <li>
-            <strong>İade hiçbir durumda durmaz</strong> (Yönetmelik Md. 23/1-c): iki seçenekte de ve
-            sayım tamamlandıktan sonra da iade alınır; teslimden geri alma da durmaz. Sayım
-            sırasında iade edilen, teslimden geri alınan, kayıp dosyasında bulunan ya da aynısı
-            temin edilen ya da onarımdan dönen kitap bulunmuş sayılır; sayım başlamadan önce (aynı
-            gün de olsa) onarımdan dönen kitap ise okutulmalıdır.
+            <strong>İade hiçbir durumda durmaz</strong> (Okul Kütüphaneleri Yönetmeliği Md. 23/1-c):
+            iki seçenekte de ve sayım tamamlandıktan sonra da iade alınır; teslimden geri alma da
+            durmaz. Sayım sırasında iade edilen, teslimden geri alınan, kayıp dosyasında bulunan ya
+            da aynısı temin edilen ya da onarımdan dönen kitap bulunmuş sayılır; sayım başlamadan
+            önce (aynı gün de olsa) onarımdan dönen kitap ise okutulmalıdır.
           </li>
         </ul>
         <p>
@@ -3272,12 +3274,12 @@ export default function KilavuzPage() {
         </p>
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            <strong>Ödünçteki kitap</strong> ödünç takip sistemiyle izlenir (md. 23/4); toplanmayan
-            kitap 32/5&apos;e kıyasen kayda göre alınır.
+            <strong>Ödünçteki kitap</strong> ödünç takip sistemiyle izlenir (TMY md. 23/4);
+            toplanmayan kitap 32/5&apos;e kıyasen kayda göre alınır.
           </li>
           <li>
             <strong>Sınıf kitaplığındaki kitaplar</strong> ortak kullanım alanındaki taşınırlar gibi
-            yerinde sayılır (md. 32/5&apos;in birinci cümlesine kıyasen); o zaman şubenin teslim
+            yerinde sayılır (TMY md. 32/5&apos;in birinci cümlesine kıyasen); o zaman şubenin teslim
             listesi Dayanıklı Taşınırlar Listesi yerine kullanılır. Sınıf kitaplığındaki kitap kayda
             göre alınmaz: 32/5&apos;in birinci cümlesi ortak kullanım alanındaki taşınırın
             sayılmasını öngörür; sayılmaksızın kayıt esas almak yalnız ikinci cümlededir ve kamu
@@ -3286,8 +3288,8 @@ export default function KilavuzPage() {
           </li>
           <li>
             <strong>Öğretmene teslim edilen kitap</strong> için TKYS&apos;de Taşınır Teslim Belgesi
-            düzenlendiyse kitap md. 32/5&apos;in ikinci cümlesiyle kayda göre alınır;
-            düzenlenmediyse 32/5&apos;e kıyasen işlem yapılır (md. 23/4).
+            düzenlendiyse kitap TMY md. 32/5&apos;in ikinci cümlesiyle kayda göre alınır;
+            düzenlenmediyse 32/5&apos;e kıyasen işlem yapılır (TMY md. 23/4).
           </li>
           <li>
             <strong>Onarımdaki kitap</strong> onarımcıda olabilir. “Sayımdan önce geri alınır”
@@ -3350,7 +3352,7 @@ export default function KilavuzPage() {
             “Sayımı tamamla”: okutulmayan kitaplar sınıflanır (ödünçte ve teslimde olan kayda göre
             alınır, sayım sırasında kütüphaneye dönen bulunmuş sayılır). Bulunamayan kitap varsa
             ikinci sayım başlar ve “İkinci Sayım: Bulunamayan Nüshalar” listesindeki kitaplar bir
-            kez daha aranır (md. 32/6). “İkinci sayımı tamamla”dan sonra yine bulunamayanlar
+            kez daha aranır (TMY md. 32/6). “İkinci sayımı tamamla”dan sonra yine bulunamayanlar
             “Noksan” olarak yazılır. Tamamlanan sayımda “Sonuçlar” ve “Kalemler” bölümleri durur;
             “Kalemler” açılışta noksanları gösterir, “Sonuç” süzgeci ve “Ara” kutusuyla öbür
             kalemlere bakılır. Sırada işlenmeyi bekleyen okutma varken tamamlama düğmesi kapalıdır.
@@ -3384,7 +3386,7 @@ export default function KilavuzPage() {
             Noksan kitap “Sayım noksanı (kayıttan düşüldü)” olur; kayıtta kayıp görünen noksan kitap
             “Kayıp (kayıttan düşüldü)” olur. Noksan için Kayıttan Düşme Teklif ve Onay Tutanağı ve
             Varlık İşlem Fişi, fazla için Varlık İşlem Fişi düzenlettirilerek kayıtların sayım
-            sonuçlarıyla uygunluğu sağlanır (md. 32/7); bu belgeler TKYS&apos;de düzenlenir.
+            sonuçlarıyla uygunluğu sağlanır (TMY md. 32/7); bu belgeler TKYS&apos;de düzenlenir.
           </li>
           <li>
             Onayda her noksan yeniden denetlenir: sayım tamamlandıktan sonra iade edilen, bulunan,
@@ -3402,7 +3404,7 @@ export default function KilavuzPage() {
             kurulmadan harcama yetkilisince onaylanabilir (TMY md. 10/1-e); Sayım tutanağının ve
             kayıp/hasar tutanağının o belge sayılıp sayılmayacağını harcama yetkilisi değerlendirir.
             Kasıt, kusur, ihmal ya da tedbirsizlik olup olmadığını da harcama yetkilisi
-            değerlendirir (md. 27/3).
+            değerlendirir (TMY md. 27/3).
           </li>
           <li>
             Sınıf kitaplığında bulunmayan kitabın teslimi “Kayba dönüştü” ile kapanır; onarımdaki
@@ -3425,7 +3427,7 @@ export default function KilavuzPage() {
             eski etiket sökülür. Yeni numara alan kitabın etiketi Etiketler ekranındaki Basım
             Kuyruğu&apos;ndan basılır. Kayda esas değer, aynı nitelikte son bir yıl içinde girişi
             yapılan taşınır varsa onun değeri, yoksa değer tespit komisyonunca belirlenecek değerdir
-            (md. 17/1, ikinci cümle); program değer yazmaz.
+            (TMY md. 17/1, ikinci cümle); program değer yazmaz.
           </li>
           <li>
             Harcama yetkilisinin onaylamadığı kalem kayıtta kalır; kalemde “Onaylanmadı” ve
@@ -3456,14 +3458,14 @@ export default function KilavuzPage() {
         <AltBaslik>Sayım tutanağı ve eki</AltBaslik>
         <p>
           Sayım tutanağı kütüphane materyalinin nüsha düzeyindeki dökümüdür. Taşınır kodu
-          düzeyindeki resmî Sayım Tutanağı (md. 10/1-g), Kayıttan Düşme Teklif ve Onay Tutanağı ve
-          Varlık İşlem Fişi TKYS&apos;de düzenlenir. Tutanak sayım kurulunu, tarihleri, iki seçeneği
-          ve iadeyi ayrı satırlarda, sonuçları (kayıtlara göre miktar, bulunan, kayda göre alınan,
-          fazla, sayımda bulunan miktar, noksan), ödünçteki, teslimdeki ve onarımdaki kitap için
-          kurulun seçimini ve dayanağını, bölümlere göre sayımı, noksanın kayıttan düşme teklifini,
-          hasar önerilerini, kayıtta kayıp görünüp bulunan kitapları ve sayım fazlasını gösterir.
-          “Kayıp/hasar tutanağı” sütunu kayıp ya da hasar dosyası olan kalemde dosyanın tespit
-          tarihini yazar; o kayıp/hasar tutanağı sayım tutanağına eklenir.
+          düzeyindeki resmî Sayım Tutanağı (TMY md. 10/1-g), Kayıttan Düşme Teklif ve Onay Tutanağı
+          ve Varlık İşlem Fişi TKYS&apos;de düzenlenir. Tutanak sayım kurulunu, tarihleri, iki
+          seçeneği ve iadeyi ayrı satırlarda, sonuçları (kayıtlara göre miktar, bulunan, kayda göre
+          alınan, fazla, sayımda bulunan miktar, noksan), ödünçteki, teslimdeki ve onarımdaki kitap
+          için kurulun seçimini ve dayanağını, bölümlere göre sayımı, noksanın kayıttan düşme
+          teklifini, hasar önerilerini, kayıtta kayıp görünüp bulunan kitapları ve sayım fazlasını
+          gösterir. “Kayıp/hasar tutanağı” sütunu kayıp ya da hasar dosyası olan kalemde dosyanın
+          tespit tarihini yazar; o kayıp/hasar tutanağı sayım tutanağına eklenir.
         </p>
         <p>
           Tutanak taslakta basılmaz. Sayım sürerken “TASLAK” ibaresiyle ara döküm olarak basılır;
@@ -3487,16 +3489,16 @@ export default function KilavuzPage() {
           nedeniyle kayıttan düşülen kitap sayımın kendi çıkışı olduğu için ondan çıkarılır ve
           altında ayrı satırda yazar (tutanağın “Sayımda bulunan miktar”ı değişmez). Hasar önerisi
           onaylanmadan ekteki gelecek yıla devir yazılmaz. Excel dosyasında bu sayılar sayı
-          hücresidir. Cetvel yıl sonu hesabı için düzenlenir (md. 10/1-ğ, 32/9): yıl sonu sayımında
-          taslaktaki “Yıl sonu sayımı” kutusunu işaretleyin (işaret sayım onaylanana dek sayımın
-          ayrıntısında da değiştirilebilir). Bir mali yılın tek yıl sonu sayımı olur: aynı yıl için
-          ikinci işaret kabul edilmez (iptal edilmiş sayım sayılmaz). İşaretsiz sayım, harcama
-          yetkilisinin gerekli gördüğü ara sayımdır (md. 32/1): ekinin başlığı “Ara sayım — sayılar
-          cetvele aktarılmaz” olur; gelecek yıla devir, ona göre hesaplanan fark ve cetvelin
-          sütununa ilişkin not ara sayımın ekinde yoktur. Ekin kayda dayanan sayıları belgenin
-          düzenlendiği günkü kayıtlardan hesaplanır; sayımdan sonra yapılan giriş ve çıkışları da
-          içerir. Raporlar → Dökümler&apos;deki yönetim hesabı cetveli hazırlığı da yalnız işaretli
-          ve onaylanmış sayımdan basılır.
+          hücresidir. Cetvel yıl sonu hesabı için düzenlenir (TMY md. 10/1-ğ, 32/9): yıl sonu
+          sayımında taslaktaki “Yıl sonu sayımı” kutusunu işaretleyin (işaret sayım onaylanana dek
+          sayımın ayrıntısında da değiştirilebilir). Bir mali yılın tek yıl sonu sayımı olur: aynı
+          yıl için ikinci işaret kabul edilmez (iptal edilmiş sayım sayılmaz). İşaretsiz sayım,
+          harcama yetkilisinin gerekli gördüğü ara sayımdır (TMY md. 32/1): ekinin başlığı “Ara
+          sayım — sayılar cetvele aktarılmaz” olur; gelecek yıla devir, ona göre hesaplanan fark ve
+          cetvelin sütununa ilişkin not ara sayımın ekinde yoktur. Ekin kayda dayanan sayıları
+          belgenin düzenlendiği günkü kayıtlardan hesaplanır; sayımdan sonra yapılan giriş ve
+          çıkışları da içerir. Raporlar → Dökümler&apos;deki yönetim hesabı cetveli hazırlığı da
+          yalnız işaretli ve onaylanmış sayımdan basılır.
         </p>
         <Mevzuat kaynak="Taşınır Mal Yönetmeliği, md. 34/1">
           “Taşınır mal yönetim hesabında; önceki yıldan devredilen, yılı içinde giren, çıkan ve
@@ -3508,8 +3510,8 @@ export default function KilavuzPage() {
           Döküm Cetveli değildir; resmî cetvel TKYS&apos;de düzenlenir.” ibaresini taşır. Ekteki
           sayılar TKYS&apos;deki cetvele aktarılır. Cetveli, kayıtların sayım sonuçlarıyla uygunluğu
           sağlandıktan sonra sayım kurulu düzenler; sayım kurulu ile taşınır kayıt yetkilisi imzalar
-          (md. 32/9). Cetvelin “Gelecek Yıla Devir” sütunundaki miktar, yıl sonu Sayım Tutanağının
-          “Sayımda Bulunan Miktar” sütunundakine eşit olmalıdır (md. 10/1-ğ).
+          (TMY md. 32/9). Cetvelin “Gelecek Yıla Devir” sütunundaki miktar, yıl sonu Sayım
+          Tutanağının “Sayımda Bulunan Miktar” sütunundakine eşit olmalıdır (TMY md. 10/1-ğ).
         </p>
 
         <AltBaslik>İptal</AltBaslik>
@@ -3772,7 +3774,7 @@ export default function KilavuzPage() {
 
         <AltBaslik>Kitap sayısı eşiği</AltBaslik>
         <Mevzuat kaynak={`${YONETMELIK}, Md. 7/1`}>
-          “Kitap sayısı 10.000&apos;i aşan okul kütüphanelerine bir kütüphaneci atanır.”
+          “Kitap sayısı 10.000’i aşan okul kütüphanelerine bir kütüphaneci atanır.”
         </Mevzuat>
         <p>
           Elde bulunan kitap sayısı bu eşiği aşınca Genel Bakış&apos;ta{" "}
@@ -3942,26 +3944,27 @@ export default function KilavuzPage() {
           Döküm her nüshayı kayıt no sırasıyla bir satırda gösterir: giriş tarihi ve yolu, künye,
           TKYS kodu, eski kayıt no, birim fiyat, durum ve kayıttan çıkış tarihi. Kayıttan düşülmüş
           ve devredilmiş nüsha defterde kalır. Ciltletilmemiş süreli yayın dökümde yoktur: dergi ve
-          gazete gibi süreli yayınlar için Varlık İşlem Fişi düzenlenmez (md. 10/1-a-4), cilt
-          birliği sağlananlar ciltletildikten sonra kayda alınır (md. 15/4). “Kapsam” seçicisiyle
-          yalnız bir yılda girenleri basabilirsiniz. “Mevcut koleksiyon (programa aktarım)”
-          yolundaki nüshaların giriş tarihi programa aktarıldıkları gündür, taşınır kaydındaki asıl
-          giriş tarihi değildir; birim fiyat edinimde yazılan değerdir. Resmî taşınır kaydı Taşınır
-          Kayıt ve Yönetim Sistemi&apos;ndedir (TKYS); döküm onun yerine geçmez.
+          gazete gibi süreli yayınlar için Varlık İşlem Fişi düzenlenmez (TMY md. 10/1-a-4), cilt
+          birliği sağlananlar ciltletildikten sonra kayda alınır (TMY md. 15/4). “Kapsam”
+          seçicisiyle yalnız bir yılda girenleri basabilirsiniz. “Mevcut koleksiyon (programa
+          aktarım)” yolundaki nüshaların giriş tarihi programa aktarıldıkları gündür, taşınır
+          kaydındaki asıl giriş tarihi değildir; birim fiyat edinimde yazılan değerdir. Resmî
+          taşınır kaydı Taşınır Kayıt ve Yönetim Sistemi&apos;ndedir (TKYS); döküm onun yerine
+          geçmez.
         </p>
 
         <AltBaslik>Yönetim hesabı cetveli hazırlığı</AltBaslik>
         <p>
-          Taşınır mal yönetim hesabının büyüklükleri (md. 34/1) nüsha sayısıyla ve birim fiyatı
+          Taşınır mal yönetim hesabının büyüklükleri (TMY md. 34/1) nüsha sayısıyla ve birim fiyatı
           kayıtlı nüshaların tutarıyla yazılır; fiyatı kayıtlı olmayan nüshalar ayrı sütunda
-          sayılır. Hazırlık sayım kurulunca onaylanan Taşınır Sayım ve Döküm Cetveline dayanır (md.
-          34/3-a); o cetvel de defter kayıtları sayım sonuçlarıyla uygun hâle getirildikten sonra
-          düzenlenir (md. 32/7, 32/9). Programda kayıtlar sayımın onayıyla uygun hâle gelir: noksan
-          kayıttan düşülür, fazla kayda alınır. Bu yüzden hazırlık yalnız “Yıl sonu sayımı” olarak
-          işaretlenmiş ve onaylanmış sayımdan basılır; resmî cetveller TKYS&apos;dedir. Kartta
-          yalnız yıl sonu sayımları listelenir (iptal edilmiş olanlar listelenmez); henüz
-          onaylanmamış olanın satırında neden basılamadığı yazar. İşaretli sayım yoksa kart,
-          işaretin sayımın ayrıntısında konulacağını söyler.
+          sayılır. Hazırlık sayım kurulunca onaylanan Taşınır Sayım ve Döküm Cetveline dayanır (TMY
+          md. 34/3-a); o cetvel de defter kayıtları sayım sonuçlarıyla uygun hâle getirildikten
+          sonra düzenlenir (TMY md. 32/7, 32/9). Programda kayıtlar sayımın onayıyla uygun hâle
+          gelir: noksan kayıttan düşülür, fazla kayda alınır. Bu yüzden hazırlık yalnız “Yıl sonu
+          sayımı” olarak işaretlenmiş ve onaylanmış sayımdan basılır; resmî cetveller
+          TKYS&apos;dedir. Kartta yalnız yıl sonu sayımları listelenir (iptal edilmiş olanlar
+          listelenmez); henüz onaylanmamış olanın satırında neden basılamadığı yazar. İşaretli sayım
+          yoksa kart, işaretin sayımın ayrıntısında konulacağını söyler.
         </p>
         <Mevzuat kaynak="Taşınır Mal Yönetmeliği, md. 34/3-a">
           “Sayım kurulu tarafından onaylanan Taşınır Sayım ve Döküm Cetveline dayanılarak ilgisine
@@ -3970,8 +3973,8 @@ export default function KilavuzPage() {
         </Mevzuat>
         <p>
           Kütüphane Yönetim Hesabı Cetveli, kütüphane olarak faaliyet gösteren harcama birimlerinin
-          hesabındadır (md. 34/2-c); kütüphane materyali bulunan idareler gerekli görürse bu cetveli
-          ayrıca düzenleyebilir (md. 34/3-a). Hazırlık bu kararı okula bırakır.
+          hesabındadır (TMY md. 34/2-c); kütüphane materyali bulunan idareler gerekli görürse bu
+          cetveli ayrıca düzenleyebilir (TMY md. 34/3-a). Hazırlık bu kararı okula bırakır.
         </p>
 
         <AltBaslik>Kişi dökümü</AltBaslik>
@@ -3996,9 +3999,9 @@ export default function KilavuzPage() {
           belge de bunu not olarak yazar.
         </p>
         <p>
-          Döküm cevabın hazırlığıdır: başvuru en geç otuz gün içinde sonuçlandırılır (md. 13/2) ve
-          cevabı okul müdürlüğü verir. Belge yalnız yönetici kipinde basılır, kişisel veri içerir ve
-          yalnız başvuru sahibine verilir; indirilen dosyanın adında kişinin adı yoktur. Saklama
+          Döküm cevabın hazırlığıdır: başvuru en geç otuz gün içinde sonuçlandırılır (KVKK md. 13/2)
+          ve cevabı okul müdürlüğü verir. Belge yalnız yönetici kipinde basılır, kişisel veri içerir
+          ve yalnız başvuru sahibine verilir; indirilen dosyanın adında kişinin adı yoktur. Saklama
           süresi dolup kişiyle bağı koparılmış kayıtlar dökümde görünmez.
         </p>
 
@@ -4220,8 +4223,8 @@ export default function KilavuzPage() {
           Otomatik yedekler bu bilgisayardadır; disk bozulursa onlar da gider. Ayda bir{" "}
           <Ekran to="/ayarlar?tab=guvenlik">Ayarlar → Güvenlik</Ekran>&apos;teki “Şifreli Veritabanı
           Yedeği” kartından “Şifreli yedeği indir” düğmesiyle yedek alıp USB belleğe kopyalayın ve
-          belleği bilgisayardan ayrı saklayın. Yedeği bulut depolama hizmetine yüklemeyin (Yönerge
-          md. 11/23).
+          belleği bilgisayardan ayrı saklayın. Yedeği bulut depolama hizmetine yüklemeyin (Bilgi ve
+          Sistem Güvenliği Yönergesi md. 11/23).
         </p>
 
         <AltBaslik>USB belleğe yedek hatırlatması</AltBaslik>
@@ -4240,10 +4243,10 @@ export default function KilavuzPage() {
           USB belleğe (ya da okulun ağ diskine) aldığınız yedek programın dışındadır: program ona
           ulaşamaz, onu silemez; saklama işlemi de ona dokunmaz. Onu saklamak ve zamanı gelince
           silmek okulun sorumluluğundadır: düzeni okul müdürlüğü belirler, bellekteki yedeğin
-          güvenliğini onu kullanan personel sağlar (Yönerge md. 10/5: personel USB bellekteki
-          bilgilerin güvenliğini sağlar, USB ya da harici diske konan önemli veri şifrelenerek
-          saklanır). Yedek zaten şifrelidir; yine de belleği kilitli dolapta, bilgisayardan ayrı
-          saklayın. Önerilen düzen:
+          güvenliğini onu kullanan personel sağlar (Bilgi ve Sistem Güvenliği Yönergesi md. 10/5:
+          personel USB bellekteki bilgilerin güvenliğini sağlar, USB ya da harici diske konan önemli
+          veri şifrelenerek saklanır). Yedek zaten şifrelidir; yine de belleği kilitli dolapta,
+          bilgisayardan ayrı saklayın. Önerilen düzen:
         </p>
         <ul className="list-disc space-y-2 pl-5">
           <li>
@@ -4499,7 +4502,7 @@ export default function KilavuzPage() {
           şifreleme anahtarı değişmez; eski parola/anahtar eski bir yedekle ya da arşiv
           dosyasıyla o anahtarı verir ve devirden SONRAKİ yedekleri de açar (TB17, TB23; F11
           düzeltme turu — "kilidi artık açmaz" denmez, masa hesabının parolası değişir).
-          Atıflar fıkranın öznesine bağlıdır (KVKK 12/4: veri sorumlusu; Yönerge 6/4:
+          Atıflar fıkranın öznesine bağlıdır (KVKK 12/4: veri sorumlusu; BSG Yönergesi 6/4:
           çalışması sona eren kullanıcı, görev değişikliğinde kıyasen). "İmha" denmez
           (sözlük §1): eski kâğıt "yırtılarak yok edilir". */}
       <Bolum id="gorev-devri">
@@ -4572,15 +4575,15 @@ export default function KilavuzPage() {
           Eski kurtarma anahtarı kâğıdını, devirden önce alınmış yedekler saklandıkça müdürlükte
           ayrı zarfta “Eski anahtar — [tarih] öncesi yedekler için” diye işaretleyip saklayın; o
           yedekler kalmayınca kâğıdı yırtarak yok edin: gizli bilgi içeren atık evrak yok edilir
-          (Yönerge md. 10/3). Görevi devreden eski parolayı hiçbir yerde saklamaz ve kimseyle
-          paylaşmaz. Çalışması sona eren kullanıcı bilişim sistemlerinin kullanımına yönelik
-          şifreleri iade eder, erişim hakları kaldırılır (Yönerge md. 6/4); okulda kalan kişinin
-          görev değişikliğinde bu kural kıyasen uygulanır. Kanun, veri sorumlusunun ve veri
-          işleyenlerin öğrendikleri kişisel verileri Kanuna aykırı olarak başkasına
-          açıklayamayacağını ve işleme amacı dışında kullanamayacağını, bunun görevden ayrıldıktan
-          sonra da sürdüğünü söyler (KVKK md. 12/4). Veri sorumlusu okuldur; görevi devreden de
-          görevi sırasında öğrendiği kişisel verileri okulun bu kuralı gereği açıklamaz ve
-          kullanmaz.
+          (Bilgi ve Sistem Güvenliği Yönergesi md. 10/3). Görevi devreden eski parolayı hiçbir yerde
+          saklamaz ve kimseyle paylaşmaz. Çalışması sona eren kullanıcı bilişim sistemlerinin
+          kullanımına yönelik şifreleri iade eder, erişim hakları kaldırılır (Bilgi ve Sistem
+          Güvenliği Yönergesi md. 6/4); okulda kalan kişinin görev değişikliğinde bu kural kıyasen
+          uygulanır. Kanun, veri sorumlusunun ve veri işleyenlerin öğrendikleri kişisel verileri
+          Kanuna aykırı olarak başkasına açıklayamayacağını ve işleme amacı dışında
+          kullanamayacağını, bunun görevden ayrıldıktan sonra da sürdüğünü söyler (KVKK md. 12/4).
+          Veri sorumlusu okuldur; görevi devreden de görevi sırasında öğrendiği kişisel verileri
+          okulun bu kuralı gereği açıklamaz ve kullanmaz.
         </p>
         <p>
           Yönetici parolasının görevlendirilmiş en az iki kişide bulunması önerilir: devirden sonra

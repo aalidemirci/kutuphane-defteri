@@ -1,6 +1,6 @@
-"""Kayıp, hasar ve onarım — Md. 19 dosyaları ve D3 akışları (F7; tasarım §9-9, §13 D3).
+"""Kayıp, hasar ve onarım — Yön. Md. 19 dosyaları ve D3 akışları (F7; tasarım §9-9, §13 D3).
 
-Kod kapısı maddeleri: **Md. 19 kademe kapısı** (bedel seçenekleri yalnız
+Kod kapısı maddeleri: **Yön. Md. 19 kademe kapısı** (bedel seçenekleri yalnız
 ortaöğretimde; ilkokul ve ortaokulda o çözüm yolları reddedilir) ve **D3 kapanır**
 (onarıma gönder / onarımdan dön, hasar dosyası açılışı). Ayrıca: kayıp
 bildiriminde ödünç kapanır ve nüsha "Kayıp" olur, bulununca rafa döner; kayıttan
@@ -79,7 +79,7 @@ def _bedel_teslim_alinmis(dosya: LossDamageCase, bedel: str = "80") -> LossDamag
     return tazele_dosya(dosya)
 
 
-# ============================================================ Md. 19 kademe kapısı
+# ============================================================ Yön. Md. 19 kademe kapısı
 
 
 class TestKademeKapisi:
@@ -376,7 +376,7 @@ class TestKayipBildirimi:
         odunc_ver(uye(), tazele_nusha(loan.copy))  # kitap yeniden dolaşımda
 
     def test_bedelle_baska_eser_alinan_dosyada_yalniz_bedelli_bulunma_secilir(self) -> None:
-        """25.09.2026 kullanıcı kararı (F8 ekleri 14 b): Md. 19'un "kaydı silinerek" hükmü
+        """25.09.2026 kullanıcı kararı (F8 ekleri 14 b): Yön. Md. 19'un "kaydı silinerek" hükmü
         kayıttan düşmeyle yerine gelir; nüsha hâlâ "Kayıp"ken kitap bulunursa öneri geri
         alınır. Bedel teslim alınmış olduğu için çözüm bedel kaydını taşıyan biçimdir."""
         kademe_yaz(SchoolLevel.ORTAOGRETIM)
@@ -559,7 +559,7 @@ class TestKisiBagiTutarliligi:
         assert self._hepsi(hoca) == (True, True, True)
 
 
-# ============================================================ Md. 19 bedel iki adımdır (25.09.2026)
+# ============================================================ Yön. Md. 19 bedel iki adımdır (25.09.2026)
 
 
 class TestBedelIkiAdim:
@@ -942,7 +942,7 @@ def test_ilisik_icin_toplu_sorular_acik_teslim_ve_dosyasi_olanlari_verir() -> No
 
 
 def test_kayip_hasar_iletilerinde_borc_ceza_tahsilat_dili_yok() -> None:
-    """Sözlük: "bedel belirlendi", "bedel teslim alındı" — asla borç, ceza, zayi, zimmet (Md. 19)."""
+    """Sözlük: "bedel belirlendi", "bedel teslim alındı" — asla borç, ceza, zayi, zimmet (Yön. Md. 19)."""
     kaynak = inspect.getsource(loss_damage) + inspect.getsource(deliveries)
     etiketler = " ".join(str(etiket) for _, etiket in CaseResolution.choices)
     for yasak in ("borç", "ceza", "zayi", "zimmet", "tahsil"):

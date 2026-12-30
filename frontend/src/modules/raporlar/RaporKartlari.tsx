@@ -1,6 +1,6 @@
-// Genel Bakış'ın F10 kartları (tasarım §14.1 F10): Md. 7/1 bilgi kartı ve çok okunanlar özeti.
+// Genel Bakış'ın F10 kartları (tasarım §14.1 F10): Yön. Md. 7/1 bilgi kartı ve çok okunanlar özeti.
 //
-// - **Kitap Sayısı 10.000'i Aştı** — elde bulunan KİTAP nüshası Yönetmelik Md. 7/1'in eşiğini
+// - **Kitap Sayısı 10.000'i Aştı** — elde bulunan KİTAP nüshası Yön. Md. 7/1'in eşiğini
 //   aşınca görünür. YALNIZ BİLGİ verir, hüküm yorumlamaz: maddenin cümlesini ve sayıyı yazar,
 //   okula bir iş yüklemez (kütüphaneci ataması okulun kararı değildir). Eşik aşılmadıysa kart
 //   yoktur.
@@ -23,7 +23,7 @@ import type { PanoOzeti, Pencere } from "./api";
 export const KITAP_ESIGI_BASLIGI = "Kitap Sayısı 10.000'i Aştı";
 export const COK_OKUNANLAR_BASLIGI = "Çok Okunanlar";
 /**
- * Md. 7/1 kartının sayım kuralı — sözlükle aynı ("kayıttan düşülmemiş ve devredilmemiş").
+ * Yön. Md. 7/1 kartının sayım kuralı — sözlükle aynı ("kayıttan düşülmemiş ve devredilmemiş").
  * Kural programındır; Yönetmelik "kitap"ı tanımlamaz (F10 düzeltme turu).
  */
 export const MD7_SAYIM_KURALI =

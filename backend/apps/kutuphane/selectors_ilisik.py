@@ -4,7 +4,7 @@
 geri alınmamış teslim (yalnız öğretmen — şube teslimi kişisizdir) ve kişinin açık
 işi olan kayıp/hasar dosyası (`PERSON_OPEN_RESOLUTIONS`: "Çözüm bekliyor", "Bedel
 belirlendi"). **"Bedel teslim alındı"** dosyası okul için açıktır ama kişiye
-YAZILMAZ: kişi listeden çıkar ve E5 basılabilir (25.09.2026 kullanıcı kararı; Md.
+YAZILMAZ: kişi listeden çıkar ve E5 basılabilir (25.09.2026 kullanıcı kararı; Yön. Md.
 19/1'in "kaynak bedeli ile … satın alınır" cümlesi okulun işidir). Okuldan
 AYRILMIŞ kişiler de listededir (§9-8: "açık ödünç ve teslim ilişik listesine
 düşer"; kayıt silinmez). Liste yalnız yönetici kipinde açılır (§4.4 "ilişik" kapalı sütunda; uçlar görevli

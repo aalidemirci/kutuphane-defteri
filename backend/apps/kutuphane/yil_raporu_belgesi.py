@@ -53,7 +53,7 @@ from shared.pdf import html_to_pdf
 SABLON: Final = "documents/yil_sonu_raporu.html"
 BELGE_ADI: Final = "Yıl sonu kütüphane raporu"
 
-#: Md. 12/1'in ilk cümlesi — docs/mevzuat ile BİREBİR (test sınar).
+#: Yön. Md. 12/1'in ilk cümlesi — docs/mevzuat ile BİREBİR (test sınar).
 MD12_1_RAPOR: Final = (
     "Her ders yılı sonunda kütüphane kaynakları, kütüphaneci veya görevlendirilen öğretmen "
     "tarafından gözden geçirilir ve tespit edilen hususlar raporla okul müdürlüğüne bildirilir."
@@ -215,7 +215,7 @@ def _koleksiyon(c: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def _kazandirilanlar(a: Mapping[str, Any]) -> dict[str, Any]:
-    """Kazandırılan = Md. 10/5'in dört yolu; kayıt içi girişler ayrı alt başlıkta (F8)."""
+    """Kazandırılan = Yön. Md. 10/5'in dört yolu; kayıt içi girişler ayrı alt başlıkta (F8)."""
     yollar = a.get("copies_by_method") or {}
     etiketler = dict(AcquisitionMethod.choices)
     satirlar = [
@@ -243,9 +243,10 @@ def _kazandirilanlar(a: Mapping[str, Any]) -> dict[str, Any]:
         "text": None,
         "rows": satirlar,
         "notes": [
-            "Kazandırılan nüsha Yönetmelik Md. 10/5'te sayılan yollardan (Bakanlık gönderimi, "
-            "satın alma, bağış, değişim) gelen nüshadır. Mevcut koleksiyonun programa aktarımı "
-            "ve sayım fazlasının kayda alınması kayıt içi giriştir, toplama girmez.",
+            "Kazandırılan nüsha Okul Kütüphaneleri Yönetmeliği Md. 10/5'te sayılan yollardan "
+            "(Bakanlık gönderimi, satın alma, bağış, değişim) gelen nüshadır. Mevcut koleksiyonun "
+            "programa aktarımı ve sayım fazlasının kayda alınması kayıt içi giriştir, toplama "
+            "girmez.",
         ],
     }
 
@@ -260,7 +261,7 @@ def _ayiklanan(w: Mapping[str, Any]) -> dict[str, Any]:
             _satir("Devredilen nüsha", _sayi(w.get("transferred"))),
             _satir("Uygulanan ayıklama teklifi", _sayi(w.get("batches_applied"))),
             _satir(
-                "Gerekçeye göre (Md. 12/1)",
+                "Gerekçeye göre (Kütüphane Yön. Md. 12/1)",
                 _kirilim(w.get("by_reason") or {}, WeedingReason.choices),
             ),
             _satir(

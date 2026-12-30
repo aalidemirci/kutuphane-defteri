@@ -1,7 +1,7 @@
 """Seçim ve Ayıklama Komisyonu kararı — yazma yolu ve TÜR DENETİMİ (D7).
 
 OYS karar türünü kaydediyor ama kullanırken denetlemiyordu: bir ayıklama kararı
-bağış edinimine, bir bağış kararı ayıklama partisine bağlanabiliyordu. Md. 10/3
+bağış edinimine, bir bağış kararı ayıklama partisine bağlanabiliyordu. Yön. Md. 10/3
 bağışın komisyon değerlendirmesinden geçmesini ister; o değerlendirme "bağış
 değerlendirme" kararıdır. Denetimin tek yeri `require_decision_type`'tır; bağış
 akışı (F2) ve ayıklama (F8) aynı kapıdan geçer.

@@ -1,4 +1,4 @@
-"""Kütüphane istatistiği ve Md. 7 bilgi kartı — KİŞİSİZ, k eşikli (F10; tasarım §14.1 F10).
+"""Kütüphane istatistiği ve Yön. Md. 7 bilgi kartı — KİŞİSİZ, k eşikli (F10; tasarım §14.1 F10).
 
 Raporlar ekranının istatistik bölümü şu soruları cevaplar: koleksiyon (eser ve
 nüsha; kaynak türüne ve bölüme göre; elde bulunan), edinim (yola göre), dolaşım
@@ -29,7 +29,7 @@ ve "şu an" sayıları rapor anınındır.
 - Adlı sıralama yoktur. Okuma ödülü iç çıktısı (E20) ayrı modüldedir ve bu modül
   onu içe aktarmaz (kaynak taraması ad alanlarını da arar).
 
-**Md. 7/1 bilgi kartı** (`kitap_esigi`): "Kitap sayısı 10.000'i aşan okul
+**Yön. Md. 7/1 bilgi kartı** (`kitap_esigi`): "Kitap sayısı 10.000’i aşan okul
 kütüphanelerine bir kütüphaneci atanır." Yönetmelik "kitap"ı tanımlamaz; sayım kuralı
 PROGRAMINDIR (mevzuat yorumu diye sunulmaz — F10 düzeltme turu): kaynak türü "Kitap" olan
 eserlerin kayıttan düşülmemiş ve devredilmemiş nüshaları sayılır. Danışma kitapları
@@ -49,6 +49,7 @@ from django.db.models import Count
 from django.utils import timezone
 
 from apps.kutuphane import selectors_dolasim, selectors_yil_raporu
+from apps.kutuphane.mevzuat import KUTUPHANECI_ESIGI
 from apps.kutuphane.models import (
     TERMINAL_COPY_STATUSES,
     Copy,
@@ -67,17 +68,17 @@ from apps.okul.models import SchoolYear
 #: Çıktı şemasının sürümü (ön yüz tipleri buna göre yazılır).
 SCHEMA_VERSION: Final = 1
 
-#: Okul Kütüphaneleri Yönetmeliği Md. 7/1: "Kitap sayısı 10.000'i aşan okul
+#: Okul Kütüphaneleri Yönetmeliği Md. 7/1: "Kitap sayısı 10.000’i aşan okul
 #: kütüphanelerine bir kütüphaneci atanır." (docs/mevzuat ile BİREBİR — test sınar.)
-MD7_ESIGI: Final = 10_000
-MD7_1_METNI: Final = "Kitap sayısı 10.000'i aşan okul kütüphanelerine bir kütüphaneci atanır."
+MD7_ESIGI: Final = KUTUPHANECI_ESIGI.deger
+MD7_1_METNI: Final = KUTUPHANECI_ESIGI.alinti
 
 TARIH_EKSIK: Final = "Başlangıç ve bitiş tarihini birlikte seçin."
 TARIH_SIRASI: Final = "Başlangıç tarihi bitiş tarihinden sonra olamaz."
 
 
 # ---------------------------------------------------------------------------
-# Md. 7/1
+# Yön. Md. 7/1
 # ---------------------------------------------------------------------------
 def _elde_kitaplar() -> Any:
     return Copy.objects.exclude(status__in=TERMINAL_COPY_STATUSES).filter(
@@ -91,7 +92,7 @@ def elde_kitap_sayisi() -> int:
 
 
 def kitap_esigi() -> dict[str, Any]:
-    """Genel Bakış'ın Md. 7/1 bilgi kartı: sayı, eşik ve eşiğin aşılıp aşılmadığı.
+    """Genel Bakış'ın Yön. Md. 7/1 bilgi kartı: sayı, eşik ve eşiğin aşılıp aşılmadığı.
 
     `lost_books`: sayıya dahil olan, kayıp bildirilmiş ama henüz kayıttan düşülmemiş kitap
     nüshası — kart bunu açıkça yazar (F10 düzeltme turu; sayıda kalması 27.09.2026 kullanıcı

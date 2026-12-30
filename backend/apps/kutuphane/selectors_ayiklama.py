@@ -108,7 +108,7 @@ def weeding_candidates(
     dosyasının kayıttan düşme önerisi yok ve süren bir teklifte değil.
 
     Kayıttan düşme önerileri BU LİSTEDE DEĞİLDİR (25.09.2026 kullanıcı kararı,
-    tasarım F8 ekleri 34): Md. 12/1'in bentleri kaybı ve hasarı saymaz; kayıp ve
+    tasarım F8 ekleri 34): Yön. Md. 12/1'in bentleri kaybı ve hasarı saymaz; kayıp ve
     hasar dosyasının önerisi sayımda TMY 27/1 yolundan, kayıp/hasar tutanağıyla
     düşülür. Ekran onları ayrı gösterir (`lost_write_off_proposals`,
     `damage_write_off_proposals`).
@@ -175,7 +175,7 @@ def damage_write_off_proposals() -> QuerySet[Copy]:
 
 
 # ---------------------------------------------------------------------------
-# Nadir eserler (Md. 12/2)
+# Nadir eserler (Yön. Md. 12/2)
 # ---------------------------------------------------------------------------
 def rare_works_submissions(*, status: str = "") -> QuerySet[RareWorksSubmission]:
     qs = RareWorksSubmission.objects.select_related("commission_decision", "school_year")
@@ -213,7 +213,7 @@ def rare_items_for_copy(copy_id: int) -> QuerySet[RareWorksSubmissionItem]:
 
 
 def decided_rare_items_for_copy(copy_id: int) -> QuerySet[RareWorksSubmissionItem]:
-    """Nüshanın komisyonca TESPİT EDİLMİŞ listelerdeki satırları (Md. 12/2).
+    """Nüshanın komisyonca TESPİT EDİLMİŞ listelerdeki satırları (Yön. Md. 12/2).
 
     Liste gönderilmişse ya da hazırlanırken Seçim ve Ayıklama Komisyonunun kararı
     bağlanmışsa nüshanın nadir eser olduğu artık bir veri girişi değil, komisyonun

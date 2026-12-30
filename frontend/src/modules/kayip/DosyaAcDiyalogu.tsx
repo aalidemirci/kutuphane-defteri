@@ -1,4 +1,4 @@
-// Kayıp bildirimi ve hasar dosyası açma penceresi (Md. 19, D3; tasarım §9-9).
+// Kayıp bildirimi ve hasar dosyası açma penceresi (Yön. Md. 19, D3; tasarım §9-9).
 //
 // Dört yerden açılır ve her yerde aynı pencere durur: Kayıp ve Hasar sayfası
 // (kitap okutularak), Dolaşım Masası'nda üyenin açık ödünçleri (yalnız yönetici

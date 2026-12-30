@@ -1,10 +1,10 @@
 // Edinim partileri — "Edinimler ve Bağışlar" ekranının ilk sekmesi.
 //
-// Md. 10/5 dışarıdan sağlama yollarını sayar (Bakanlık gönderimi, satın alma,
+// Yön. Md. 10/5 dışarıdan sağlama yollarını sayar (Bakanlık gönderimi, satın alma,
 // bağış, değişim); listedeki son iki yol kayıt-içi girişlerdir (sayım fazlasının
 // kayda alınması ve mevcut koleksiyonun programa aktarımı).
 //
-// Bağışta komisyon kararı ZORUNLUDUR (Md. 10/3) ve kararın TÜRÜ denetlenir (bağış
+// Bağışta komisyon kararı ZORUNLUDUR (Yön. Md. 10/3) ve kararın TÜRÜ denetlenir (bağış
 // değerlendirme kararı olmalıdır). İkisi de sunucudadır; form yalnız seçimi
 // kolaylaştırır, kuralı tekrarlamaz — ret sunucudan alan adıyla gelir.
 

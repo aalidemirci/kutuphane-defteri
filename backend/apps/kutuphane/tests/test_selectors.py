@@ -119,7 +119,7 @@ class TestOzetler:
         assert satir["available_copy_count"] == 2
 
     def test_kayittan_dusulen_nusha_elde_bulunanda_sayilmaz(self) -> None:
-        """Md. 7/1 eşiği ELDE BULUNAN dermedir; defterden düşmüş kayıt oraya girmez.
+        """Yön. Md. 7/1 eşiği ELDE BULUNAN dermedir; defterden düşmüş kayıt oraya girmez.
 
         `copy_count` kayıt defterinin toplamıdır (TMY dökümünün baktığı sayı),
         `in_stock_count` elde bulunandır, `available_count` rafta olandır.

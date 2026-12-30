@@ -6,7 +6,7 @@ Sabitlenen sözleşmeler:
 - `?year=` takvim yılıyla KESİŞEN kayıtları tarih sırasıyla döndürür; yıl sınırını
   aşan aralık iki yılda da görünür.
 - Doğrulama hataları Türkçedir ve `{code, message, fields}` biçimindedir; ileti
-  "Md. 18" diline kaymaz.
+  "Yön. Md. 18" diline kaymaz.
 - `is_estimated` yalnız tohumlamayla yazılır (istemci gönderse de yok sayılır).
 - Tohumlama fikirdeştir; yıl verilmezse bugünün takvim yılı kullanılır.
 

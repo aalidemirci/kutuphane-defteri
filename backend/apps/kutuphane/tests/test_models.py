@@ -45,7 +45,7 @@ class TestPolitikaSingleton:
         assert LibraryPolicy.objects.count() == 0  # okuma yazmaz
 
     def test_odunc_suresi_alani_yoktur(self) -> None:
-        """Md. 18 süreyi sabitler (D19): ayar alanı OLMAMALIDIR."""
+        """Yön. Md. 18 süreyi sabitler (D19): ayar alanı OLMAMALIDIR."""
         alanlar = {f.name for f in LibraryPolicy._meta.get_fields()}
         assert "loan_period_days" not in alanlar
 
@@ -126,7 +126,7 @@ class TestOduncVerilebilirlik:
         assert copy.is_loanable is False
 
     def test_dijital_kaynagin_nushasi_odunc_verilmez(self) -> None:
-        """Dijital kaynak rafta durmaz, elden ele geçmez (Md. 14/1-a mantığı).
+        """Dijital kaynak rafta durmaz, elden ele geçmez (Yön. Md. 14/1-a mantığı).
 
         Nüsha ancak iki servis kapısı da delinirse doğar (`ensure_copy_allowed`,
         `ensure_work_type_change`); o hâlde bile ödünç verilebilir GÖRÜNMEMELİ
@@ -210,7 +210,7 @@ class TestYumusakSilme:
 @pytest.mark.django_db
 class TestEdinimKisitlari:
     def test_bagista_komisyon_karari_zorunludur(self) -> None:
-        """Md. 10/3 — DB kısıtı son savunmadır (servis zaten reddeder)."""
+        """Yön. Md. 10/3 — DB kısıtı son savunmadır (servis zaten reddeder)."""
         with pytest.raises(IntegrityError), transaction.atomic():
             Acquisition.objects.create(method=AcquisitionMethod.DONATION, date=VARSAYILAN_TARIH)
 

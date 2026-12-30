@@ -94,7 +94,7 @@ export const COPY_STATUS_TR: Record<CopyStatus, string> = {
   TRANSFERRED: "Devredildi",
 };
 
-/** Edinim yolu — `AcquisitionMethod` (Md. 10/5 + iki kayıt-içi giriş). */
+/** Edinim yolu — `AcquisitionMethod` (Yön. Md. 10/5 + iki kayıt-içi giriş). */
 export type AcquisitionMethod =
   "MINISTRY" | "PURCHASE" | "DONATION" | "EXCHANGE" | "INVENTORY_FOUND" | "EXISTING_STOCK";
 
@@ -136,7 +136,7 @@ export const DONATION_ITEM_DECISION_TR: Record<DonationItemDecision, string> = {
 
 /**
  * Eser listesinin sıralama ekseni (backend `selectors.WORK_ORDERINGS`).
- * Üç katalog ekseni Md. 11/1'dendir (kaynak adı / yazar adı / konu); "newest"
+ * Üç katalog ekseni Yön. Md. 11/1'dendir (kaynak adı / yazar adı / konu); "newest"
  * son eklenenleri öne alır. Sıralama TÜRKÇE anahtar alanlarıyla sunucudadır.
  */
 export type WorkOrder = "title" | "author" | "subject" | "newest";
@@ -152,7 +152,7 @@ export const WORK_ORDER_TR: Record<WorkOrder, string> = {
 // Kayıt tipleri (serializer alanlarıyla birebir)
 // ---------------------------------------------------------------------------
 
-/** Kütüphane politikası — `loan_period_days` SALT OKUNURDUR (Md. 18, on beş gün). */
+/** Kütüphane politikası — `loan_period_days` SALT OKUNURDUR (Yön. Md. 18, on beş gün). */
 export interface LibraryPolicy {
   loan_period_days: number;
   max_loans_student: number;
@@ -350,7 +350,7 @@ export interface Copy {
   is_rare_or_manuscript: boolean;
   status: CopyStatus;
   status_display: string;
-  /** Ödünç verilebilirliğin tek türetimi (Md. 14/1-a, 16/1). */
+  /** Ödünç verilebilirliğin tek türetimi (Yön. Md. 14/1-a, 16/1). */
   is_loanable: boolean;
   /** Verilemiyorsa gerekçe (kişisel veri taşımaz); verilebiliyorsa "". */
   not_loanable_reason: string;
@@ -476,7 +476,7 @@ export interface DonationIntakeItemBody {
   notes?: string;
 }
 
-/** Bağış ön kaydı — komisyon kararına kadar nüsha açılmaz (Md. 10/3). */
+/** Bağış ön kaydı — komisyon kararına kadar nüsha açılmaz (Yön. Md. 10/3). */
 export interface DonationIntake {
   id: number;
   donor_name: string;
@@ -554,7 +554,7 @@ export interface LibraryStats {
   /** Kayıt defterinin toplamı: kayıttan düşülmüş ve devredilmiş nüshalar DAHİL. */
   copy_count: number;
   /**
-   * Elde bulunan nüsha, bütün kaynak türleri (terminal durumlar düşülür). Md. 7/1 kartı bunu
+   * Elde bulunan nüsha, bütün kaynak türleri (terminal durumlar düşülür). Yön. Md. 7/1 kartı bunu
    * DEĞİL, yalnız "Kitap" türündeki elde bulunan nüshayı sayar (`library/dashboard/statistics/`
    * — `modules/raporlar`).
    */
@@ -618,7 +618,7 @@ export interface AktarimSatiri {
   section: string;
   shelf_location: string;
   is_reference: boolean;
-  /** Danışma bayrağı "ders kitabı" kuralından geldi (Md. 14/1-a, 16/1-a). */
+  /** Danışma bayrağı "ders kitabı" kuralından geldi (Yön. Md. 14/1-a, 16/1-a). */
   reference_by_textbook: boolean;
   classification_source: ClassificationSource;
   needs_decision: boolean;

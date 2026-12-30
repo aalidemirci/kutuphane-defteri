@@ -10,7 +10,7 @@ dosyanın biçimini belirler:
    olduğu için DB `order_by` token sırası verir. Kullanıcıya gösterilen her
    üyelik listesi `memberships_sorted` ile Türk alfabesine göre sıralanır.
 3. **Sayılar KİŞİ bazındadır, üyelik bazında DEĞİL.** Ayrılıp dönen bir kişinin
-   eski (sonlanmış) üyeliğinde iade etmediği kitap olabilir; sayı sınırı (Md.
+   eski (sonlanmış) üyeliğinde iade etmediği kitap olabilir; sayı sınırı (Yön. Md.
    18) ve gecikme engeli yeni üyelikle sıfırlanmamalıdır. Açık ödünç, gecikme
    ve kalan hak bu yüzden kişinin BÜTÜN üyelikleri üzerinden sayılır.
 
@@ -91,7 +91,7 @@ def open_loans_for_person(person: Person) -> QuerySet[Loan]:
 
 
 def open_loan_count(membership: Membership) -> int:
-    """Üyenin (KİŞİNİN) açık ödünç sayısı — Md. 18 sayı sınırı buna uygulanır."""
+    """Üyenin (KİŞİNİN) açık ödünç sayısı — Yön. Md. 18 sayı sınırı buna uygulanır."""
     return Loan.objects.filter(_person_loans_q(membership.person), status=LoanStatus.OPEN).count()
 
 
@@ -109,7 +109,7 @@ def has_overdue(membership: Membership, *, on: date | None = None) -> bool:
 
 
 def loan_limit(membership: Membership, *, policy: LibraryPolicy | None = None) -> int:
-    """Üye türüne göre Md. 18 sayı sınırı; diğer personele ödünç kapalıysa 0.
+    """Üye türüne göre Yön. Md. 18 sayı sınırı; diğer personele ödünç kapalıysa 0.
 
     Öğrenci 3, öğretmen 5 (politikada daha düşük seçilebilir), diğer personel
     `max_loans_staff` — yalnız müdürlük kararıyla açılmışsa (§9-1, AT-4).
@@ -316,7 +316,7 @@ def memberships(
 
 
 # ---------------------------------------------------------------------------
-# Üyelik istek listesi (Md. 17/1 — şube bazlı, §9-2)
+# Üyelik istek listesi (Yön. Md. 17/1 — şube bazlı, §9-2)
 # ---------------------------------------------------------------------------
 @dataclass(frozen=True)
 class MembershipRequestRow:
@@ -329,7 +329,7 @@ class MembershipRequestRow:
 def membership_request_list(*, class_level: int, class_section: str) -> list[MembershipRequestRow]:
     """Şubedeki AKTİF öğrenciler ve üyelik durumları — sınıf listesi sırasıyla.
 
-    Üyelik isteğe bağlıdır (Md. 17/1): liste kimseyi üye YAPMAZ; yönetici
+    Üyelik isteğe bağlıdır (Yön. Md. 17/1): liste kimseyi üye YAPMAZ; yönetici
     üye olmak isteyenleri seçer, toplu açma servisi (`create_memberships_for_students`)
     yalnız seçilenlere üyelik açar.
     """

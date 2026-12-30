@@ -2,7 +2,7 @@
 
 - "Kütüphaneden ilişiği yoktur" belgesi: kişi başına tam bir sayfa (en uzun
   veriyle de), resmî antet her sayfada; yalnız açık işi olmayan kişiye basılır;
-  madde atfı konum kalıbıyla ve Md. 18 alıntısı depodaki metinle BİREBİR; belge
+  madde atfı konum kalıbıyla ve Yön. Md. 18 alıntısı depodaki metinle BİREBİR; belge
   karne ya da diplomanın ön koşulu diye sunulmaz (sözcükler hiç geçmez), borç
   ve "ilişik kesme" dili yoktur.
 - İlişik listesi: her sayfada dipnot; kaynak adı ve okul no basılmaz; şube

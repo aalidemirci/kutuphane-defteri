@@ -35,7 +35,7 @@ class TestPolitika:
         assert policy.popular_min_members == 8
 
     def test_ogrenci_siniri_ucu_asamaz(self) -> None:
-        """Md. 18 üst sınırı: validator ile zorlanır."""
+        """Yön. Md. 18 üst sınırı: validator ile zorlanır."""
         with pytest.raises(ValidationError) as hata:
             policy_service.update_policy(max_loans_student=4)
         assert "max_loans_student" in hata.value.message_dict

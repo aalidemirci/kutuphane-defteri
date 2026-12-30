@@ -8,7 +8,7 @@ yönetici kipinde" dediği işler — gecikme engeli istisnası, kartsız ödün
 kartı yenile — servis doğrudan (bir görünüm, bir komut, bir test) çağrılsa da
 görevli kipinde yapılamaz.
 
-Md. 18 sayı sınırı ve Md. 16/1 kaynakları için böyle bir kapı YOKTUR, çünkü
+Yön. Md. 18 sayı sınırı ve Yön. Md. 16/1 kaynakları için böyle bir kapı YOKTUR, çünkü
 onların istisnası hiçbir kipte yoktur: servisin bu kurallar için bir gerekçe
 parametresi hiç bulunmaz (`services.circulation`).
 

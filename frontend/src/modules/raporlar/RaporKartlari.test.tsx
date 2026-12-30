@@ -1,4 +1,4 @@
-// Genel Bakış'ın F10 kartları: Md. 7/1 bilgi kartı yalnız eşik aşılınca ve yalnız bilgi; çok
+// Genel Bakış'ın F10 kartları: Yön. Md. 7/1 bilgi kartı yalnız eşik aşılınca ve yalnız bilgi; çok
 // okunanlar özeti sayısız ve liste boşsa yok; okunamazsa hiçbir şey çizilmez. Eserler uydurmadır.
 
 import { render, screen, waitFor, within } from "@testing-library/react";

@@ -3,11 +3,11 @@
 - İade hatırlatma pusulası TEK KİŞİLİKTİR: A4'te üç pusula, kişinin bütün
   gecikmiş ödünçleri (kişi bazında), soldaki ad bölümü katlanınca açık kalır,
   içerik katlama çizgisinin iki yanındadır. En uzun veride hiçbir bölüm taşmaz.
-  "Md. 18 gereği", ceza, harç ve uzatma dili YOKTUR.
+  "Yön. Md. 18 gereği", ceza, harç ve uzatma dili YOKTUR.
 - Gecikmiş ödünç listesi: HER sayfada "Kişisel veri içerir — asılmaz,
   çoğaltılmaz." dipnotu; okul no basılmaz; kişi sırası.
-- Kütüphane aydınlatma metni: md. 10/1 unsurları, masadaki öğrenci görevliler,
-  saklamanın bugünkü gerçeği (TB16), md. 11 bentleri ve md. 5/2-ç, 13/1-2
+- Kütüphane aydınlatma metni: KVKK md. 10/1 unsurları, masadaki öğrenci görevliler,
+  saklamanın bugünkü gerçeği (TB16), KVKK md. 11 bentleri ve KVKK md. 5/2-ç, 13/1-2
   alıntıları docs/mevzuat'taki Kanun metniyle BİREBİR; okuma ödülü iç çıktısı
   (29.09.2026 kullanıcı kararı) amaçta, hukuki sebepte ve "kimler görür"de, atfı
   docs/mevzuat'tan doğrulanır; en çok iki sayfa.
@@ -352,7 +352,7 @@ def test_aydinlatma_metni_asgari_unsurlari_tasir() -> None:
     )
     metin = _tek(_metin(pdf))
 
-    # md. 10/1-a: veri sorumlusu
+    # KVKK md. 10/1-a: veri sorumlusu
     assert "Millî Eğitim Bakanlığı — Örnek Anadolu Lisesi Müdürlüğü" in metin
     # b: amaçlar · c: kimlere aktarılır · ç: yöntem ve hukuki sebep · d: haklar
     for baslik in (
@@ -391,7 +391,7 @@ def test_aydinlatma_metni_asgari_unsurlari_tasir() -> None:
     assert "silme işlemi 14 günden eski olanını siler" in metin
     assert "daha yenisini gerekmiyorsa kütüphane yöneticisi siler" in metin
     assert "onu kütüphane yöneticisi siler" not in metin
-    # F11 düzeltme turu — metin kodun gerçek davranışını söyler (Tebliğ md. 5/1-j):
+    # F11 düzeltme turu — metin kodun gerçek davranışını söyler (Aydınlatma Tebliği md. 5/1-j):
     # açık yükümlülükte üyelik ve bağlar kalır (N yıldan sonra da), süresi dolmamış
     # başka kaydı olan kişi bekler, A3 her kapanmış ödünce uygulanır ve bağı koparılan
     # kayıt "kişisel veri içermeyen" diye sunulmaz (arşivdeki asılla eşleşebilir).
@@ -411,7 +411,7 @@ def test_aydinlatma_metni_asgari_unsurlari_tasir() -> None:
         "belge no ya da dosya numarası üzerinden okul arşivindeki ıslak imzalı asılla "
         "eşleştirilebilir" in metin
     )
-    # Şifreleme cümlesi TB1'i söyler: her şey şifreli DEĞİLDİR (Tebliğ md. 5).
+    # Şifreleme cümlesi TB1'i söyler: her şey şifreli DEĞİLDİR (Aydınlatma Tebliği md. 5).
     assert "şifreli olarak durur" not in metin
     assert "kart numarası ve gerekçe açıklamaları şifrelidir" in metin
     assert "şifresiz tutulur" in metin
@@ -422,8 +422,8 @@ def test_aydinlatma_metni_asgari_unsurlari_tasir() -> None:
     # Toplanmayan veriler
     assert "T.C. kimlik numarası" in metin
     # 29.09.2026 kullanıcı kararı (tasarım §14.1 F12 ekleri İA-3): okuma ödülü iç çıktısı
-    # (E20) ödünç kaydından adlı sıralamanın çıktığı tek yerdir; amaç (Tebliğ md. 5/1-b,
-    # g), hukuki sebep (md. 5/1-h) ve kimlerin gördüğü ayrıca yazılır.
+    # (E20) ödünç kaydından adlı sıralamanın çıktığı tek yerdir; amaç (Aydınlatma Tebliği md. 5/1-b,
+    # g), hukuki sebep (Aydınlatma Tebliği md. 5/1-h) ve kimlerin gördüğü ayrıca yazılır.
     for beklenen in (
         "Okul isterse, Uygulama Kılavuzu'nun 7. bölümündeki okuma ödülü önerisi için "
         "adayların belirlenmesi",
@@ -438,7 +438,7 @@ def test_aydinlatma_metni_asgari_unsurlari_tasir() -> None:
         "paylaşılan çıktılara girmez",
     ):
         assert beklenen in metin, beklenen
-    assert "(md. 8/1-c)" in metin.replace("8/1- c", "8/1-c")
+    assert "(Yönetmelik md. 8/1-c)" in metin.replace("8/1- c", "8/1-c")
     # Programın kendi metninde "okuyan" kalıbı yok, Kılavuz cümlesi alıntılanmaz (sözlük §1).
     assert not re.search(r"okuyan", metin, flags=re.IGNORECASE)
     # Ödünç ≠ okuduğu kitap: öğrenci bazlı ödünç sayısı aktarılmaz cümlesi kalır.
@@ -447,7 +447,7 @@ def test_aydinlatma_metni_asgari_unsurlari_tasir() -> None:
 
 def test_okuma_odulu_atiflari_depodaki_metinden_dogrulanir() -> None:
     """E13'ün okuma ödülü satırlarının atfı depodaki metinlerle örtüşür (CLAUDE.md §2-13):
-    hukuki sebep Yönetmelik md. 8/1-c'nin kendi bendidir, öneri Kılavuz 7'dedir."""
+    hukuki sebep Yön. md. 8/1-c'nin kendi bendidir, öneri Kılavuz 7'dedir."""
     yonetmelik = _mevzuat_metni("meb-okul-kutuphaneleri-yonetmeligi.md")
     madde_8 = yonetmelik[yonetmelik.index("MADDE 8-") : yonetmelik.index("MADDE 9-")]
     bent = "c) Okuma kültürünü oluşturmaya yönelik etkinlikler düzenler."
@@ -461,7 +461,7 @@ def test_okuma_odulu_atiflari_depodaki_metinden_dogrulanir() -> None:
         .read_text(encoding="utf-8")
     )
     govde = sablon[sablon.index("{% block content %}") :]
-    assert "okuma kültürünü oluşturmaya yönelik etkinlikler (md. 8/1-c)" in govde
+    assert "okuma kültürünü oluşturmaya yönelik etkinlikler (Yönetmelik md. 8/1-c)" in govde
     assert "okuma kültürünü oluşturmaya yönelik etkinlikler" in bent.casefold()
     assert "Uygulama Kılavuzu'nun 7. bölümündeki okuma ödülü önerisi" in govde
 

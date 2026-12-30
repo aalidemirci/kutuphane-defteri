@@ -1,4 +1,4 @@
-"""Bağış kararı → toplu katalog (F8 — Md. 10/3, TMY 10/1-a; tasarım §14.1 F8).
+"""Bağış kararı → toplu katalog (F8 — Yön. Md. 10/3, TMY 10/1-a; tasarım §14.1 F8).
 
 F2 akışı (`test_katalog_servisleri.py::TestBagisOnKaydi`) korunur; burada F8'in
 iki bütünleştirmesi sınanır: edinim tarihi kabul (komisyon kararı) tarihidir ve

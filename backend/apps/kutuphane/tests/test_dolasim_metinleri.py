@@ -9,7 +9,7 @@ de değişmek zorunda kalır.
 Kılavuzdaki mevzuat alıntıları da burada `docs/mevzuat/` metniyle karşılaştırılır
 (CLAUDE.md §2-13: atıf depodaki metinden doğrulanır). Alıntı ilgili MADDENİN içinde
 aranır (`<a id="madde-N">` çapasından sonrakine kadar): yanlış madde numarası da
-yakalanır. Md. 18/1'in orta cümleleri Bakanlığın sistemini andığı için kılavuzda
+yakalanır. Yön. Md. 18/1'in orta cümleleri Bakanlığın sistemini andığı için kılavuzda
 "…" ile atlanır; her parça ayrı ayrı aranır.
 """
 
@@ -59,7 +59,7 @@ def _tek_bosluk(metin: str) -> str:
 def _kilavuz() -> str:
     """Kılavuz kaynağının düz metni: yorumlar atılır, JSX boşluk parçaları ve varlıklar çözülür.
 
-    Yorumlar kuralı ANLATIR (ör. `"Md. 18 gereği" denmez`); denetim yalnız kullanıcıya
+    Yorumlar kuralı ANLATIR (ör. `"Yön. Md. 18 gereği" denmez`); denetim yalnız kullanıcıya
     görünen metne bakar. Satır başı `//` yorumları ve `/* … */` blokları (JSX'teki
     `{/* … */}` dahil) atılır; metin içindeki "http://" satır başında olmadığı için kalır.
     """
@@ -196,7 +196,7 @@ def test_kilavuz_otomasyon_sistemini_ve_md18_geregini_anmaz() -> None:
     """Konum dili (CLAUDE.md §2-13) ve iade tarihi kuralı (§2-6) kaynak metinde de tutar."""
     metin = _kilavuz()
     assert not re.search(r"Md\.? ?18 gereği", metin, flags=re.IGNORECASE)
-    # Yönetmelik alıntıları "otomasyon sistemi"ni anan cümleleri almaz (Md. 18/1'de "…").
+    # Yönetmelik alıntıları "otomasyon sistemi"ni anan cümleleri almaz (Yön. Md. 18/1'de "…").
     assert "otomasyon sistemi" not in metin.lower()
 
 

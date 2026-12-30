@@ -3,7 +3,7 @@ cetveli hazırlığı (E11) — F10 kod kapısı.
 
 Kapı maddeleri: **ciltletilmemiş süreli yayın E11'e girmez** (TMY 10/1-a-4, 15/4) · E11'in
 yönetim hesabı hazırlığı yalnız yıl sonu işaretli ve onaylanmış sayımdan basılır (F9 ekleri
-K6) · E17 üç eksende Türk alfabesiyle sıralıdır (Md. 11/1) · her atıf depodaki metinden
+K6) · E17 üç eksende Türk alfabesiyle sıralıdır (Yön. Md. 11/1) · her atıf depodaki metinden
 doğrulanır · XLSX'te sayılar sayıdır · sayfa bütçesi gerçek uzunlukta veriyle.
 
 Bütün veriler uydurmadır (CLAUDE.md §2-12).

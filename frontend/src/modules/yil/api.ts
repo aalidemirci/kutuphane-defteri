@@ -126,7 +126,7 @@ export interface YilSonuOzeti {
   counts: IlisikSayilari;
   steps: Record<YilSonuAdimi, boolean>;
   /**
-   * F8: etkin ders yılının yıl sonu kütüphane raporu (Md. 12/1, E9) — kişisiz durum;
+   * F8: etkin ders yılının yıl sonu kütüphane raporu (Yön. Md. 12/1, E9) — kişisiz durum;
    * henüz hazırlanmadıysa `null`. Sunucunun adım işaretlerine (`steps`) girmez; Yıl
    * Sonu ekranının beşinci adımı ve Genel Bakış kartı buradan okur.
    */

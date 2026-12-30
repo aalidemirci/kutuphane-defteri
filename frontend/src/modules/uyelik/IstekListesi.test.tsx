@@ -1,4 +1,4 @@
-// Kişiler → Üyelik İstek Listesi (F6, Md. 17/1): şube seçilmeden liste yok; üye
+// Kişiler → Üyelik İstek Listesi (F6, Yön. Md. 17/1): şube seçilmeden liste yok; üye
 // olanın kutusu kapalı; "tümünü seç" yalnız üye olmayanları seçer; toplu açma onay
 // ister. Bütün adlar uydurmadır.
 

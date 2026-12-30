@@ -524,7 +524,7 @@ describe("Tamamlanmış sayım — harcama yetkilisinin onayı", () => {
     expect(pencere).toHaveTextContent(
       "4 noksan nüsha kayıttan düşülür (Taşınır Mal Yönetmeliği md. 32/7)",
     );
-    expect(pencere).toHaveTextContent("(md. 27/1)");
+    expect(pencere).toHaveTextContent("(Taşınır Mal Yönetmeliği md. 27/1)");
     const onayDugmesi = within(pencere).getByRole("button", { name: "Onayla" });
     expect(onayDugmesi).toBeDisabled();
     await user.click(within(pencere).getByRole("checkbox", { name: ONAY_DOGRULAMASI }));

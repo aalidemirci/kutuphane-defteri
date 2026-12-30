@@ -1,7 +1,7 @@
 // Ayarlar → Kütüphane Politikası. Ödünç sınırları, yıl sonu tarihleri, iade
 // tarihi kaydırması ve saklama süreleri tek satırda tutulur.
 //
-// ÖDÜNÇ SÜRESİ AYAR DEĞİLDİR (Md. 18: "Bir kitabı ödünç alma süresi on beş
+// ÖDÜNÇ SÜRESİ AYAR DEĞİLDİR (Yön. Md. 18: "Bir kitabı ödünç alma süresi on beş
 // gündür"). Panel bunu değiştirilemez bir bilgi satırı olarak gösterir; değer
 // sunucudan gelir ki "15 gün" arayüze gömülmesin.
 //

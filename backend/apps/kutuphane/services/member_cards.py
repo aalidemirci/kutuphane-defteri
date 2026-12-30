@@ -99,8 +99,8 @@ def memberships_for_print(membership_ids: Sequence[int]) -> list[Membership]:
 def card_items(memberships: Sequence[Membership]) -> list[CardItem]:
     """Üyeliklerden kart kalemleri (sıra korunur). Sınıf karta GİRMEZ.
 
-    Md. 20 konum kalıbı yalnız öğrenci ve öğretmen kartına basılır; diğer personelin
-    kartında madde atfı yoktur (Md. 20/1 kartı öğretmen ve öğrenciye öngörür).
+    Yön. Md. 20 konum kalıbı yalnız öğrenci ve öğretmen kartına basılır; diğer personelin
+    kartında madde atfı yoktur (Yön. Md. 20/1 kartı öğretmen ve öğrenciye öngörür).
     """
     return [
         CardItem(

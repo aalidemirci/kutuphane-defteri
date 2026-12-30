@@ -111,7 +111,7 @@ export default function AktarimPaneli({
   // ekranın en altındadır, hatayı en üste yazmak kullanıcıyı boşa arattırırdı.
   const [hataAdimi, setHataAdimi] = useState<"girdi" | "uygulama">("girdi");
 
-  // Uygulamanın açacağı edinim partisi (Md. 10/5 + kayıt-içi girişler).
+  // Uygulamanın açacağı edinim partisi (Yön. Md. 10/5 + kayıt-içi girişler).
   const [yol, setYol] = useState<AcquisitionMethod>("EXISTING_STOCK");
   const [tarih, setTarih] = useState(todayIso());
   const [kaynakNotu, setKaynakNotu] = useState("");
@@ -125,7 +125,7 @@ export default function AktarimPaneli({
   const dosyaRef = useRef<HTMLInputElement>(null);
   const dosyaId = useId();
 
-  // Komisyon kararları YALNIZ bağış yolunda gerekir (Md. 10/3); liste o seçilince
+  // Komisyon kararları YALNIZ bağış yolunda gerekir (Yön. Md. 10/3); liste o seçilince
   // okunur — her açılışta bir istek daha atmanın anlamı yok.
   useEffect(() => {
     if (yol !== "DONATION") return;
@@ -442,7 +442,7 @@ export default function AktarimPaneli({
                   label: kararEtiketi(k),
                 }))}
                 error={errors.commission_decision}
-                helperText="Bağışta karar zorunludur (Md. 10/3)."
+                helperText="Bağışta karar zorunludur (Okul Kütüphaneleri Yönetmeliği Md. 10/3)."
               />
             )}
           </div>

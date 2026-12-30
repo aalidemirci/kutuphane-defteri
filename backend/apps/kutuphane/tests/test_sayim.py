@@ -109,7 +109,7 @@ def _aktarim_reddi(exc: pytest.ExceptionInfo[ValidationError]) -> bool:
 
 
 def _gercek_edinim(**alanlar: Any) -> Any:
-    """Gerçek taşınır girişi (Md. 10/5 yolu) — iletisi TMY 32/3'e dayanır."""
+    """Gerçek taşınır girişi (Yön. Md. 10/5 yolu) — iletisi TMY 32/3'e dayanır."""
     return edinim(method=AcquisitionMethod.MINISTRY, **alanlar)
 
 
@@ -308,7 +308,7 @@ class TestTmyDurdurmasi:
         )
 
     def test_ice_aktarim_bastan_reddedilir(self) -> None:
-        """Programa aktarım (varsayılan yol) TMY'siz iletiyle, Md. 10/5 yolu TMY iletisiyle."""
+        """Programa aktarım (varsayılan yol) TMY'siz iletiyle, Yön. Md. 10/5 yolu TMY iletisiyle."""
         baslat(**durdurma_alanlari())
         bos = import_service.ParsedFile(rows=[])
         for islev in (import_service.preview_import, import_service.apply_import):
@@ -461,7 +461,7 @@ class TestHizmetArasi:
 @pytest.mark.parametrize("secenekler", [{}, {"service_pause": True}, "durdurma+ara"])
 @pytest.mark.parametrize("asama", ["IN_PROGRESS", "COMPLETED"])
 def test_iade_hicbir_durumda_kilitlenmez(secenekler: Any, asama: str) -> None:
-    """Md. 23/1-c; D18: hiçbir seçenekte ve hiçbir aşamada iade ve geri alma durmaz."""
+    """Yön. Md. 23/1-c; D18: hiçbir seçenekte ve hiçbir aşamada iade ve geri alma durmaz."""
     alanlar: dict[str, Any] = (
         {**durdurma_alanlari(), "service_pause": True}
         if secenekler == "durdurma+ara"
@@ -790,7 +790,7 @@ class TestOnay:
         onayla(sayim)
         assert tazele_nusha(kitap).status == CopyStatus.WITHDRAWN_LOST
         dosya = tazele_dosya(dosya)
-        assert dosya.is_open  # Md. 19 yükümlülüğü sürer
+        assert dosya.is_open  # Yön. Md. 19 yükümlülüğü sürer
         izinli = loss_damage.allowed_resolutions(dosya)
         assert CaseResolution.FOUND_RETURNED not in izinli
         loss_damage.resolve_case(dosya, resolution=CaseResolution.REPLACED_SAME)

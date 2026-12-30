@@ -281,7 +281,7 @@ class TestArama:
         assert len(_sonuclar(istemci.get(ESERLER, {"q": "9780306406157"}))) == 1
 
 
-# ============================================================ Sıralama (Md. 11/1 üç ekseni)
+# ============================================================ Sıralama (Yön. Md. 11/1 üç ekseni)
 class TestSiralama:
     def test_varsayilan_eksen_turk_alfabesi_sirasiyla_addir(self, istemci: APIClient) -> None:
         for baslik in ("Zeytin", "Çınar", "Şafak"):

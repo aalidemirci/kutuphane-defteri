@@ -1,4 +1,4 @@
-"""Ödünç ve iade — dolaşım kurallarının TEK yeri (tasarım §9, §4.4; Md. 16-18, 23).
+"""Ödünç ve iade — dolaşım kurallarının TEK yeri (tasarım §9, §4.4; Yön. Md. 16-18, 23).
 
 OYS'nin `apps/kutuphane/circulation.py` dosyasından UYARLA (tasarım §12): rol ve
 izin dalları, `by_user` ve denetim kaydı (AuditLog) düştü — program hesapsızdır,
@@ -9,25 +9,25 @@ kapsamaz; "sayım için hizmet arası" ayrı bir okul kararıdır ve (F9) YENİ 
 YENİ TESLİMİ durdurur (§9-10; teslim — madde 27, 25.09.2026 kullanıcı kararı —
 `services.deliveries`): `checkout` onu ilk iş sorar, ret `RED_HIZMET_ARASI`
 (görevli ve yönetici kipinde aynı, kişisiz ileti). **İade hiçbir durumda
-kilitlenmez** (Md. 23/1-c): `return_copy` ve `return_loan` sayımı sormaz; teslimden
+kilitlenmez** (Yön. Md. 23/1-c): `return_copy` ve `return_loan` sayımı sormaz; teslimden
 geri alma da açıktır.
 
 KURALLAR (§9; her biri testle kilitli — `tests/test_dolasim_kurallari.py`):
 
 1. Kim alabilir: aktif üyeliği olan aktif öğrenci ve öğretmen; diğer personel
    yalnız `staff_loans_enabled` açıksa (müdürlük kararı — AT-4). Veli üye olamaz.
-2. Üyelik isteğe bağlıdır (Md. 17/1); ödünç yalnız üyeye verilir.
-3. Ödünç verilmeyenler (Md. 16/1): tek türetim `Copy.is_loanable`'dır.
-4. Süre on beş gündür (Md. 18, SABİT — ayar değildir, `policy.LOAN_PERIOD_DAYS`);
+2. Üyelik isteğe bağlıdır (Yön. Md. 17/1); ödünç yalnız üyeye verilir.
+3. Ödünç verilmeyenler (Yön. Md. 16/1): tek türetim `Copy.is_loanable`'dır.
+4. Süre on beş gündür (Yön. Md. 18, SABİT — ayar değildir, `policy.LOAN_PERIOD_DAYS`);
    sayı sınırı öğrenci 3 / öğretmen 5 / diğer personel `max_loans_staff`.
-   **Sayı sınırı ve Md. 16/1 kaynakları HİÇBİR KİPTE istisna almaz**: bu
+   **Sayı sınırı ve Yön. Md. 16/1 kaynakları HİÇBİR KİPTE istisna almaz**: bu
    servisin onlar için bir gerekçe parametresi YOKTUR.
 5. İade tarihi `bugün + 15`; son gün kapalı güne rastlarsa izleyen ilk açık
    güne kayar (`shared.working_days.next_open_day`): hafta sonu, resmî tatil,
    dini bayram ve idari izin DAİMA (TBK 93'e kıyasen; idari izin programın
    kuralı), öğrenciye kapalı gün (ara tatil, yarıyıl) politika ayarıyla
    (`shift_due_date_on_school_break` — dayanağı yok, okulun tercihi). Kaydırma
-   kullanıcıya "Md. 18 gereği" diye SUNULMAZ. İade tarihi dönem sonunu
+   kullanıcıya "Yön. Md. 18 gereği" diye SUNULMAZ. İade tarihi dönem sonunu
    aşarsa UYARI döner; süre kısaltılmaz.
 6. Uzatma, ceza ve harç YOKTUR. Gecikme engeli (`block_loan_if_overdue`) bir
    politika kuralıdır; istisnası YALNIZ yönetici kipinde ve gerekçeyle
@@ -37,7 +37,7 @@ KURALLAR (§9; her biri testle kilitli — `tests/test_dolasim_kurallari.py`):
    `services.nusha_durumu`, F7).
 8. Sonlanmış üye iade yapabilir; ayrılışta üyelik sonlanır (`services.memberships`).
 12. Kartsız ödünç YALNIZ yönetici kipinde ve kapalı listeden gerekçeyle; kayıt
-   işaretlidir (Md. 23/1-a'dan sapma).
+   işaretlidir (Yön. Md. 23/1-a'dan sapma).
 + Yıl sonu son ödünç tarihi (`LibraryPolicy.last_loan_date`, son sınıflar için
   `last_loan_date_graduating`) geçtiyse yeni ödünç verilmez (§8.3); istisnası yoktur.
 
@@ -226,7 +226,7 @@ class ReturnResult:
 # İade tarihi (§9-5)
 # ---------------------------------------------------------------------------
 def raw_due_date(loan_day: date) -> date:
-    """Md. 18: verilme günü + 15 (kaydırmasız)."""
+    """Yön. Md. 18: verilme günü + 15 (kaydırmasız)."""
     return loan_day + timedelta(days=LOAN_PERIOD_DAYS)
 
 
@@ -245,7 +245,7 @@ def due_date_for(loan_day: date, *, policy: LibraryPolicy | None = None) -> date
 def term_end_warning(loan_day: date, due: date) -> str:
     """İade tarihi, ödüncün verildiği dönemin sonunu aşıyorsa uyarı; aşmıyorsa ''.
 
-    Süre KISALTILMAZ (§9-5): Md. 18 on beş gün der; uyarı yalnız yöneticinin
+    Süre KISALTILMAZ (§9-5): Yön. Md. 18 on beş gün der; uyarı yalnız yöneticinin
     dönem sonunda kitabı toplamayı planlaması içindir. Etkin ders yılı ya da
     ödünç gününü kapsayan dönem tanımlı değilse uyarı üretilmez.
     """
@@ -405,7 +405,7 @@ def _ensure_copy_loanable(copy: Copy, membership: Membership) -> None:
 
 
 def _ensure_within_limit(membership: Membership, *, policy: LibraryPolicy) -> None:
-    """Md. 18 sayı sınırı — HİÇBİR KİPTE istisna yok (gerekçe parametresi de yok)."""
+    """Yön. Md. 18 sayı sınırı — HİÇBİR KİPTE istisna yok (gerekçe parametresi de yok)."""
     sinir = selectors_dolasim.loan_limit(membership, policy=policy)
     if selectors_dolasim.open_loan_count(membership) >= sinir:
         raise DolasimReddi(f"Ödünç sınırı dolu (en çok {sinir} kitap).", code=RED_SINIR)
@@ -450,7 +450,7 @@ def checkout(
     `cardless_reason`: kartsız ödünç (yalnız yönetici kipi; kapalı liste).
     Kayıt `cardless=True` ile işaretlenir.
 
-    Sayı sınırı ve Md. 16/1 kaynakları için parametre YOKTUR: hiçbir kipte
+    Sayı sınırı ve Yön. Md. 16/1 kaynakları için parametre YOKTUR: hiçbir kipte
     istisna almazlar.
     """
     # 1. Kip: yönetici işleri görevli kipinde 403 (ara katman da keser — savunma).
@@ -563,7 +563,7 @@ def return_copy(*, copy: Copy) -> ReturnResult:
     """Barkodla iade (§7.3; D9): nüshanın açık ödüncünü kapatır, nüsha "Rafta"ya döner.
 
     **Hiçbir durumda kilitlenmez**: kip, üyeliğin sonlanmış olması, gecikme,
-    yıl sonu tarihi ya da sayım iadeyi durdurmaz (§9-8, §9-10; Md. 23/1-c).
+    yıl sonu tarihi ya da sayım iadeyi durdurmaz (§9-8, §9-10; Yön. Md. 23/1-c).
     Açık ödüncü olmayan nüshada `DolasimReddi` (`RED_ACIK_ODUNC_YOK`) nüshanın
     durum iletisiyle döner ("Rafta — ödünç değil." …).
     """
