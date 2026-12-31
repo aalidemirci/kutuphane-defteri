@@ -1,8 +1,8 @@
-// Yıl Sonu Raporu (F8; Yönetmelik Md. 12/1, Uygulama Kılavuzu 2.4, tasarım §10 E9).
+// Yıl Sonu Raporu (F8; Yön. Md. 12/1, Uygulama Kılavuzu 2.4, tasarım §10 E9).
 // Menüde yoktur: Genel Bakış'ın yıl sonu penceresindeki kartından ve Yıl Sonu ekranının
 // son adımından açılır. YALNIZ yönetici kipinde.
 //
-// Md. 12/1: ders yılı sonunda kaynaklar gözden geçirilir ve tespit edilen hususlar
+// Yön. Md. 12/1: ders yılı sonunda kaynaklar gözden geçirilir ve tespit edilen hususlar
 // raporla okul müdürlüğüne bildirilir. Rapor ders yılı başına BİR kayıttır; sayıları
 // kişisizdir ve sunucudan gelir (profil yasağı — üye bazında hiçbir şey yok; üye türü ve
 // sınıf düzeyi kırılımı k farklı üyenin altında gösterilmez). "Raporu sonlandır" sayıları
@@ -116,8 +116,8 @@ export default function YilSonuRaporuPage() {
           <h1 className="kd-page-title">{YIL_SONU_RAPORU_BASLIGI}</h1>
           <p className="kd-page-description max-w-4xl">
             Her ders yılı sonunda kütüphane kaynakları gözden geçirilir ve tespit edilen hususlar
-            raporla okul müdürlüğüne bildirilir (Yönetmelik Md. 12/1). Rapor kişisizdir: üye bazında
-            bilgi içermez; sayılar programdaki kayıtlardan gelir.
+            raporla okul müdürlüğüne bildirilir (Okul Kütüphaneleri Yönetmeliği Md. 12/1). Rapor
+            kişisizdir: üye bazında bilgi içermez; sayılar programdaki kayıtlardan gelir.
           </p>
         </div>
         <YanEkranBaglantilari
@@ -407,7 +407,7 @@ function Sayilar({ stats, dondurulmus }: { stats: RaporSayilari; dondurulmus: bo
       <p className="text-body-small text-on-surface-variant">
         {`Üye türü, sınıf düzeyi ve ay kırılımları basılı raporda yer alır; ${formatNumber(
           d.k_threshold,
-        )} farklı üyeden azının ödünç aldığı grubun sayısı gösterilmez ve toplamdan hesaplanamasın diye gerekirse bir grup daha gizlenir. Kazandırılan nüsha Yönetmelik Md. 10/5'teki yollardandır; programa aktarım ve sayım fazlası kayıt içi giriştir.`}
+        )} farklı üyeden azının ödünç aldığı grubun sayısı gösterilmez ve toplamdan hesaplanamasın diye gerekirse bir grup daha gizlenir. Kazandırılan nüsha Okul Kütüphaneleri Yönetmeliği Md. 10/5'teki yollardandır; programa aktarım ve sayım fazlası kayıt içi giriştir.`}
       </p>
     </Card>
   );

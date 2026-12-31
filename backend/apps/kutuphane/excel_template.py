@@ -53,7 +53,7 @@ from apps.kutuphane.import_schema import (
 TEMPLATE_DOCUMENT_NAME = "Katalog Excel Şablonu"
 
 #: Veri doğrulama ve metin biçimi başlığın altından sayfanın sonuna kadar uygulanır
-#: (Md. 7'deki 10.000 kitap eşiğini aşan okullar da tek sayfaya sığar).
+#: (Yön. Md. 7'deki 10.000 kitap eşiğini aşan okullar da tek sayfaya sığar).
 _EXCEL_LAST_ROW = 1_048_576
 
 _REQUIRED_FILL = PatternFill("solid", fgColor="F8CBAD")

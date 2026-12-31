@@ -1,4 +1,4 @@
-// Raporlar (F10 — tasarım §14.1 F10) istemcisi: kişisiz istatistik, Md. 7/1 bilgi kartı,
+// Raporlar (F10 — tasarım §14.1 F10) istemcisi: kişisiz istatistik, Yön. Md. 7/1 bilgi kartı,
 // çok okunanlar (sayısız), Ayın Kitapları afişi (E12) ve okuma ödülü iç çıktısı (E20).
 // Dökümler ve dışa aktarım `modules/dokumler`'dedir; bu sayfa onları bir sekmede gösterir.
 //
@@ -36,11 +36,11 @@ export const AYIN_KITAPLARI_ADI = "Ayın Kitapları afişi";
 export const OKUMA_ODULU_ADI = "Okuma ödülü iç çıktısı";
 
 /**
- * Yönetmelik Md. 7/1'in ilk cümlesi — docs/mevzuat ve backend
+ * Yön. Md. 7/1'in ilk cümlesi — docs/mevzuat ve backend
  * `selectors_istatistik.MD7_1_METNI` ile BİREBİR (`test_rapor_metinleri.py` sınar).
  */
 export const MD7_1_METNI =
-  "Kitap sayısı 10.000'i aşan okul kütüphanelerine bir kütüphaneci atanır.";
+  "Kitap sayısı 10.000’i aşan okul kütüphanelerine bir kütüphaneci atanır.";
 
 /**
  * Uygulama Kılavuzu 7'nin önerisi — docs/mevzuat ve backend
@@ -57,7 +57,7 @@ export const ODUL_SIRA_EN_COK = 50;
 // Tipler — `selectors_istatistik.istatistik`, `selectors_populer`
 // ---------------------------------------------------------------------------
 
-/** Md. 7/1 bilgi kartı: elde bulunan KİTAP nüshası ve eşik ("aşan" = büyüktür). */
+/** Yön. Md. 7/1 bilgi kartı: elde bulunan KİTAP nüshası ve eşik ("aşan" = büyüktür). */
 export interface KitapEsigi {
   threshold: number;
   in_stock_books: number;

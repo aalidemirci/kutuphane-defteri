@@ -8,7 +8,7 @@ Kurallar tek yerdedir; görünüm katmanı ORM'e doğrudan yazmaz:
   süreli yayın" işareti de yalnız süreli yayında kullanılır (ters yön).
 - **Nüsha kuralları eser güncellenirken de korunur** (`ensure_work_type_change`):
   kaynak türü değişimi, nüsha açılırken uygulanan kuralları delemez.
-- **Bağışta komisyon kararı zorunludur** (Md. 10/3) ve kararın TÜRÜ denetlenir
+- **Bağışta komisyon kararı zorunludur** (Yön. Md. 10/3) ve kararın TÜRÜ denetlenir
   (D7 — `services.commissions.require_decision_type`).
 - **Barkod ve kayıt no yalnız sayaçtan gelir** (`services.numbering`); dışarıdan
   verilemez, elle değiştirilemez.
@@ -241,13 +241,13 @@ def ensure_copy_allowed(work: Work, *, is_bound_periodical: bool) -> None:
     """Bu eser için nüsha açılabilir mi? (tasarım §6.2; F2 kod kapısı)
 
     Dijital kaynak rafta durmaz; süreli yayın yalnız ciltletildiğinde TMY
-    defterine girer (Md. 15/4). Üç kural da nüshanın VARLIĞIYLA ilgilidir;
+    defterine girer (TMY md. 15/4). Üç kural da nüshanın VARLIĞIYLA ilgilidir;
     ödünç verilebilirlik ayrı bir sorudur (`Copy.is_loanable`).
 
     Süreli yayın denetimi İKİ YÖNLÜDÜR. Ters yön (kitap türünde bir esere
     "ciltli süreli yayın" nüshası açmak) denetlenmezse alan sessizce anlamsız
     dolar: F3'ün Excel şemasında "Kaynak Türü" ile "Ciltli Süreli Yayın" AYRI
-    sütunlardır, yani bir satır "Kitap" + "Evet" diyebilir. Md. 16/1-c süreli
+    sütunlardır, yani bir satır "Kitap" + "Evet" diyebilir. Yön. Md. 16/1-c süreli
     yayının ödünç verilmemesini ister; ciltletilmiş süreli yayın da süreli
     yayındır ve kitap künyesine saklanmış hâlde ödünç verilebilir kalırdı.
     """
@@ -346,7 +346,7 @@ def create_copies(
     return [create_copy(work=work, acquisition=acquisition, **fields) for _ in range(count)]
 
 
-#: F8 (Md. 12/2, D14): komisyonun tespit ettiği nüshanın nadir eser işareti kalıcıdır.
+#: F8 (Yön. Md. 12/2, D14): komisyonun tespit ettiği nüshanın nadir eser işareti kalıcıdır.
 RARE_FLAG_LOCKED_MESSAGE = (
     "Bu nüsha Genel Müdürlüğe gönderilmiş el yazması ve nadir eserler listesinde; "
     "nadir eser işareti kaldırılamaz."
@@ -380,8 +380,8 @@ DELETE_STOCKTAKE_SURPLUS_MESSAGE = (
 def ensure_rare_flag_change(copy: Copy, new_value: bool) -> None:
     """Nadir eser işaretinin kaldırılması, komisyonun tespit ettiği nüshada reddedilir.
 
-    İşaret nüshanın kalıcı özelliğidir (Md. 12/2) ve ayıklamada engeldir
-    (`services.weeding`). Md. 12/2 listeyi "Seçim ve Ayıklama Komisyonu tarafından
+    İşaret nüshanın kalıcı özelliğidir (Yön. Md. 12/2) ve ayıklamada engeldir
+    (`services.weeding`). Yön. Md. 12/2 listeyi "Seçim ve Ayıklama Komisyonu tarafından
     tespit edilen" diye tanımlar: liste Genel Müdürlüğe gönderilmişse ya da
     hazırlanırken komisyon kararı bağlanmışsa işaret artık veri girişi değil,
     komisyonun tespitidir ve kaldırılamaz. Karar bağlanmamış ya da hiçbir listede
@@ -439,14 +439,14 @@ def delete_copy(copy: Copy) -> None:
     - Nüsha dışarıdaysa (ödünçte ya da sınıf kitaplığında) silmek kitabın kimde
       olduğunu unutmak demektir; önce iade ya da geri alma yapılır.
     - Kayıp ya da onarımdaki nüsha bir İŞLETME HÂLİDİR, veri giriş hatası
-      değildir: kaydı silmek kayıp/hasar dosyasını ve Md. 19'un (kaynağın temini
+      değildir: kaydı silmek kayıp/hasar dosyasını ve Yön. Md. 19'un (kaynağın temini
       ya da bedelinin alınması) izini yok eder.
     - Kayıttan düşülmüş ya da devredilmiş nüsha silinemez: kayıttan düşme bir
       taşınır işlemidir, nüsha defterde ve tutanakta görünmeye devam eder
       (yumuşak silme onun karşılığı DEĞİLDİR).
     - F8: bir ayıklama teklifine (süren, uygulanmış ya da iptal edilmiş) ya da
       el yazması ve nadir eserler listesine girmiş nüsha silinemez. Teklif ve
-      liste komisyonun önüne gitmiş, Md. 12/2 ile Genel Müdürlüğe bildirilmiş
+      liste komisyonun önüne gitmiş, Yön. Md. 12/2 ile Genel Müdürlüğe bildirilmiş
       olabilir; silme bu kaydı ve E7/E8 belgelerini kayıttan düşme yapılmadan
       dayanaksız bırakırdı. Taslak teklifteki kalem ve hazırlanan listedeki satır
       önce çıkarılır (bilinçli, belgede görünen bir adım).
@@ -510,7 +510,7 @@ def delete_copy(copy: Copy) -> None:
 # Edinim
 # ---------------------------------------------------------------------------
 def ensure_acquisition_decision(method: str, decision: CommissionDecision | None) -> None:
-    """Edinimin komisyon kararı kuralı (Md. 10/3 + D7 tür denetimi).
+    """Edinimin komisyon kararı kuralı (Yön. Md. 10/3 + D7 tür denetimi).
 
     Bağışta karar ZORUNLUDUR ve türü "bağış değerlendirme" olmalıdır. Hangi
     edinim yolu olursa olsun ayıklama kararı edinime bağlanamaz: ayıklama
@@ -522,7 +522,7 @@ def ensure_acquisition_decision(method: str, decision: CommissionDecision | None
                 {
                     "commission_decision": (
                         "Bağış, Seçim ve Ayıklama Komisyonu değerlendirmesinden geçer "
-                        "(Md. 10/3): komisyon kararını seçin."
+                        "(Okul Kütüphaneleri Yönetmeliği Md. 10/3): komisyon kararını seçin."
                     )
                 }
             )

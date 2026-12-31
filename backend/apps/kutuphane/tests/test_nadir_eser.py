@@ -1,4 +1,4 @@
-"""El yazması ve nadir eserler listesi (F8 — Md. 12/2, D14; E8 verisi).
+"""El yazması ve nadir eserler listesi (F8 — Yön. Md. 12/2, D14; E8 verisi).
 
 Kod kapısı: **nadir eser ayıklanamaz** (`test_ayiklama.py::TestAyiklamaEngelleri`)
 ve D14 — nadir eser denetimi ve komisyon kararı bağı (burada).
@@ -139,7 +139,7 @@ def test_gorevli_kipinde_liste_islenemez() -> None:
 
 
 def test_komisyonca_tespit_edilen_nadir_eserin_isareti_kaldirilamaz() -> None:
-    """Md. 12/2 listeyi "komisyon tarafından tespit edilen" diye tanımlar: karar bağlanmış
+    """Yön. Md. 12/2 listeyi "komisyon tarafından tespit edilen" diye tanımlar: karar bağlanmış
     (henüz gönderilmemiş) listedeki nüshanın işareti artık veri girişi değildir."""
     nadir = raftaki("Komisyonca Tespit Edilmiş", is_rare_or_manuscript=True)
     liste = _liste(commission_decision=ayiklama_karari())

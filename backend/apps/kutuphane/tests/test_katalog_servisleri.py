@@ -52,7 +52,7 @@ class TestNushaKurallari:
         assert copy.status == CopyStatus.AVAILABLE
 
     def test_kitap_turunde_ciltli_sureli_nusha_acilmaz(self) -> None:
-        """Ters yön: işaret yalnız süreli yayında kullanılır (Md. 16/1-c kaçağı).
+        """Ters yön: işaret yalnız süreli yayında kullanılır (Yön. Md. 16/1-c kaçağı).
 
         F3'ün Excel şemasında "Kaynak Türü" ile "Ciltli Süreli Yayın" AYRI
         sütunlardır; denetim olmadan "Kitap" + "Evet" diyen bir satır sessizce

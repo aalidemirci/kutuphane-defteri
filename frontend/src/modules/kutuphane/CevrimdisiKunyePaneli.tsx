@@ -126,8 +126,8 @@ export default function CevrimdisiKunyePaneli() {
               Künyesi eksik eserlerin ISBN listesini indirin, boş hücreleri internete bağlı{" "}
               <strong>başka bir cihazda</strong> doldurun ve dosyayı buraya geri yükleyin. Kurum
               bilgisayarına telefon, mobil modem ya da kişisel erişim noktası bağlanarak internet
-              alınamaz ({YONERGE} 11/18); taşınabilir bellekle taşırken Yönerge 10/4 ve 10/5
-              kuralları geçerlidir.
+              alınamaz ({YONERGE} md. 11/18); taşınabilir bellekle taşırken Bilgi ve Sistem
+              Güvenliği Yönergesi md. 10/4 ve 10/5 kuralları geçerlidir.
             </p>
           </div>
           <Button variant="outlined" icon="download" onClick={() => void indir()} disabled={busy}>

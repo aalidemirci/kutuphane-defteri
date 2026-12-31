@@ -2,7 +2,7 @@
 //
 // Sabitlenen davranışlar:
 //   1) ödünç süresi AYAR DEĞİLDİR: sunucudan gelen değer bilgi olarak yazılır,
-//      giriş alanı yoktur ve gövdede gönderilmez (Md. 18 sabit);
+//      giriş alanı yoktur ve gövdede gönderilmez (Yön. Md. 18 sabit);
 //   2) diğer personele ödünç açılınca müdürlük kararı alanları görünür;
 //   3) sunucunun alan hatası ilgili alanda gösterilir (genel banda düşmez).
 

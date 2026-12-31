@@ -82,7 +82,7 @@ HARFLER: Final[tuple[str, ...]] = tuple("ABCÇDEFGĞHIİJKLMNOÖPQRSŞTUÜVWXYZ"
 DIGER: Final = "diger"
 DIGER_ADI: Final = "Diğer"
 
-#: Dizin eksenleri (Md. 11/1: kaynak adı, yazar adı, konu) → (yol, görünüm sütunu, başlık).
+#: Dizin eksenleri (Yön. Md. 11/1: kaynak adı, yazar adı, konu) → (yol, görünüm sütunu, başlık).
 EKSENLER: Final = MappingProxyType(
     {
         "eserler": ("sira", "Kaynak Adı Dizini"),

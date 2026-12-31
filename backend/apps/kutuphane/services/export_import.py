@@ -20,7 +20,7 @@ sayaçları ilerletir. Gidiş-dönüş testi bu kipte tanımlanır (EK-10)." Dos
   kendisidir, liste değildir. Eserin künyesi grubun ilk satırından alınır.
 - **Edinim dosyadan.** Nüshalar dosyadaki edinim yolu, tarihi ve birim fiyatıyla açılan
   edinimlere bağlanır (aynı yol + tarih + fiyat + karar tek edinim — HER yolda). Komisyon
-  kararı kararın tarihi ve sayısıyla yeniden kurulur: bağışta "Bağış değerlendirme" (Md.
+  kararı kararın tarihi ve sayısıyla yeniden kurulur: bağışta "Bağış değerlendirme" (Yön. Md.
   10/3), öbür yollarda "Kaynak seçimi" türüyle (F10 düzeltme turu: bağış dışı edinimin kararı
   sessizce düşüyordu). Başkan ve katılımcı adları dosyada yoktur (kişisel veri dışa
   aktarılmaz) ve kararın notu bunu söyler.

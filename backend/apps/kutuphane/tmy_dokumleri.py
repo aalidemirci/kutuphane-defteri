@@ -9,15 +9,15 @@ basma nadir eserler ile kitap ve kitap dışı materyal için tutulur. Her bir t
 kayıt yapılır."): her nüsha bir satırdır, kayıt no sırasıyla. Kayıttan düşülmüş ve
 devredilmiş nüsha defterde kalır (çıkış tarihi ve durumuyla). **Ciltletilmemiş süreli yayın
 GİRMEZ** (kod kapısı): dergi ve gazete gibi süreli yayınlar için Varlık İşlem Fişi düzenlenmez
-(md. 10/1-a-4), cilt birliği sağlananlar ciltletildikten sonra kayda alınır (md. 15/4).
+(TMY md. 10/1-a-4), cilt birliği sağlananlar ciltletildikten sonra kayda alınır (TMY md. 15/4).
 Nüsha kuralları (`services.catalog.ensure_copy_allowed`) böyle bir nüshanın açılmasına zaten
 izin vermez; döküm kuralı yine de kendi süzgeciyle uygular (savunma derinliği — eski veri ya
 da doğrudan yazım). Süzgeç TEKTİR (`selectors_sayim.ciltsiz_sureli_yayin_q`) ve yönetim hesabı
 cetveli hazırlığı ile TMY 34/1 büyüklükleri de onu uygular: defter ile cetvel ayrışmaz (F10
 düzeltme turu). Dijital kaynağın nüshası yoktur. Silinmiş (yanlış açılmış) kayıt girmez.
 
-**Yönetim hesabı cetveli hazırlığı** (md. 34/2-c, 34/3-a): taşınır mal yönetim hesabının
-büyüklükleri (md. 34/1) nüsha sayısıyla ve — birim fiyatı kayıtlı nüshalarda — tutarla.
+**Yönetim hesabı cetveli hazırlığı** (TMY md. 34/2-c, 34/3-a): taşınır mal yönetim hesabının
+büyüklükleri (TMY md. 34/1) nüsha sayısıyla ve — birim fiyatı kayıtlı nüshalarda — tutarla.
 YALNIZ "yıl sonu sayımı" işaretli ve ONAYLANMIŞ sayımdan basılır (F9 ekleri K6). Zincir: 34/3-a
 "Sayım kurulu tarafından onaylanan Taşınır Sayım ve Döküm Cetveline dayanılarak …"; o cetvel
 (32/9) kayıtların sayım sonuçlarıyla uygunluğu sağlandıktan sonra düzenlenir; uygunluk 32/7'nin
@@ -28,7 +28,7 @@ kaynaktandır: `selectors_sayim.tmy_34_1` (E10'un ekiyle aynı). Tutarlar aynı 
 hesaplanır; test iki hesabın nüsha sayılarının eşitliğini sınar. Program TKYS'nin yerine
 GEÇMEZ: resmî cetveller TKYS'dedir ve belge bunu söyler. 34/2-c'ye göre Kütüphane Yönetim
 Hesabı Cetveli kütüphane olarak faaliyet gösteren harcama birimlerinindir; kütüphane
-materyali bulunan idareler gerekli görürse ayrıca düzenleyebilir (34/3-a ikinci cümle).
+materyali bulunan idareler gerekli görürse ayrıca düzenleyebilir (TMY 34/3-a ikinci cümle).
 
 Kişisel veri YOKTUR (defter nüsha kaydıdır; bağışçı — şifreli `source_note` — okunmaz).
 """
@@ -107,7 +107,7 @@ DEFTER_ACIKLAMA: Final = (
 SURELI_YAYIN_NOTU: Final = (
     "Ciltletilmemiş süreli yayınlar dökümde yoktur: dergi ve gazete gibi süreli yayınlar için "
     "Varlık İşlem Fişi düzenlenmez (Taşınır Mal Yönetmeliği md. 10/1-a-4); cilt birliği "
-    "sağlananlar ciltletildikten sonra kayda alınır (md. 15/4)."
+    "sağlananlar ciltletildikten sonra kayda alınır (aynı Yönetmelik md. 15/4)."
 )
 AKTARIM_NOTU: Final = (
     "“Mevcut koleksiyon (programa aktarım)” yolundaki nüshaların giriş tarihi programa "
@@ -128,11 +128,12 @@ HESAP_NOTU: Final = (
 HESAP_KAPSAM_NOTU: Final = (
     "Kütüphane Yönetim Hesabı Cetveli, kütüphane olarak faaliyet gösteren harcama birimlerinin "
     "taşınır mal yönetim hesabındadır (Taşınır Mal Yönetmeliği md. 34/2-c); kütüphane "
-    f"materyali bulunan idareler için md. 34/3-a: “{TMY_34_3_A_2}”"
+    f"materyali bulunan idareler için aynı Yönetmelik md. 34/3-a: “{TMY_34_3_A_2}”"
 )
 TUTAR_NOTU: Final = (
     "Tutar yalnız birim fiyatı programda kayıtlı nüshaların toplamıdır; fiyatı kayıtlı olmayan "
-    "nüshalar ayrı sütunda sayılır. Sayım fazlasının değerini program yazmaz (md. 17/1)."
+    "nüshalar ayrı sütunda sayılır. Sayım fazlasının değerini program yazmaz (Taşınır Mal "
+    "Yönetmeliği md. 17/1)."
 )
 NOT_YEAR_END_MESSAGE: Final = (
     "Yönetim hesabı cetveli hazırlığı yalnız yıl sonu sayımından basılır. Sayımın ayrıntısında "
@@ -144,8 +145,8 @@ NOT_APPROVED_MESSAGE: Final = (
     "Yönetim hesabı cetveli hazırlığı sayım onaylandıktan sonra basılır: yönetim hesabı cetveli "
     "sayım kurulunca onaylanan Taşınır Sayım ve Döküm Cetveline dayanır (Taşınır Mal "
     "Yönetmeliği md. 34/3-a); o cetvel de defter kayıtları sayım sonuçlarıyla uygun hâle "
-    "getirildikten sonra düzenlenir (md. 32/7, 32/9). Programda kayıtlar sayımın onayıyla uygun "
-    "hâle gelir: noksan kayıttan düşülür, fazla kayda alınır."
+    "getirildikten sonra düzenlenir (aynı Yönetmelik md. 32/7, 32/9). Programda kayıtlar sayımın "
+    "onayıyla uygun hâle gelir: noksan kayıttan düşülür, fazla kayda alınır."
 )
 CANCELLED_MESSAGE: Final = "İptal edilmiş sayımdan yönetim hesabı cetveli hazırlığı basılmaz."
 
@@ -512,7 +513,7 @@ def _hesap_satirlari(stocktake: StockTake) -> list[dict[str, Any]]:
             kalin=True,
         ),
         satir(
-            "Yıl içinde giren (Yönetmelik Md. 10/5 yolları ve sayım fazlası)",
+            "Yıl içinde giren (Kütüphane Yön. Md. 10/5 yolları ve sayım fazlası)",
             sayilar["entered"],
             "giren",
             kalin=True,
@@ -569,7 +570,7 @@ def management_account_context(stocktake: StockTake, *, on: date | None = None) 
     satirlar = _hesap_satirlari(stocktake)
     h = ortak.hucre
     tablo = ortak.tablo(
-        "TAŞINIR MAL YÖNETİM HESABININ BÜYÜKLÜKLERİ (MD. 34/1)",
+        "TAŞINIR MAL YÖNETİM HESABININ BÜYÜKLÜKLERİ (TMY MD. 34/1)",
         [
             ortak.sutun("Büyüklük", 52),
             ortak.sutun("Nüsha", 12, "sayi"),
@@ -600,7 +601,7 @@ def management_account_context(stocktake: StockTake, *, on: date | None = None) 
         ],
         "paragraphs": [
             f"“{sayim_belgeleri.TMY34_1}” (Taşınır Mal Yönetmeliği md. 34/1).",
-            f"“{TMY_34_3_A}” (md. 34/3-a).",
+            f"“{TMY_34_3_A}” (Taşınır Mal Yönetmeliği md. 34/3-a).",
         ],
         "tables": [tablo],
         "notes": [HESAP_KAPSAM_NOTU, TUTAR_NOTU, sayim_belgeleri.GELECEK_YIL_NOTU],

@@ -238,7 +238,7 @@ function Koleksiyon({ ist }: { ist: Istatistik }) {
         />
       </div>
       <p className="text-body-small text-on-surface-variant">
-        {`Kayıt defterindeki nüsha, kayıttan düşülmüş ve devredilmiş nüshaları da sayar. Elde bulunan kitap, kaynak türü “Kitap” olan nüshalardır (Yönetmelik Md. 7/1 eşiği ${formatNumber(ist.book_threshold.threshold)}).`}
+        {`Kayıt defterindeki nüsha, kayıttan düşülmüş ve devredilmiş nüshaları da sayar. Elde bulunan kitap, kaynak türü “Kitap” olan nüshalardır (Okul Kütüphaneleri Yönetmeliği Md. 7/1 eşiği ${formatNumber(ist.book_threshold.threshold)}).`}
       </p>
     </Bolum>
   );
@@ -249,7 +249,7 @@ function Edinim({ ist }: { ist: Istatistik }) {
   return (
     <Bolum
       baslik="Edinim"
-      aciklama="Kazandırılan, Yönetmelik Md. 10/5'teki yollarla gelen nüshadır; programa aktarım ve sayım fazlası kayıt içi giriştir ve ayrı sayılır."
+      aciklama="Kazandırılan, Okul Kütüphaneleri Yönetmeliği Md. 10/5'teki yollarla gelen nüshadır; programa aktarım ve sayım fazlası kayıt içi giriştir ve ayrı sayılır."
     >
       <Sayilar
         kalemler={[
@@ -387,7 +387,7 @@ function Ayiklama({ ist }: { ist: Istatistik }) {
       />
       <div className="grid gap-6 lg:grid-cols-2">
         <Kirilim
-          baslik="Gerekçeye göre (Md. 12/1)"
+          baslik="Gerekçeye göre (Kütüphane Yön. Md. 12/1)"
           sutunlar={["Gerekçe", "Nüsha"]}
           satirlar={etiketli(w.by_reason, GEREKCE_TR)}
         />

@@ -61,7 +61,7 @@ def teslim_et(
 
 
 def kademe_yaz(kademe: str) -> SchoolConfig:
-    """Okulun kademesini yazar (Md. 19 kapısı)."""
+    """Okulun kademesini yazar (Yön. Md. 19 kapısı)."""
     config: SchoolConfig
     config, _ = SchoolConfig.objects.get_or_create(pk=SchoolConfig.SINGLETON_PK)
     config.kademe = kademe

@@ -3,7 +3,7 @@
 OYS `apps/kutuphane/weeding.py`'den UYARLA (tasarım §12): rol, `by_user` ve
 `approved_by` (kullanıcı hesabı) düştü; harcama yetkilisinin adı şifreli serbest
 metindir. Zincir ikiye ayrıldı (D15): ayıklamaya **Seçim ve Ayıklama
-Komisyonu** karar verir (Md. 12/1: "Seçim ve Ayıklama Komisyonu tarafından ...
+Komisyonu** karar verir (Yön. Md. 12/1: "Seçim ve Ayıklama Komisyonu tarafından ...
 ayıklanmasına karar verilen kaynaklar, bir tutanakla tespit edilerek Taşınır
 Mal Yönetmeliği hükümlerine göre kayıtlardan düşümü yapılır"); kayıttan düşmeyi
 ve devri **harcama yetkilisi** onaylar (TMY 10/1-e, 28/4; devirde 24, 31).
@@ -14,12 +14,12 @@ KURALLAR (her biri testle kilitli — `tests/test_ayiklama.py`):
    27/1 ya da ekonomik ömrü bittiyse 28; bilimsel değer kaybı ve 10. madde
    ölçütlerine aykırılık → 28; düzeye uygunsuzluk → YALNIZ devir (24/2 MEB okulu,
    31 başka idare). **Devir yalnız düzeye uygunsuzlukla, düzeye uygunsuzluk yalnız
-   devirle; 10/1-b gerekçeli kalem 28 yoluna GİDEMEZ** (Md. 12/1: "10 uncu maddenin
+   devirle; 10/1-b gerekçeli kalem 28 yoluna GİDEMEZ** (Yön. Md. 12/1: "10 uncu maddenin
    birinci fıkrasının (b) bendine uygun olmayan kaynaklar uygun okullara veya
    kurumlara devredilir"). Kapı üç katmandadır: servis iletisi, DB kısıtı
    (`ck_weedingitem_e7_path`, `ck_weedingitem_criterion`) ve uygulamada yeniden
    denetim.
-2. **Nadir eser ayıklanamaz** (programın kuralı — D14; Md. 12/2 nadir eserin
+2. **Nadir eser ayıklanamaz** (programın kuralı — D14; Yön. Md. 12/2 nadir eserin
    listesinin Genel Müdürlüğe gönderilmesini düzenler): `Copy.is_rare_or_manuscript`
    işaretli nüsha teklife eklenemez; teklif sürerken işaretlenirse komisyon
    kararı bağlanamaz (komisyon o kalemi "ayıklanmasına karar vermedi" diye
@@ -27,17 +27,17 @@ KURALLAR (her biri testle kilitli — `tests/test_ayiklama.py`):
    gönderilen listedir (`services.rare_works`).
 3. **Yalnız raftaki nüsha** ayıklanır: açık ödünç, açık teslim ya da çözülmemiş
    kayıp/hasar dosyası olan nüsha konamaz; onarımdaki nüsha önce onarımdan
-   döner; kayıp nüsha ayıklanmaz (Md. 12/1 gerekçelerinden değildir — kaydı
+   döner; kayıp nüsha ayıklanmaz (Yön. Md. 12/1 gerekçelerinden değildir — kaydı
    sayımda kapanır); kayıttan düşülmüş ve devredilmiş nüsha zaten çıkmıştır.
    Bir nüsha aynı anda yalnız bir süren teklifte bulunur.
 4. **F7'nin kayıttan düşme önerisi ayıklanmaz** ("Kayıttan düşme önerildi" ya da
    "Bedelle başka eser alındı" ile kapanmış dosya — 25.09.2026 kullanıcı kararı,
-   tasarım F8 ekleri 34): Md. 12/1'in bentleri kaybı ve hasarı saymaz; kayıp ve
+   tasarım F8 ekleri 34): Yön. Md. 12/1'in bentleri kaybı ve hasarı saymaz; kayıp ve
    hasar dosyasının önerisi sayımda TMY 27/1 yolundan, kayıp/hasar tutanağıyla
-   komisyonsuz (harcama yetkilisinin onayıyla — 10/1-e) düşülür. Aday listesi
+   komisyonsuz (harcama yetkilisinin onayıyla — TMY 10/1-e) düşülür. Aday listesi
    önerileri almaz; ekran onları ayrı gösterir ve teklife eklenmeleri reddedilir.
    Hasar önerisi yalnız EKLEMEDE engeldir: teklif sürerken yazılan öneri
-   komisyonun Md. 12/1 gerekçesiyle verdiği kararı düşürmez (uygulanırsa nüsha
+   komisyonun Yön. Md. 12/1 gerekçesiyle verdiği kararı düşürmez (uygulanırsa nüsha
    ayıklamayla çıkar, öneri boşa düşer).
 5. **Durum makinesi** (`WeedingBatchStatus`): taslak → komisyona sunuldu →
    komisyon kararı bağlandı → harcama yetkilisi onayladı → uygulandı. Kalem
@@ -50,10 +50,10 @@ KURALLAR (her biri testle kilitli — `tests/test_ayiklama.py`):
 6. **Karar türü "Ayıklama"dır** (D7 — `commissions.require_decision_type`).
 7. **Onay** (TMY): harcama yetkilisinin adı ve onay tarihi zorunludur; onay
    tarihi bugünden sonra ve komisyon kararından önce olamaz (VİF dayanağını
-   oluşturan belgeden önceki tarihi taşıyamaz — 10/1-a). Hurdaya ayırma (28)
+   oluşturan belgeden önceki tarihi taşıyamaz — TMY 10/1-a). Hurdaya ayırma (28)
    yolunda kalem varsa TMY komisyonunun adları zorunludur ve en az üç kişidir
    (28/1); 27/1 yolunda komisyon isteğe bağlıdır: durumu belgeleyen tutanak varsa
-   harcama yetkilisi komisyon kurulmadan onaylar (10/1-e) — Ayıklama tutanağının
+   harcama yetkilisi komisyon kurulmadan onaylar (TMY 10/1-e) — Ayıklama tutanağının
    bu tutanak sayılıp sayılmayacağı harcama yetkilisinin değerlendirmesidir. İmha
    kararı yalnız 28 yolunda ve kalem düzeyindedir (28/5; kapsam dışı 28 kalemi
    için 28/8). Devir kaleminde devralacak kurum onaydan önce yazılır.
@@ -145,20 +145,22 @@ TOO_MANY_MESSAGE = f"Tek seferde en çok {MAX_ITEMS_PER_ADD} nüsha eklenir."
 REASON_INVALID_MESSAGE = "Geçerli bir ayıklama gerekçesi seçin."
 PATH_INVALID_MESSAGE = "Geçerli bir TMY yolu seçin."
 LEVEL_ONLY_TRANSFER_MESSAGE = (
-    "Kurumun düzeyine uygun olmayan kaynak kayıttan düşme yoluna gidemez: Md. 12/1, yaş ve "
-    "gelişim düzeyine uygun olmayan kaynağın (Md. 10/1-b) uygun okullara veya kurumlara "
-    "devrini ister; program düzeye uygunsuzluğu yalnız devir yoluna bağlar."
+    "Kurumun düzeyine uygun olmayan kaynak kayıttan düşme yoluna gidemez: Okul Kütüphaneleri "
+    "Yönetmeliği Md. 12/1, yaş ve gelişim düzeyine uygun olmayan kaynağın (Kütüphane Yön. Md. "
+    "10/1-b) uygun okullara veya kurumlara devrini ister; program düzeye uygunsuzluğu yalnız "
+    "devir yoluna bağlar."
 )
 TRANSFER_ONLY_LEVEL_MESSAGE = (
-    "Programda devir yalnız “Kurumun düzeyine uygun değil” gerekçesiyle yapılır; Md. 12/1 "
-    "devri yaş ve gelişim düzeyine uygun olmayan kaynak (Md. 10/1-b) için öngörür."
+    "Programda devir yalnız “Kurumun düzeyine uygun değil” gerekçesiyle yapılır; Okul "
+    "Kütüphaneleri Yönetmeliği Md. 12/1 devri yaş ve gelişim düzeyine uygun olmayan kaynak "
+    "(Kütüphane Yön. Md. 10/1-b) için öngörür."
 )
 SCRAP_ONLY_MESSAGE = "Bu gerekçe hurdaya ayırma yoluna (TMY 28) gider."
-CRITERION_REQUIRED_MESSAGE = "Uyulmayan ölçütü seçin (Md. 10)."
+CRITERION_REQUIRED_MESSAGE = "Uyulmayan ölçütü seçin (Okul Kütüphaneleri Yönetmeliği Md. 10)."
 CRITERION_AGE_LEVEL_MESSAGE = (
-    "Yaş ve gelişim düzeyine uygun olmayan kaynak (Md. 10/1-b) devredilir (Md. 12/1): "
-    "programda “Kurumun düzeyine uygun değil” gerekçesiyle eklenir, hurdaya ayırma yoluna "
-    "gidemez."
+    "Yaş ve gelişim düzeyine uygun olmayan kaynak (Okul Kütüphaneleri Yönetmeliği Md. 10/1-b) "
+    "devredilir (Kütüphane Yön. Md. 12/1): programda “Kurumun düzeyine uygun değil” gerekçesiyle "
+    "eklenir, hurdaya ayırma yoluna gidemez."
 )
 CRITERION_INVALID_MESSAGE = "Geçerli bir ölçüt seçin."
 CRITERION_ONLY_CRITERIA_MESSAGE = (
@@ -200,7 +202,8 @@ DECISION_MISSING_MESSAGE = "Komisyon kararı bulunamadı."
 COPY_MISSING_MESSAGE = "Nüsha bulunamadı."
 TERMINAL_MESSAGE = "Kayıttan düşülmüş ya da devredilmiş nüsha ayıklamaya konamaz."
 RARE_MESSAGE = (
-    "El yazması ya da nadir eser ayıklanamaz; listesi Genel Müdürlüğe gönderilir (Md. 12/2)."
+    "El yazması ya da nadir eser ayıklanamaz; listesi Genel Müdürlüğe gönderilir (Okul "
+    "Kütüphaneleri Yönetmeliği Md. 12/2)."
 )
 RARE_AT_DECISION_MESSAGE = (
     "{kitap}: el yazması ya da nadir eser olarak işaretli; ayıklanamaz. Kalemi “Komisyon "
@@ -215,13 +218,14 @@ DECISION_ITEMS_CHANGED_MESSAGE = (
 ON_LOAN_MESSAGE = "Ödünçteki nüsha ayıklamaya konamaz; önce iade alın."
 DELIVERED_MESSAGE = "Sınıf kitaplığındaki nüsha ayıklamaya konamaz; önce teslimden geri alın."
 LOST_MESSAGE = (
-    "Kayıp nüsha ayıklamaya konmaz (Md. 12/1 gerekçelerinden değildir); kaydı sayımda kapanır."
+    "Kayıp nüsha ayıklamaya konmaz (Okul Kütüphaneleri Yönetmeliği Md. 12/1 gerekçelerinden "
+    "değildir); kaydı sayımda kapanır."
 )
 IN_REPAIR_MESSAGE = "Onarımdaki nüsha ayıklamaya konamaz; önce onarımdan dönüşünü işleyin."
 OPEN_CASE_MESSAGE = "Nüshanın çözülmemiş kayıp/hasar dosyası var; önce dosyayı çözün."
 DAMAGE_PROPOSAL_MESSAGE = (
-    "Hasar dosyasında kayıttan düşme önerilen nüsha ayıklamaya konmaz (Md. 12/1 "
-    "gerekçelerinden değildir); sayımda kayıttan düşülür."
+    "Hasar dosyasında kayıttan düşme önerilen nüsha ayıklamaya konmaz (Okul Kütüphaneleri "
+    "Yönetmeliği Md. 12/1 gerekçelerinden değildir); sayımda kayıttan düşülür."
 )
 OTHER_BATCH_MESSAGE = "Nüsha süren başka bir ayıklama teklifinde."
 
@@ -258,7 +262,7 @@ def ensure_path(reason: str, tmy_path: str) -> None:
 
 
 def _olcut(reason: str, criterion: str) -> str:
-    """Md. 10 ölçütü: yalnız 12/1-ç kaleminde ve 10/1-b dışında (kural 1)."""
+    """Yön. Md. 10 ölçütü: yalnız 12/1-ç kaleminde ve 10/1-b dışında (kural 1)."""
     olcut = (criterion or "").strip()
     if reason != WeedingReason.CRITERIA_MISMATCH:
         if olcut:

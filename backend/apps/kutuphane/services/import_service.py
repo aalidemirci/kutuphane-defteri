@@ -378,7 +378,7 @@ def _parse_row(  # noqa: C901 — sözlüğün 16 sütunu tek yerde çözülür
         satir.errors.append(f"“Danışma Kaynağı” sütunu: {exc}")
     else:
         if danisma is None:
-            # Ders kitabı varsayılanı (Md. 14/1-a, 16/1-a; SU-24): boş hücrede açık.
+            # Ders kitabı varsayılanı (Yön. Md. 14/1-a, 16/1-a; SU-24): boş hücrede açık.
             satir.reference_by_textbook = import_schema.defaults_to_reference(
                 ham_tur, satir.subjects
             )
@@ -1008,7 +1008,7 @@ def _require_ready(plan: _Plan, *, payload_sha256: str) -> None:
 # ---------------------------------------------------------------------------
 @dataclass(slots=True)
 class AcquisitionSpec:
-    """Aktarımın açacağı edinim partisi (Md. 10/5 + kayıt-içi girişler).
+    """Aktarımın açacağı edinim partisi (Yön. Md. 10/5 + kayıt-içi girişler).
 
     Bağışta komisyon kararı zorunludur ve türü denetlenir; denetim servistedir
     (`services.catalog.ensure_acquisition_decision`), burada tekrarlanmaz.
@@ -1036,7 +1036,7 @@ def _ingest(
     Edinim partisi TEMBEL açılır **ve satırın savepoint'i içinde** açılır:
     hiçbir satırı aktarılamayan bir dosya kayıt defterinde boş bir parti
     bırakmaz. Parti savepoint'in dışında açılsaydı, yalnız ciltsiz süreli yayın
-    satırlarından oluşan bir dosya (hepsi Md. 15/4'e takılır) 0 nüsha yazar ama
+    satırlarından oluşan bir dosya (hepsi TMY md. 15/4'e takılır) 0 nüsha yazar ama
     nüshasız bir `Acquisition` bırakırdı.
     """
     yeni_bolumler = _create_sections(plan.new_section_names)

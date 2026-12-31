@@ -1,7 +1,7 @@
 """Alfabetik katalog dökümü (E17) — PDF + XLSX; tasarım §8.4, §10 E17.
 
 Okul Kütüphaneleri Yönetmeliği Md. 11/1: "Kataloglar; yazar adı, kaynak adı ve konularına
-göre alfabetik olarak düzenlenir." (Md. 8/1-a aynı işi kütüphaneci ya da kütüphaneden
+göre alfabetik olarak düzenlenir." (Yön. Md. 8/1-a aynı işi kütüphaneci ya da kütüphaneden
 sorumlu öğretmenin görevi sayar.) Döküm bu üç ekseni verir ve denetimde kanıt olur:
 
 - **Kaynak adına göre** — `Work.sort_key` (Türk alfabesi; T7);
@@ -61,7 +61,7 @@ AXES: Final[dict[str, str]] = {
     AXIS_AUTHOR: "Yazar adına göre",
     AXIS_SUBJECT: "Konuya göre",
 }
-#: Md. 11/1'in üçüncü cümlesi — docs/mevzuat ile BİREBİR (test sınar).
+#: Yön. Md. 11/1'in üçüncü cümlesi — docs/mevzuat ile BİREBİR (test sınar).
 MD_11_1: Final = "Kataloglar; yazar adı, kaynak adı ve konularına göre alfabetik olarak düzenlenir."
 ACIKLAMA: Final = (
     f"“{MD_11_1}” (Okul Kütüphaneleri Yönetmeliği Md. 11/1). Döküm kayıtta en az bir nüshası "

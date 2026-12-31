@@ -12,7 +12,7 @@ anlatımların dayandığı ifadeler testle depodaki metinde aranır
 
 - künye: mali yıl, başlangıç ve tamamlanma, ikinci sayım (32/6), harcama yetkilisinin onayı;
 - SONUÇLAR: kayıtlara göre miktar (anlık görüntü), bulunan, kayda göre alınan, fazla,
-  sayımda bulunan miktar (10/1-ğ), noksan;
+  sayımda bulunan miktar (TMY 10/1-ğ), noksan;
 - **iki seçenek AYRI satırlarda** (TMY 32/3 durdurması ve sayım için hizmet arası) ve
   iadenin her zaman açık olduğu üçüncü satır (`selectors_sayim.options_lines`);
 - ödünçteki, teslimdeki ve onarımdaki nüsha için **kurulun seçimi ve dayanağı** (§9-11,
@@ -34,7 +34,7 @@ anlatımların dayandığı ifadeler testle depodaki metinde aranır
   satırını, Excel sayfası "Ara sayım" adını alır.
 
 **ÖDÜNÇ ALANIN KİMLİĞİ BASILMAZ** (E10): sayım fazlası ve noksanına ilişkin sayfalar Varlık
-İşlem Fişine eklenir ve muhasebe birimine gider (10/1-g, 32/8). Bu modül ödünç, teslim,
+İşlem Fişine eklenir ve muhasebe birimine gider (TMY 10/1-g, 32/8). Bu modül ödünç, teslim,
 üyelik ve kişi tablosunu OKUMAZ; kalemler kişisizdir (`StockTakeItem`). Kişi adı yalnız
 sayım kurulunun imzalarında ve harcama yetkililerinde durur — şifreli alanlardan yalnız
 belgenin kendisine çözülür; uç yalnız yönetici kipindedir.
@@ -169,10 +169,10 @@ DUSME_NOTU: Final = (
     "Noksan için Kayıttan Düşme Teklif ve Onay Tutanağı ve Varlık İşlem Fişi, fazla için Varlık "
     "İşlem Fişi düzenlettirilerek kayıtların sayım sonuçlarıyla uygunluğu sağlanır (Taşınır Mal "
     "Yönetmeliği md. 32/7). Durumu belgeleyen tutanak bulunduğunda Kayıttan Düşme Teklif ve "
-    "Onay Tutanağı komisyon kurulmadan harcama yetkilisince onaylanabilir (md. 10/1-e); bu "
-    "tutanağın ve kayıp/hasar tutanağının o belge sayılıp sayılmayacağını harcama yetkilisi "
-    "değerlendirir. Kasıt, kusur, ihmal veya tedbirsizlik olup olmadığını da harcama yetkilisi "
-    "değerlendirir (md. 27/3)."
+    "Onay Tutanağı komisyon kurulmadan harcama yetkilisince onaylanabilir (aynı Yönetmelik md. "
+    "10/1-e); bu tutanağın ve kayıp/hasar tutanağının o belge sayılıp sayılmayacağını harcama "
+    "yetkilisi değerlendirir. Kasıt, kusur, ihmal veya tedbirsizlik olup olmadığını da harcama "
+    "yetkilisi değerlendirir (aynı Yönetmelik md. 27/3)."
 )
 #: Hasar önerisinin yolu (F8 ekleri 34: 27/1 + 10/1-e, kayıp/hasar tutanağıyla, komisyonsuz).
 HASAR_NOTU: Final = (
@@ -191,7 +191,7 @@ FAZLA_NOTU: Final = (
     "yıl içinde girişi yapılan taşınır varsa onun değeri, yoksa değer tespit komisyonunca "
     "belirlenecek değerdir; program değer yazmaz."
 )
-#: E10 kişisel veri notu (10/1-g, 32/8).
+#: E10 kişisel veri notu (TMY 10/1-g, 32/8).
 KIMLIK_NOTU: Final = (
     "Ödünçteki ve teslimdeki nüshalar kişi adı olmadan, sayıyla gösterilir: tutanağın sayım "
     "fazlası ve noksanına ilişkin sayfaları Varlık İşlem Fişine eklenir ve muhasebe birimine "
@@ -207,13 +207,13 @@ TKYS_DIPNOTU: Final = (
 GELECEK_YIL_NOTU: Final = (
     "Cetvelin “Gelecek Yıla Devir” sütunundaki miktar, yıl sonu Sayım Tutanağının “Sayımda "
     "Bulunan Miktar”ına eşit olmalıdır (Taşınır Mal Yönetmeliği md. 10/1-ğ). Sayımda bulunup "
-    "onayda hasar nedeniyle kayıttan düşülen nüsha (md. 27/1) sayımın kendi çıkışıdır: gelecek "
-    "yıla devirden çıkarılır ve altında ayrı satırda gösterilir; tutanağın “Sayımda bulunan "
-    "miktar”ı değişmez. Kayda göre yıl sonuyla kalan fark onaylanmayan noksandan ya da sayım "
-    "sürerken yapılan giriş ve çıkıştan doğar."
+    "onayda hasar nedeniyle kayıttan düşülen nüsha (aynı Yönetmelik md. 27/1) sayımın kendi "
+    "çıkışıdır: gelecek yıla devirden çıkarılır ve altında ayrı satırda gösterilir; tutanağın "
+    "“Sayımda bulunan miktar”ı değişmez. Kayda göre yıl sonuyla kalan fark onaylanmayan noksandan "
+    "ya da sayım sürerken yapılan giriş ve çıkıştan doğar."
 )
 
-#: Ekin ara sayım notu. Cetvel YIL SONU hesabı içindir (10/1-ğ, 32/9); 32/1 yıl sonu
+#: Ekin ara sayım notu. Cetvel YIL SONU hesabı içindir (TMY 10/1-ğ, 32/9); 32/1 yıl sonu
 #: sayımını harcama yetkilisinin gerekli gördüğü sayımdan ayırır. F9'da program bu ayrımı
 #: tutmuyordu ve ek her sayımda koşullu bir cümle taşıyordu; F10'da sayımın "yıl sonu
 #: sayımı" işareti var (F9 ekleri K6 — 25.09.2026 ana oturum kararı): işaretsiz sayımın eki
@@ -225,8 +225,8 @@ GELECEK_YIL_NOTU: Final = (
 ARA_SAYIM_NOTU: Final = (
     "Bu sayım yıl sonu sayımı olarak işaretlenmedi: harcama yetkilisinin gerekli gördüğü "
     "sayımdır (Taşınır Mal Yönetmeliği md. 32/1). Taşınır Sayım ve Döküm Cetveli taşınır kayıt "
-    "yetkilisinin yıl sonu hesabı için düzenlenir (md. 10/1-ğ, 32/9); aşağıdaki sayılar "
-    "cetvele aktarılmaz."
+    "yetkilisinin yıl sonu hesabı için düzenlenir (aynı Yönetmelik md. 10/1-ğ, 32/9); aşağıdaki "
+    "sayılar cetvele aktarılmaz."
 )
 #: Ara sayım ekinin sayı paragrafı (F10 düzeltme turu — tarih iddiası gerçeğe uyar).
 ARA_SAYIM_SAYILARI: Final = (
@@ -241,7 +241,8 @@ ARA_KAYDA_GORE_SATIRI: Final = (
 #: İşaretli sayımın ekindeki not (F10, K6): cetvel yıl sonu sayımına dayanır.
 YIL_SONU_SAYIMI_NOTU: Final = (
     "Bu sayım yıl sonu sayımıdır (Taşınır Mal Yönetmeliği md. 32/1). Taşınır Sayım ve Döküm "
-    "Cetveli taşınır kayıt yetkilisinin yıl sonu hesabı için düzenlenir (md. 10/1-ğ, 32/9)."
+    "Cetveli taşınır kayıt yetkilisinin yıl sonu hesabı için düzenlenir (aynı Yönetmelik md. "
+    "10/1-ğ, 32/9)."
 )
 #: Ekin iki başlığı ve Excel sayfası (K6): işaretli sayımda cetvel eki, işaretsizde ara sayım.
 EK_BASLIGI: Final = "EK: TAŞINIR SAYIM VE DÖKÜM CETVELİNE AKTARILACAK SAYILAR"
@@ -992,7 +993,7 @@ def ek_satirlari(stocktake: StockTake) -> dict[str, Any]:
             kalin=True,
         ),
         _ek_satiri(
-            "Yıl içinde giren (Yönetmelik Md. 10/5 yolları ve sayım fazlası)",
+            "Yıl içinde giren (Kütüphane Yön. Md. 10/5 yolları ve sayım fazlası)",
             sayilar["entered"],
             kalin=True,
         ),
@@ -1039,7 +1040,7 @@ def ek_satirlari(stocktake: StockTake) -> dict[str, Any]:
 
     # Madde 25 (a): gelecek yıla devirden onayda 27/1 ile düşülenler çıkarılır; bileşenleri
     # altında AYRI satırdadır (sayımda bulunan miktar değişmez — tutanağın SONUÇLAR'ıyla aynı).
-    # F10 kod kapısı (K6): "Gelecek yıla devir" cetvelin sütunudur (10/1-ğ, 34/1 "ertesi yıla
+    # F10 kod kapısı (K6): "Gelecek yıla devir" cetvelin sütunudur (TMY 10/1-ğ, 34/1 "ertesi yıla
     # devredilen") ve yalnız YIL SONU sayımına aittir. Ara sayımda ne o satır ne ona göre
     # hesaplanan "Fark" basılır; sayımın kendi sonuçları (bulunan, hasarla düşülen) kalır.
     if not yil_sonu:

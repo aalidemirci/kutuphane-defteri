@@ -4,7 +4,7 @@
 // alma" okutması açılır (§4.4). Menüde yoktur; Dolaşım Masası sayfasının sağ
 // üstündeki "Teslimler" bağlantısıyla açılır.
 //
-// Teslim ödünç DEĞİLDİR (sözlük): Md. 18 sayı sınırı uygulanmaz, üyelik gerekmez.
+// Teslim ödünç DEĞİLDİR (sözlük): Yön. Md. 18 sayı sınırı uygulanmaz, üyelik gerekmez.
 
 import { useState } from "react";
 

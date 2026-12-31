@@ -1,7 +1,7 @@
-// Edinimler ve Bağışlar — koleksiyona kaynak girişinin tek ekranı (Md. 10).
+// Edinimler ve Bağışlar — koleksiyona kaynak girişinin tek ekranı (Yön. Md. 10).
 //
 // Üç sekme, üç ayrı kayıt: "Edinim Partileri" (her nüsha bir partiden gelir),
-// "Bağış Ön Kayıtları" (komisyon kararına kadar nüsha AÇILMAZ — Md. 10/3) ve
+// "Bağış Ön Kayıtları" (komisyon kararına kadar nüsha AÇILMAZ — Yön. Md. 10/3) ve
 // "Komisyon Kararları" (Seçim ve Ayıklama Komisyonu; bağış kararı ve ayıklama
 // kararı ayrı türlerdir ve birbirinin yerine kullanılamaz).
 //

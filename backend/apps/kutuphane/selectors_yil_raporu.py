@@ -1,6 +1,6 @@
-"""Yıl sonu kütüphane raporunun sayıları — KİŞİSİZ (F8; Md. 12/1, Kılavuz 2.4, E9).
+"""Yıl sonu kütüphane raporunun sayıları — KİŞİSİZ (F8; Yön. Md. 12/1, Kılavuz 2.4, E9).
 
-Md. 12/1: "Her ders yılı sonunda kütüphane kaynakları, kütüphaneci veya
+Yön. Md. 12/1: "Her ders yılı sonunda kütüphane kaynakları, kütüphaneci veya
 görevlendirilen öğretmen tarafından gözden geçirilir ve tespit edilen hususlar
 raporla okul müdürlüğüne bildirilir." Kılavuz 2.4: "Her eğitim öğretim yılı
 sonunda kütüphanedeki kitap durumu, kazandırılan ve ayıklanan kaynaklar okul
@@ -73,7 +73,7 @@ from apps.kutuphane.models import (
 from apps.okul.models import MemberKind, SchoolYear
 
 #: Çıktı şemasının sürümü (dondurulmuş raporlar eski sürümle de okunabilsin).
-#: 2 (F8 düzeltme turu): kazandırılanlar yalnız Md. 10/5 yolları, kayıt içi girişler
+#: 2 (F8 düzeltme turu): kazandırılanlar yalnız Yön. Md. 10/5 yolları, kayıt içi girişler
 #: ayrı; tamamlayıcı gizleme; aktif üye sayısı eşikli.
 #: 3 (F10 K1): aktif üye sayısı eşiksiz.
 SCHEMA_VERSION: Final = 3
@@ -83,7 +83,7 @@ SCHEMA_VERSION: Final = 3
 #: o raporun kuralını (eşikli aktif üye sayısı) notunda yazmaya devam eder.
 AKTIF_UYE_ESIKSIZ_SURUM: Final = 3
 
-#: Md. 10/5'in dışarıdan sağlama yolları — "kazandırılan" yalnız bunlardır (Kılavuz 2.3,
+#: Yön. Md. 10/5'in dışarıdan sağlama yolları — "kazandırılan" yalnız bunlardır (Kılavuz 2.3,
 #: 2.4). Öbür iki yol kayıt içi giriştir (programa aktarım, sayım fazlası).
 KAZANDIRMA_YOLLARI: Final[tuple[str, ...]] = (
     AcquisitionMethod.MINISTRY,
@@ -176,7 +176,7 @@ def _koleksiyon() -> dict[str, Any]:
 def _kazandirilanlar(bas: date, son: date) -> dict[str, Any]:
     """Dönemde kazandırılanlar — edinim yoluna göre nüsha sayısı (Kılavuz 2.3, 2.4).
 
-    "Kazandırılan" toplamı ve eser sayısı YALNIZ Md. 10/5'in dört yolundandır
+    "Kazandırılan" toplamı ve eser sayısı YALNIZ Yön. Md. 10/5'in dört yolundandır
     (Bakanlık gönderimi, satın alma, bağış, değişim). Mevcut koleksiyonun programa
     aktarımı ve sayım fazlası kayıt içi giriştir, ayrı sayılır: programın ilk yılında
     binlerce kitabın aktarımı "yıl içinde kazandırılan" diye okul müdürlüğüne
@@ -238,7 +238,7 @@ def _ayiklanan(bas: date, son: date) -> dict[str, Any]:
 
 
 def _tespitler(bas: date, son: date) -> dict[str, Any]:
-    """Tespitler: onarım, hasar ve kayıp sayıları (F7 verisi — Md. 12/1 "onarımı gerekli")."""
+    """Tespitler: onarım, hasar ve kayıp sayıları (F7 verisi — Yön. Md. 12/1 "onarımı gerekli")."""
     ilk, sonraki = _anlar(bas, son)
     dosyalar = LossDamageCase.objects.filter(reported_on__gte=bas, reported_on__lte=son)
     cozulen = LossDamageCase.objects.filter(resolved_at__gte=ilk, resolved_at__lt=sonraki)

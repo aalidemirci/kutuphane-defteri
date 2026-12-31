@@ -93,7 +93,7 @@ class TestTeslimAlani:
 
 
 class TestSayiSiniriYok:
-    """Kod kapısı: teslimde sayı sınırı yok, ödünçte var (§9-11, Md. 18)."""
+    """Kod kapısı: teslimde sayı sınırı yok, ödünçte var (§9-11, Yön. Md. 18)."""
 
     def test_ogretmene_bes_kitaptan_fazlasi_teslim_edilir_ve_odunc_hakki_eksilmez(self) -> None:
         hoca = ogretmen()

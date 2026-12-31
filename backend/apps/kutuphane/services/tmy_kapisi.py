@@ -28,7 +28,7 @@ söyler (F7 ekleri 17, F9 ekleri K1): nüshanın envanterdeki yerini değiştire
 kayıttan düşme önerisi yazan çözümler kapsamdadır. Kapsam dışı: kayıp dosyasında
 kitabın BULUNMASI ("Bulundu", "Bulundu (bedel teslim alınmıştı)" — kayıptaki kitabın
 rafa dönüşü taşınır giriş-çıkışı değildir; nüsha kayıttan düşülmediyse kayıtta zaten
-vardır; K1) ve Md. 19'un iki bedel adımı ("Bedel belirlendi", "Bedel teslim
+vardır; K1) ve Yön. Md. 19'un iki bedel adımı ("Bedel belirlendi", "Bedel teslim
 alındı"); hasar dosyasının onarımla ya da aynısının teminiyle kapanması (nüshanın
 kaydı değişmez; onarım da bedelin belirlenmesi ve teslim alınması da TMY'de
 giriş-çıkış değildir — F7 ekleri 17 ve 26).
@@ -91,7 +91,7 @@ PROGRAMA_AKTARIM_MESSAGE: Final = (
     "Sayım sürerken programa aktarım yapılamaz; sayım bitince aktarın."
 )
 
-#: Md. 19 bedel ADIMLARI — dosyayı kapatmaz, nüshanın kaydına dokunmaz (kapsam dışı).
+#: Yön. Md. 19 bedel ADIMLARI — dosyayı kapatmaz, nüshanın kaydına dokunmaz (kapsam dışı).
 BEDEL_ADIMLARI: Final[tuple[str, ...]] = (
     CaseResolution.PRICE_DETERMINED,
     CaseResolution.PRICE_RECEIVED,
@@ -100,7 +100,7 @@ BEDEL_ADIMLARI: Final[tuple[str, ...]] = (
 
 def edinim_islemi(method: object) -> str:
     """Edinim yolunun kapıdaki işlemi: "Mevcut koleksiyon (programa aktarım)" →
-    `PROGRAMA_AKTARIM`, Md. 10/5 yolları ve sayım fazlası → `EDINIM` (K4)."""
+    `PROGRAMA_AKTARIM`, Yön. Md. 10/5 yolları ve sayım fazlası → `EDINIM` (K4)."""
     return PROGRAMA_AKTARIM if method == AcquisitionMethod.EXISTING_STOCK else EDINIM
 
 

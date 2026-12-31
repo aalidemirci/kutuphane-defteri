@@ -5,7 +5,7 @@
 //   3) Eserde DOLU olan alan işaretsiz gelir (sessizce ezilmez); kullanıcı bilerek
 //      işaretlerse yazılır.
 //   4) Esere bağlanamayan satır yazılamaz ve bunu söyler.
-//   5) Ekran ayrı cihaz kuralını (Yönerge 11/18) yazılı olarak taşır.
+//   5) Ekran ayrı cihaz kuralını (BSG Yönergesi 11/18) yazılı olarak taşır.
 
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";

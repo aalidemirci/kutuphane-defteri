@@ -126,7 +126,7 @@ class TestUyelikAcma:
 
 class TestIstekListesi:
     def test_ogrenci_kaydi_kimseyi_uye_yapmaz(self) -> None:
-        """§9-2: üyelik isteğe bağlıdır (Md. 17/1)."""
+        """§9-2: üyelik isteğe bağlıdır (Yön. Md. 17/1)."""
         ogrenci()
         ogrenci()
         assert not Membership.objects.exists()

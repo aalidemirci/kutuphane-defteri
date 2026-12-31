@@ -12,7 +12,7 @@ servis (`services.deliveries`, `services.loss_damage`) Django `ValidationError`
 yükseltir ve `kd_exception_handler` alan adlarıyla 400'e çevirir.
 
 **Profil yasağı** (CLAUDE.md §2-5): teslim ve dosya satırları konu, sınıflama ya
-da bölüm alanı TAŞIMAZ. **Bedel yalnız kayıttır** (Md. 19): ödeme ya da tahsilat
+da bölüm alanı TAŞIMAZ. **Bedel yalnız kayıttır** (Yön. Md. 19): ödeme ya da tahsilat
 alanı yoktur; dil "bedel belirlendi", "bedel teslim alındı"dır. Dosyanın
 `is_person_open_work` alanı dosyanın kişinin açık işi olup olmadığını söyler
 ("Bedel teslim alındı" dosyası açıktır ama yalnız okulun işidir).
@@ -260,7 +260,7 @@ class CaseSerializer(serializers.ModelSerializer[LossDamageCase]):
     """Kayıp/hasar dosyası (yönetici kipi) — sorumlunun adı şifreli alandan çözülür.
 
     `allowed_resolutions` ekrana hangi çözüm düğmelerinin konacağını söyler
-    (Md. 19 kademe kapısı SERVİSTEDİR; bu alan yalnız onun yansımasıdır).
+    (Yön. Md. 19 kademe kapısı SERVİSTEDİR; bu alan yalnız onun yansımasıdır).
     """
 
     barcode = serializers.CharField(source="copy.barcode", read_only=True)
@@ -294,7 +294,7 @@ class CaseSerializer(serializers.ModelSerializer[LossDamageCase]):
         return str(getattr(kisi, "class_label", "") or "")
 
     def _bedel(self) -> bool:
-        """Kademe kapısı (Md. 19) — liste serileştirmesinde BİR KEZ sorulur (bağlamda tutulur)."""
+        """Kademe kapısı (Yön. Md. 19) — liste serileştirmesinde BİR KEZ sorulur (bağlamda tutulur)."""
         from apps.kutuphane.services import loss_damage
 
         deger = self.context.get("price_options_available")

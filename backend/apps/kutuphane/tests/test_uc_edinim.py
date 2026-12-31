@@ -1,6 +1,6 @@
 """Edinim, komisyon kararı ve bağış ön kaydı uçları (F2 sözleşmesi §4).
 
-Kapsam: liste / oluştur / güncelle / sil, doğrulama hataları, Md. 10/3 bağış
+Kapsam: liste / oluştur / güncelle / sil, doğrulama hataları, Yön. Md. 10/3 bağış
 kuralı, D7 karar türü denetimi ve bağış kararının tek işlemde uygulanması
 (SU-23).
 
@@ -194,7 +194,7 @@ class TestEdinimUclari:
         assert yanit.status_code == 201, yanit.json()
 
     def test_bagista_komisyon_karari_zorunludur(self, istemci: APIClient) -> None:
-        """Md. 10/3 — servis reddeder, ileti alan adıyla döner."""
+        """Yön. Md. 10/3 — servis reddeder, ileti alan adıyla döner."""
         yanit = istemci.post(
             EDINIMLER,
             {"method": AcquisitionMethod.DONATION, "date": "2026-09-01"},

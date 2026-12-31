@@ -1,4 +1,4 @@
-// Ayıklama (F8; Md. 12/1, E7, D15): teklif listesi · yeni teklif · teklif ayrıntısı (adım
+// Ayıklama (F8; Yön. Md. 12/1, E7, D15): teklif listesi · yeni teklif · teklif ayrıntısı (adım
 // rayı, kalemler, belgeler) · kalem ekle (gerekçe seçilince TMY yolu kendiliğinden, devirde
 // devralacak kurum, 12/1-ç'de ölçüt, engelli nüshalar kitap kitap) · komisyona sun · karar
 // bağla (ayıklanmayan kalem gerekçeli) · harcama yetkilisinin onayı · uygula (ikinci
@@ -127,7 +127,7 @@ beforeEach(() => {
         status: "ON_LOAN",
         status_display: "Ödünçte",
         blocker:
-          "Hasar dosyasında kayıttan düşme önerilen nüsha ayıklamaya konmaz (Md. 12/1 " +
+          "Hasar dosyasında kayıttan düşme önerilen nüsha ayıklamaya konmaz (Okul Kütüphaneleri Yönetmeliği Md. 12/1 " +
           "gerekçelerinden değildir); sayımda kayıttan düşülür.",
       },
     ],
@@ -212,7 +212,7 @@ describe("AyiklamaPage — taslak teklif", () => {
     ciz("/katalog/ayiklama?teklif=3");
     expect(await screen.findByRole("list", { name: "Teklif adımları" })).toBeInTheDocument();
     expect(screen.getByText("Deneme Eseri")).toBeInTheDocument();
-    expect(screen.getByText("(Md. 12/1-a)")).toBeInTheDocument();
+    expect(screen.getByText("(Kütüphane Yön. Md. 12/1-a)")).toBeInTheDocument();
     expect(screen.getByText("Devralacak: Deneme İlkokulu")).toBeInTheDocument();
     expect(screen.getByText("Ayıklama Belgeleri")).toBeInTheDocument();
     expect(screen.getAllByText("Komisyon kararı bağlandıktan sonra basılır.")).toHaveLength(4);
@@ -259,9 +259,11 @@ describe("AyiklamaPage — taslak teklif", () => {
     );
     const yol = within(pencere).getByLabelText(/TMY yolu/) as HTMLSelectElement;
     expect(yol.value).toBe("TMY_24_2");
-    // Md. 12/1 devri 10/1-b için ister; düzeye uygunsuzluğun devri programın bağlamasıdır.
+    // Yön. Md. 12/1 devri 10/1-b için ister; düzeye uygunsuzluğun devri programın bağlamasıdır.
     expect(
-      within(pencere).getByText(/\(Md\. 10\/1-b\) uygun okullara veya kurumlara devrini ister/),
+      within(pencere).getByText(
+        /\(Kütüphane Yön\. Md\. 10\/1-b\) uygun okullara veya kurumlara devrini ister/,
+      ),
     ).toBeInTheDocument();
     expect(within(pencere).getByText(/program kurumun düzeyine uygun olmayan/)).toBeInTheDocument();
     await user.selectOptions(yol, "TMY_31");

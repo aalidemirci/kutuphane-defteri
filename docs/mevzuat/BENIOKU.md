@@ -13,25 +13,25 @@ Metinler özetlenmez, düzeltilmez. `(Değişik:…)`, `(Mülga:…)`, `(Ek:…)
 
 | Dosya | Kapsam | Nereden alındı | Ne için |
 |---|---|---|---|
-| `meb-okul-kutuphaneleri-yonetmeligi.md` | tam metin (RG 23.11.2024/32731) | OYS deposu `data/mevzuat/` (birebir kopya) | Programın asıl dayanağı: ödünç, üyelik, kart, süre, sayı sınırı, kataloglama, ayıklama |
-| `meb-okul-kutuphaneleri-yonetmeligi-uygulama-kilavuzu.md` | tam metin (MEB, Ankara 2025) | OYS deposu `data/mevzuat/` (birebir kopya) | Yıl sonu raporu, etkinlik ve okuma ödülü önerileri. **Bağlayıcı değildir**, Yönetmeliğin uygulama rehberidir |
+| `meb-okul-kutuphaneleri-yonetmeligi.md` | tam metin (RG 23.11.2024/32731) | evrakmotoru deposu `mevzuat/` (birebir kopya) | Programın asıl dayanağı: ödünç, üyelik, kart, süre, sayı sınırı, kataloglama, ayıklama |
+| `meb-okul-kutuphaneleri-yonetmeligi-uygulama-kilavuzu.md` | tam metin (MEB, Ankara 2025) | OYS deposu `data/mevzuat/` (birebir kopya; evrakmotoru'nda yok, `mevzuat_proje.py`'de `YEREL`) | Yıl sonu raporu, etkinlik ve okuma ödülü önerileri. **Bağlayıcı değildir**, Yönetmeliğin uygulama rehberidir |
 | `meb-bilgi-ve-sistem-guvenligi-yonergesi.md` | tam metin (OLUR 31.05.2018) | evrakmotoru deposu `mevzuat/` (birebir kopya) | Ağ kataloğunun konumu, BTR bilgi notu, demirbaş bilgisayar şartı, AI köprüsü uyarısı |
 | `6698-kvkk.md` | tam metin (RG 07.04.2016/29677, 7499 sk. değişikliğiyle) | evrakmotoru deposu `mevzuat/` (birebir kopya) | Hukuki sebep, özel nitelikli veri sınırı, silme/anonimleştirme, aydınlatma, ilgili kişi hakları, veri güvenliği |
 | `kvkk-aydinlatma-yukumlulugu-tebligi.md` | tam metin (RG 10.03.2018/30356) | evrakmotoru deposu `mevzuat/` (birebir kopya) | Kütüphane aydınlatma metninin usulü |
 | `tasinir-mal-yonetmeligi.md` | tam metin (RG 10.10.2024/32688) | evrakmotoru deposu `mevzuat/` (birebir kopya) | Taşınır Kütüphane Defteri dökümü, sayım, kayıttan düşme, devir, yönetim hesabı |
-| `6098-turk-borclar-kanunu-md92-93.md` | md. 92-93 alıntısı | evrakmotoru deposundaki tam metinden, satırlar birebir | İade tarihinin tatile rastlaması (kıyas dayanağı) |
-| `ortaogretim-kurumlari-yonetmeligi-ilgili-maddeler.md` | md. 94/1, 95/1-2, 96/3, 100, 157/2-h, 164/1-g alıntısı | OYS deposundaki tam metinden, satırlar birebir | Kütüphane memuru, dayanıklı taşınırlar listesi, kitabı eksik vermenin disiplin karşılığı |
+| `6098-turk-borclar-kanunu.md` | tam metin (RG 04.02.2011/27836) | evrakmotoru deposu `mevzuat/` (birebir kopya) | Md. 92-93: iade tarihinin tatile rastlaması (kıyas dayanağı) |
+| `ortaogretim-kurumlari-yonetmeligi.md` | tam metin | evrakmotoru deposu `mevzuat/` (birebir kopya) | Md. 94/1, 95/1-2, 96/3, 100, 157/2-h, 164/1-g: kütüphane memuru, dayanıklı taşınırlar listesi, kitabı eksik vermenin disiplin karşılığı |
 
 **Kopyalama notları.**
 - Tam metin dosyalarının üst bilgisi (`kaynak`, `resmi-gazete`, `son-guncelleme`)
   kaynaktaki gibidir. Kaynak depoya ve resmî adrese oradan bakılır.
-- Alıntı dosyalarında üst bilgi kaynaktan aynen alındı. Yalnız `kapsam` alanı
-  "alıntı" diye değiştirildi, `alinti-kaynagi` alanı eklendi.
+- Metin elle düzenlenmez; `python scripts/mevzuat/mevzuat_esitle.py` evrakmotoru
+  kopyasıyla karşılaştırır, `--yaz` günceller. Değişen hüküm bir program kuralını
+  etkiliyorsa kod değiştirilmez, kullanıcıya sorulur.
 - OYS'den gelen dosyalardaki "`data/mevzuat-notlari/`" gibi bağlantılar OYS
   deposuna aittir. O klasör bu depoda yoktur.
-- OKY'nin OYS'deki kopyası 03.07.2026 değişikliğini (RG 33299) içermiyor.
-  Alıntılanan maddeler evrakmotoru'ndaki güncel tam metinle karşılaştırıldı ve
-  aynı çıktı; o değişiklik bu maddelere dokunmuyor.
+- TBK ve OKY 30.12.2026'ya kadar bu klasörde yalnız ilgili maddeleriyle duruyordu;
+  tam metne geçilirken kullanılan maddeler karşılaştırıldı, hepsi aynı çıktı.
 
 ## 2. Eksik metin
 

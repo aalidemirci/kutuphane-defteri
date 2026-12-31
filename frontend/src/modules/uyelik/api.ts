@@ -275,7 +275,7 @@ export const uyelikApi = {
       withQuery(`/library/memberships/${id}/loans/`, sayfaParcalari(p)),
     ),
 
-  // --- Üyelik istek listesi (Md. 17/1) ---
+  // --- Üyelik istek listesi (Yön. Md. 17/1) ---
 
   istekListesi: (classLevel: number, classSection: string): Promise<MembershipRequestRow[]> =>
     api.get<MembershipRequestRow[]>(

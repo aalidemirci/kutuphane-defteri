@@ -167,7 +167,7 @@ eki olarak kullanılır. İçeriği: bilgisayarın demirbaş no'su, adres ve por
 portun gerekçesi, kuraldaki **gerçek** uzak adres ve profil değerleri, beş
 denetimin sonucu, neyin sunulup neyin sunulmadığı, kişisel veri bulunmadığı,
 programın giden bağlantıları ve sınama komutları, Bilgi ve Sistem Güvenliği
-Yönergesi atıfları (md. 5/11, 11/16, 11/22; 11/7 notu; künye getirme açıksa
+Yönergesi atıfları (BSG Yönergesi md. 5/11, 11/16, 11/22; 11/7 notu; künye getirme açıksa
 11/12 ve 11/19). Not yerel üretildiği için gerçek adresleri içerir; depoya ya
 da herkese açık bir yere konmaz.
 

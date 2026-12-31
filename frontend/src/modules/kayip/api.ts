@@ -1,11 +1,11 @@
-// `kayip` modülü API istemcisi — kayıp ve hasar dosyaları (Md. 19) ve onarım (D3).
+// `kayip` modülü API istemcisi — kayıp ve hasar dosyaları (Yön. Md. 19) ve onarım (D3).
 // Backend `apps/kutuphane/views_teslim.py` ve `serializers_teslim.py` ile BİREBİR.
 //
 // Bütün uçlar YALNIZ yönetici kipindedir (§4.4 "kayıp dosyaları" görevliye kapalı).
 // Dosya kişiye bağlıdır: sorumlunun adı ve sorumlu notu sunucuda şifrelidir;
 // parola kurulmadan dosya açılamaz (409 `parola_gerekli`).
 //
-// Md. 19 kademe kapısı SUNUCUDADIR: bedel yolları yalnız ortaöğretimde açılır ve
+// Yön. Md. 19 kademe kapısı SUNUCUDADIR: bedel yolları yalnız ortaöğretimde açılır ve
 // dosyanın `allowed_resolutions` alanı o kapının yansımasıdır. Ekran çözüm
 // düğmelerini YALNIZ o listeden kurar; kademe bilgisini kendisi yorumlamaz.
 // Program tahsilat yapmaz: bedel yalnız kaydedilir. Bedel iki adımdır (25.09.2026
@@ -122,7 +122,7 @@ export interface Dosya {
   is_person_open_work: boolean;
   resolved_at: string | null;
   write_off_proposed_at: string | null;
-  /** Şu an seçilebilecek çözümler (Md. 19 kademe kapısının yansıması). */
+  /** Şu an seçilebilecek çözümler (Yön. Md. 19 kademe kapısının yansıması). */
   allowed_resolutions: Array<{ value: Cozum; label: string }>;
   /** Okulda bedel seçenekleri sunuluyor mu? (yalnız ortaöğretim) */
   price_options_available: boolean;
@@ -130,7 +130,7 @@ export interface Dosya {
 }
 
 /**
- * Dosya listesinin sayfası. `price_options_available` Md. 19 kademe kapısının
+ * Dosya listesinin sayfası. `price_options_available` Yön. Md. 19 kademe kapısının
  * yansımasıdır (liste boşken de gelir): "Çözüm" süzgecindeki bedel yolları buna göre
  * kurulur.
  */
@@ -225,7 +225,7 @@ export const kayipApi = {
     api.patch<Dosya>(`/library/loss-damage-cases/${id}/`, { responsible_note: responsibleNote }),
 
   /**
-   * Çözüm işler. Bedel yolları ilkokul ve ortaokulda 400 alır (Md. 19). Kapanmış
+   * Çözüm işler. Bedel yolları ilkokul ve ortaokulda 400 alır (Yön. Md. 19). Kapanmış
    * dosyada yalnız öneri geri alınır (öneriyle kapanmış kayıp dosyasında nüsha hâlâ
    * "Kayıp"sa "Bulundu" ya da "Bulundu (bedel teslim alınmıştı)" — `allowed_resolutions`
    * söyler). "Bedel teslim alındı" dosyası "Bedelle aynısı alındı", "Bedelle başka eser

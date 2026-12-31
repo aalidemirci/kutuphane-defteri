@@ -1,4 +1,4 @@
-// Ayıklama teklifinin ayrıntısı (F8; Md. 12/1, D15, tasarım §10 E7).
+// Ayıklama teklifinin ayrıntısı (F8; Yön. Md. 12/1, D15, tasarım §10 E7).
 //
 // Adım rayı: Taslak → Komisyona sunuldu → Komisyon kararı → Harcama yetkilisi onayı →
 // Uygulandı. Her adımın eylemi yalnız o adımda görünür; kural (hangi geçişin hangi

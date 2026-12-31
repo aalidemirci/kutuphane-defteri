@@ -1,11 +1,11 @@
-"""Kütüphane istatistiği ve Md. 7/1 bilgi kartı (F10 — tasarım §14.1 F10, §3 profil yasağı).
+"""Kütüphane istatistiği ve Yön. Md. 7/1 bilgi kartı (F10 — tasarım §14.1 F10, §3 profil yasağı).
 
 - **Kişisel veri yok**: yıl sonu raporunun (E9) sentetik adlarla dolu yılı kurulur ve
   istatistiğin BÜTÜN çıktısı (seçici ve API yanıtı) taranır.
 - **Kırılımlar k eşikli, tamamlayıcı gizlemeli**: E9 ile aynı türetme denetimi
   (`test_yil_sonu_raporu._turetme_denetimi`) istatistiğin dolaşım bölümünde koşar. Aktif
   üye sayısı eşiksizdir (F10 ekleri K1); ödünç kırılımının eşiği kalır.
-- **Md. 7/1**: elde bulunan KİTAP nüshası sayılır (süreli yayın, kayıttan düşülen,
+- **Yön. Md. 7/1**: elde bulunan KİTAP nüshası sayılır (süreli yayın, kayıttan düşülen,
   silinen eser sayılmaz); eşik 10.000'i AŞINCA kart "aşıldı" der. Madde metni
   docs/mevzuat ile birebir.
 - Dönem seçimi, ek dolaşım sayıları, teslim bölümü ve uçlar.
@@ -279,7 +279,7 @@ class TestDonem:
         assert yok.status_code == 404
 
 
-# ============================================================ Md. 7/1
+# ============================================================ Yön. Md. 7/1
 
 
 class TestMd7:

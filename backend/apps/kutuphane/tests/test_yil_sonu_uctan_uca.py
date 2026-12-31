@@ -211,7 +211,7 @@ def test_yil_sonu_akisi_uctan_uca(bugun: list[date]) -> None:
     tutanak = _metin(_pdf(client.get(f"{KOK}loss-damage-cases/{dosya_id}/pdf/")))
     assert "KAYIP/HASAR TUTANAĞI" in tutanak and "185,50 TL" in tutanak
     assert "Deneme Mezunüç" in tutanak  # sorumlunun adı şifreli alandan çözülür
-    # "Bedel belirlendi" kişinin açık işini bitirmez (Md. 19: bedel kişiden alınır).
+    # "Bedel belirlendi" kişinin açık işini bitirmez (Yön. Md. 19: bedel kişiden alınır).
     assert client.get(f"{KOK}clearance/", {"group": "graduating"}).json()["count"] == 1
     teslim_alindi = client.post(
         f"{KOK}loss-damage-cases/{dosya_id}/resolve/",

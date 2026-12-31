@@ -1,7 +1,7 @@
 """Ayın Kitapları afişi (E12) — eser bazlı, eşikli, SAYISIZ (F10; tasarım §10, §5.3).
 
 Dayanak (kod yorumunda; afişe yazılmaz — afiş bir duyurudur, yazışma değildir):
-Yönetmelik Md. 15/1-ğ "çok okunan ve okunmasında fayda görülen kitaplar listesini
+Yön. Md. 15/1-ğ "çok okunan ve okunmasında fayda görülen kitaplar listesini
 belirli aralıklarla ilan"; Uygulama Kılavuzu 6.2 "o ay en çok okunan kitapların
 tanıtıldığı 'Ayın Kitapları' panosu düzenlenebilir".
 

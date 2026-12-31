@@ -1,6 +1,6 @@
-"""Bağış ön kaydı ve komisyon kararından sonra toplu kataloglama (SU-23, Md. 10/3).
+"""Bağış ön kaydı ve komisyon kararından sonra toplu kataloglama (SU-23, Yön. Md. 10/3).
 
-Okula gelen bağış kataloğa HEMEN girmez. Md. 10/3 bağışın Seçim ve Ayıklama
+Okula gelen bağış kataloğa HEMEN girmez. Yön. Md. 10/3 bağışın Seçim ve Ayıklama
 Komisyonu değerlendirmesinden geçmesini ister; kitapları önceden kayda almak iki
 yanlış doğurur: komisyon reddederse kayıttan düşme işlemi gerekir, kabul ederse
 edinim tarihi kararın tarihiyle tutmaz. Bu yüzden gelen kitaplar önce ön kayda
@@ -17,7 +17,7 @@ katalog"):
 - **Edinim tarihi kabul tarihidir.** TMY 10/1-a Varlık İşlem Fişini "ilgili
   mevzuatı çerçevesinde kabul edilerek teslim alınan" taşınırın girişine bağlar
   ve fişin "dayanağını oluşturan belgenin tarihinden önceki bir tarihi"
-  taşıyamayacağını söyler. Bağış komisyonca değerlendirilir (Md. 10/3) ve uygun
+  taşıyamayacağını söyler. Bağış komisyonca değerlendirilir (Yön. Md. 10/3) ve uygun
   bulunan kitap kütüphaneye kazandırılır (Uygulama Kılavuzu 2.3.3): edinim
   tarihi verilmezse karar tarihi ile geliş tarihinin geç olanıdır; verilen tarih
   bunlardan önce ve bugünden sonra olamaz. (F2'de varsayılan geliş tarihiydi —
@@ -161,8 +161,8 @@ def cancel_intake(intake: DonationIntake, *, reason: str = "") -> DonationIntake
 
 ACQUISITION_BEFORE_DECISION_MESSAGE = (
     "Edinim tarihi komisyon kararının tarihinden önce olamaz: bağış komisyonca değerlendirilir "
-    "(Md. 10/3), uygun bulunan kitap kütüphaneye kazandırılır (Uygulama Kılavuzu 2.3.3) ve "
-    "giriş kaydı dayanağından önceki tarihi taşıyamaz (TMY 10/1-a)."
+    "(Okul Kütüphaneleri Yönetmeliği Md. 10/3), uygun bulunan kitap kütüphaneye kazandırılır "
+    "(Uygulama Kılavuzu 2.3.3) ve giriş kaydı dayanağından önceki tarihi taşıyamaz (TMY 10/1-a)."
 )
 ACQUISITION_BEFORE_RECEIVED_MESSAGE = "Edinim tarihi bağışın geliş tarihinden önce olamaz."
 ACQUISITION_IN_FUTURE_MESSAGE = "Edinim tarihi bugünden sonra olamaz."

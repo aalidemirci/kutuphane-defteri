@@ -1,6 +1,6 @@
 """F10 Raporlar ekranı — ön yüz sabitleri, kılavuz ve sözlük backend'le ve mevzuatla birebir.
 
-Ön yüzde elle kopyalanmış adlar ve alıntılar (Md. 7/1 bilgi kartı, Kılavuz 7 önerisi, belge
+Ön yüzde elle kopyalanmış adlar ve alıntılar (Yön. Md. 7/1 bilgi kartı, Kılavuz 7 önerisi, belge
 adları, iç çıktının sıra sınırları) backend sabitlerinden ayrışmamalıdır; kılavuzdaki
 alıntılar depodaki mevzuat metninde birebir geçmelidir (CLAUDE.md §2-13). Test ön yüz
 kaynağını METİN olarak okur (host'ta Node yoktur).
@@ -86,7 +86,7 @@ def test_kilavuzdaki_rapor_alintilari_birebir() -> None:
     kilavuz = _tek_satir(_oku(_KILAVUZ))
     assert f"“{selectors_istatistik.MD7_1_METNI}”" in kilavuz
     assert f"“{okuma_odulu_belgesi.KILAVUZ_7_ONERISI}”" in kilavuz
-    # Md. 15/1-ğ kısmi alıntı ("…" ile başlar): parça metinde birebir geçer.
+    # Yön. Md. 15/1-ğ kısmi alıntı ("…" ile başlar): parça metinde birebir geçer.
     eslesme = re.search(r"“…(okul kütüphanesinde çok okunan[^”]+)”", kilavuz)
     assert eslesme is not None
     assert eslesme.group(1) in _tek_satir(_oku(_YONETMELIK))

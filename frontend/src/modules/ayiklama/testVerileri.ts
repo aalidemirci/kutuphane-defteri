@@ -73,7 +73,7 @@ export function kurallar(): AyiklamaKurallari {
         value: "10_1_A",
         label: "Türk millî eğitiminin genel amaçları ve temel ilkelerine uygun değil",
       },
-      { value: "10_4", label: "Kütüphanede bulundurulamaz (Md. 10/4)" },
+      { value: "10_4", label: "Kütüphanede bulundurulamaz (Kütüphane Yön. Md. 10/4)" },
     ],
   };
 }

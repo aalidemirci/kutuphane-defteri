@@ -4,8 +4,8 @@ bağlam apps/kutuphane/dolasim_belgeleri.py::privacy_notice_context'ten gelir.
 
 6698 sayılı Kanun md. 10/1'in ve Aydınlatma Tebliği md. 4'ün asgari unsurları
 sırasıyla: (a) veri sorumlusu, (b) amaçlar, (c) kimlere ve hangi amaçla
-aktarılabileceği, (ç) toplama yöntemi ve hukuki sebep, (d) md. 11 hakları.
-Tebliğ md. 5: sade dil, belirli amaç, yöntemin otomatik olup olmadığı,
+aktarılabileceği, (ç) toplama yöntemi ve hukuki sebep, (d) KVKK md. 11 hakları.
+Aydınlatma Tebliği md. 5: sade dil, belirli amaç, yöntemin otomatik olup olmadığı,
 yanıltıcı bilgi yok. Tasarım §3'ün ek maddeleri: masadaki öğrenci görevliler
 dahil kimlerin gördüğü, Bakanlık sistemine geçişte taşınabilirlik, saklama.
 
@@ -13,7 +13,7 @@ SAKLAMA §6.4 KAPSAMINI AYNEN YAZAR (F11; TB16 kapandı): tablonun her satırı 
 madde; süreler Kütüphane Politikası'ndan (`saklama` bağlamı —
 apps/kutuphane/services/saklama.py kuralları), silme ve bağ koparma yönetici
 onayıyla, altı ayı aşan beklemede uyarı; bedel adımındaki dosya silinmez, yılda bir
-hatırlatılır. F11 düzeltme turu (Tebliğ md. 5/1-j — yanıltıcı bilgi yok): açık
+hatırlatılır. F11 düzeltme turu (Aydınlatma Tebliği md. 5/1-j — yanıltıcı bilgi yok): açık
 yükümlülükte üyelik ve bağlar kalır; süresi dolmamış başka kaydı olan kişi bekler;
 A3 kapanmış (iade edilen ya da kayba dönüşen) her ödünce uygulanır; teslim listesi
 birlikte koparılır; bağı koparılan kayıt "kişisel veri içermeyen" DENMEZ — belge no
@@ -25,22 +25,22 @@ silme işlemi 14 günden eskisini siler, yenisini kütüphane yöneticisi siler
 KVKK 4/2-d ve 7/1 alıntıları docs/mevzuat/6698-kvkk.md ile BİREBİRDİR (test).
 
 ŞİFRELEME CÜMLESİ TB1'İ SÖYLER: adlar, okul no, kart no ve gerekçe metinleri
-şifreli; sınıf/şube, üye türü, eser ve ödünç tarihleri düzdür (Tebliğ md. 5:
+şifreli; sınıf/şube, üye türü, eser ve ödünç tarihleri düzdür (Aydınlatma Tebliği md. 5:
 yanıltıcı bilgi yok). Görevlinin gördüğü: ad + kalan hak; bir kitabın kartı
 okutulan üyede olduğu masa iletisinden anlaşılır ("Bu kitap zaten bu üyede").
 
 OKUMA ÖDÜLÜ İÇ ÇIKTISI (E20; 29.09.2026 kullanıcı kararı — tasarım §14.1 F12 ekleri
-İA-3): programda ödünç kaydından ADLI sıralamanın çıktığı tek yer. Tebliğ md. 5/1-b
-(amaç ayrıca aydınlatılır) ve 5/1-g (belirli amaç) gereği üç yerde yazılır: amaç
+İA-3): programda ödünç kaydından ADLI sıralamanın çıktığı tek yer. Aydınlatma Tebliği
+md. 5/1-b (amaç ayrıca aydınlatılır) ve 5/1-g (belirli amaç) gereği üç yerde yazılır: amaç
 (Uygulama Kılavuzu 7'deki ÖNERİ; bağlayıcı değil, karar okulun; ölçüt dönemde ödünç
 alınıp iade edilmiş FARKLI eser; sayı, okul no ve kitap adı basılmaz —
-selectors_okuma_odulu), hukuki sebep (aynı 5/2-ç; Yönetmelik md. 8/1-c "Okuma
+selectors_okuma_odulu), hukuki sebep (aynı 5/2-ç; Yön. md. 8/1-c "Okuma
 kültürünü oluşturmaya yönelik etkinlikler düzenler." — docs/mevzuat'tan test sınar)
 ve kimler görür (yalnız yönetici kipi, "İç kullanım"; ağa, panoya, yıl sonu raporuna
 ve velilerle paylaşılan çıktılara girmez — CLAUDE.md §2-5). Kılavuz cümlesi burada
 ALINTILANMAZ ("okuyan" kalıbı programın kendi metninde yoktur — sözlük §1).
 
-Kanun alıntıları (“…” içindekiler ve md. 11 bentleri) docs/mevzuat/6698-kvkk.md
+Kanun alıntıları (“…” içindekiler ve KVKK md. 11 bentleri) docs/mevzuat/6698-kvkk.md
 metniyle BİREBİRDİR — test_dolasim_belgeleri.py sınar. Konum dili: program
 Bakanlık otomasyon sisteminin yerine geçmez, "yerel araç"tır (CLAUDE.md §2-13).
 text-transform YOK. Sayfa bütçesi: en uzun okul adı ve başvuru adresiyle en çok
@@ -107,7 +107,7 @@ sütunu %27'dir; §8 okul adını yinelemez (veri sorumlusu §1'dedir).{% endcom
 
   <div class="section">
     <div class="section-title">4. HUKUKİ SEBEP VE TOPLAMA YÖNTEMİ</div>
-    <p class="para">Kişisel verileriniz 6698 sayılı Kanun md. 5/2-ç'deki <span class="alinti">“{{ kvkk_5_2_c }}”</span> şartına dayanılarak işlenir. Yükümlülük Okul Kütüphaneleri Yönetmeliği'nden doğar: ödünç verme işlemlerinin yönetilmesi ve iadenin takibi (md. 8/1-f), ödünç verme servisi ve üyelik (md. 16 ve 17), ödünç alma süresi, iadesi yapılmayan kitapların takibi ve okuldan ayrılışta iadenin sağlanması (md. 18), kullanıcı kartı (md. 20) ve ödünç verme işlemi (md. 23); okuma ödülü iç çıktısında okuma kültürünü oluşturmaya yönelik etkinlikler (md. 8/1-c). Yönetmelik bu işlerin Bakanlık otomasyon sistemi üzerinden yürütülmesini öngörür; Kütüphane Defteri o sistemin yerine geçmez, okulun bu işleri yürüttüğü yerel araçtır.</p>
+    <p class="para">Kişisel verileriniz 6698 sayılı Kanun md. 5/2-ç'deki <span class="alinti">“{{ kvkk_5_2_c }}”</span> şartına dayanılarak işlenir. Yükümlülük Okul Kütüphaneleri Yönetmeliği'nden doğar: ödünç verme işlemlerinin yönetilmesi ve iadenin takibi (Yönetmelik md. 8/1-f), ödünç verme servisi ve üyelik (Yönetmelik md. 16 ve 17), ödünç alma süresi, iadesi yapılmayan kitapların takibi ve okuldan ayrılışta iadenin sağlanması (Yönetmelik md. 18), kullanıcı kartı (Yönetmelik md. 20) ve ödünç verme işlemi (Yönetmelik md. 23); okuma ödülü iç çıktısında okuma kültürünü oluşturmaya yönelik etkinlikler (Yönetmelik md. 8/1-c). Yönetmelik bu işlerin Bakanlık otomasyon sistemi üzerinden yürütülmesini öngörür; Kütüphane Defteri o sistemin yerine geçmez, okulun bu işleri yürüttüğü yerel araçtır.</p>
     <p class="para">Öğrenci ve personel bilgileri e-Okul'dan alınan listelerin programa aktarılmasıyla ya da kütüphane yöneticisinin elle girmesiyle; ödünç ve iade bilgileri kütüphane masasında üye kartının ve kitabın kütüphane etiketinin okutulmasıyla, kısmen otomatik yolla elde edilir.</p>
   </div>
 
@@ -126,7 +126,7 @@ sütunu %27'dir; §8 okul adını yinelemez (veri sorumlusu §1'dedir).{% endcom
 
   <div class="section">
     <div class="section-title">6. SAKLAMA</div>
-    <p class="para">Kişisel veriler Kanun md. 4/2-d'deki <span class="alinti">“{{ kvkk_4_2_d }}”</span> ilkesine göre saklanır; süresi dolan kişi ve üyelik kayıtları silinir, ödünç, kayıp/hasar ve teslim kayıtlarının kişiyle bağı koparılır (md. 7/1). Program süresi dolan kayıtları her gün tarar; silme ve bağ koparma kütüphane yöneticisinin onayıyla yapılır, onay altı aydan uzun beklerse program uyarır. Süreler:</p>
+    <p class="para">Kişisel veriler 6698 sayılı Kanun md. 4/2-d'deki <span class="alinti">“{{ kvkk_4_2_d }}”</span> ilkesine göre saklanır; süresi dolan kişi ve üyelik kayıtları silinir, ödünç, kayıp/hasar ve teslim kayıtlarının kişiyle bağı koparılır (6698 sayılı Kanun md. 7/1). Program süresi dolan kayıtları her gün tarar; silme ve bağ koparma kütüphane yöneticisinin onayıyla yapılır, onay altı aydan uzun beklerse program uyarır. Süreler:</p>
     <ul class="kisa">
       <li>Okuldan ayrılan kişinin kaydı (üye olsun ya da olmasın): ayrılıştan {{ saklama.left_person_years }} yıl sonra silinir. İade edilmemiş kaynağı, geri alınmamış teslimi ya da kapanmamış kayıp/hasar dosyası olan kişinin kaydı iş kapanana dek silinmez; süresi dolmamış başka bir kaydı varsa o süre dolana dek beklenir.</li>
       <li>Sona eren üyelik (okuldan ayrılma, üyenin isteği ya da yanlış kayıt): sona ermesinden {{ saklama.after_termination_years }} yıl sonra üyelik kaydı silinir; ödünç ve kayıp/hasar kayıtlarının kişiyle bağı koparılır, gerekçe ve açıklamalar temizlenir. Açık ödüncü ya da kapanmamış kayıp/hasar dosyası olan üyelik ve o kayıtların kişiyle bağı iş kapanana dek kalır.</li>
@@ -150,7 +150,7 @@ sütunu %27'dir; §8 okul adını yinelemez (veri sorumlusu §1'dedir).{% endcom
 
   <div class="section">
     <div class="section-title">8. BAŞVURU</div>
-    <p class="para">Kanun md. 13/1: <span class="alinti">“{{ kvkk_13_1 }}”</span> Başvurunuzu yazılı olarak okul müdürlüğüne iletebilirsiniz. Md. 13/2: <span class="alinti">“{{ kvkk_13_2 }}”</span></p>
+    <p class="para">6698 sayılı Kanun md. 13/1: <span class="alinti">“{{ kvkk_13_1 }}”</span> Başvurunuzu yazılı olarak okul müdürlüğüne iletebilirsiniz. 6698 sayılı Kanun md. 13/2: <span class="alinti">“{{ kvkk_13_2 }}”</span></p>
     <table class="info">
       <tr><td class="label">Başvuru adresi</td><td>{% if basvuru_adresi %}{{ basvuru_adresi }}{% else %}……………………………………………………………………{% endif %}</td></tr>
       <tr><td class="label">E-posta ya da telefon</td><td>{% if iletisim %}{{ iletisim }}{% else %}……………………………………{% endif %}</td></tr>

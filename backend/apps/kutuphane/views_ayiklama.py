@@ -340,7 +340,7 @@ class WeedingBatchCancelView(YoneticiKipiGorunumu):
 
 
 # ---------------------------------------------------------------------------
-# Nadir eserler (Md. 12/2)
+# Nadir eserler (Yön. Md. 12/2)
 # ---------------------------------------------------------------------------
 def _liste(pk: int) -> RareWorksSubmission:
     liste = selectors_ayiklama.get_rare_works_submission(pk)

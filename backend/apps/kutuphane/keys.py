@@ -190,7 +190,7 @@ def author_surname(authors: object) -> str:
 def author_sort_name(authors: object) -> str:
     """Yazar sıralamasının kaynağı: 'Sabahattin Ali' → 'Ali Sabahattin'.
 
-    Katalogda yazar ekseni SOYADA göre sıralanır (Md. 11/1 yazar adı ekseni);
+    Katalogda yazar ekseni SOYADA göre sıralanır (Yön. Md. 11/1 yazar adı ekseni);
     soyad sezgisi `author_surname` ile AYNI tek kaynaktan gelir, yani yer
     numarasıyla sıralama aynı soyadı görür. Kurum yazarı adıyla sıralanır
     ('Türk Dil Kurumu' T harfindedir).

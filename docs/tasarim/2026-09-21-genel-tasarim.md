@@ -64,7 +64,7 @@ Kapı zinciri `scripts/gates.sh` KS'den gelir ve **F0'dan itibaren** CI'da koşa
 | U8 | Ad | **Kütüphane Defteri** | Kısa ad `kutuphane-defteri`, önek **KD**. TMY'deki resmî defter çıktısı "Taşınır Kütüphane Defteri dökümü" diye adlandırılır |
 | U9 | Masadan dosya erişimi riski | **Şifrele + ayrı masa hesabı** | Okul no ve kart no da şifrelenir, eşleştirme HMAC kör indeksle yapılır (T14; KS'den bilinçli sapma). Kurulum belgesi yönetici yetkisi olmayan bir **kütüphane masası Windows hesabı** ve BitLocker önerir (§4.3, §4.5) |
 | U10 | Ağ kataloğu izni | **Okul BTR'sinin bilgisi yeterli** | Program, BTR ve müdür imzalı bir "Ağ Hizmeti Bilgi Notu" üretir, not okulda saklanır. Yönerge metni ve ilçe yolu kullanıcıya sunuldu; bu seçim bilinçli bir karardır (§3, §16) |
-| U11 | Sınıf kitaplığı / öğretmene toplu teslim | **v1'e alınır** | "Teslim" ödünç değildir, Md. 18 sayı sınırı uygulanmaz. Teslim listesi basılır, geri alma toplu okutmayla yapılır. Sayımdaki yeri TMY 32/5'e **kıyasen** belirlenir, sayım kurulu seçer (§9-11) |
+| U11 | Sınıf kitaplığı / öğretmene toplu teslim | **v1'e alınır** | "Teslim" ödünç değildir, Yön. Md. 18 sayı sınırı uygulanmaz. Teslim listesi basılır, geri alma toplu okutmayla yapılır. Sayımdaki yeri TMY 32/5'e **kıyasen** belirlenir, sayım kurulu seçer (§9-11) |
 | U12 | Kartını unutan öğrenci | **Kartsız ödünç yalnız yönetici kipinde** | Görevli kipinde kart şarttır. Yönetici kipinde okul no ile ve gerekçeli ödünç verilebilir. "Kartı yenile" akışı eski numarayı iptal eder (§4.4) |
 | U13 *(23.09.2026)* | ISBN ile künye getirme | **İki kaynak + iki yol, varsayılan KAPALI, F3 ile** | Kaynak sırası: önce Kültür ve Turizm Bakanlığı halk kütüphaneleri kataloğu, bulunamazsa Open Library. Çalışma yeri: hem program içinde (ayarla açılır) hem de internetsiz masa için "ISBN listesini dışa aktar → internetli cihazda doldur → geri aktar" dosya yolu. Zamanlama: F3 (§8.5, §14.1) |
 
@@ -78,7 +78,7 @@ Kapı zinciri `scripts/gates.sh` KS'den gelir ve **F0'dan itibaren** CI'da koşa
 | T4 | Ağ kataloğu **sunucu tarafında HTML** üretir, JavaScript yoktur | Eski tahta tarayıcılarında çalışır, CSP sıkı tutulabilir |
 | T5 | **HTTP**, doğrudan IP, adres ve yer imi kullanılır. TLS ve mDNS yoktur | Kişisel veri yok. OYS'nin sertifika dağıtım yükü (R8 §2d). mDNS VLAN'lar arasında çalışmaz (R8 §2c) |
 | T6 | **Katalog alanları asla şifrelenmez.** Kişi verisi taşıyan alanlar §6.3 listesine göre şifrelenir | Şifreli alanda DB araması yapılamaz. Katalog, program kilitliyken de çalışmalıdır |
-| T7 | Türkçe arama için `search_key`, sıralama için `sort_key`, `author_sort_key` ve `subject_sort_key` alanları eklenir. Hepsi TR katlamalıdır | SQLite'ın LIKE'ı ve BINARY sıralaması Türkçe harflerde çalışmaz. Md. 8/1-a ve 11/1 yazar, eser adı ve konuya göre alfabetik katalog ister |
+| T7 | Türkçe arama için `search_key`, sıralama için `sort_key`, `author_sort_key` ve `subject_sort_key` alanları eklenir. Hepsi TR katlamalıdır | SQLite'ın LIKE'ı ve BINARY sıralaması Türkçe harflerde çalışmaz. Yön. Md. 8/1-a ve 11/1 yazar, eser adı ve konuya göre alfabetik katalog ister |
 | T8 | Barkod **salt rakamdır**, Code128-C ile basılır. Üreteç bağımlılıksızdır: `shared/barcode128.py`, bilinen test vektörleriyle | TR-Q klavyede okuyucunun "-" karakteri "*" olur (R3 §2). Harfli kodlarda ı/i karışması da beklenir. Rakam bu sorunları ortadan kaldırır |
 | T9 | Celery yoktur. Periyodik işler **"gün değişimi kapısından"** geçer: açılışta ve süreç içinde saatte bir, son çalışma tarihi bugünden eskiyse günlük yedek, rotasyon, saklama taraması ve IP denetimi koşar | Program tepside günlerce açık kalabilir. KS'nin "her gün yeniden açılır" varsayımı geçersizdir (SU-17, EK-17) |
 | T10 | SMS, veli bildirimi ve bildirim modülü yoktur. Yerine **tek kişilik iade hatırlatma pusulası** gelir | Veli verisi toplanmaz |
@@ -118,10 +118,10 @@ katlamalıdır. Kaynak kodu, basılı evrak şablonlarını ve ön yüz metinler
 
 Okul Kütüphaneleri Yönetmeliği (RG 23.11.2024/32731) iki ayrı şeyi "Bakanlıkça
 belirlenen" diye niteler:
-- **Md. 9/2:** otomasyon sistemini;
-- **Md. 8/1-a ve 11/1:** kataloglama ve sınıflama sistemini.
+- **Yön. Md. 9/2:** otomasyon sistemini;
+- **Yön. Md. 8/1-a ve 11/1:** kataloglama ve sınıflama sistemini.
 
-Md. 11/2, 16/2, 16/3, 17, 18 ve 20-23 ise yalnız "(kütüphane) otomasyon sistemi" der
+Yön. Md. 11/2, 16/2, 16/3, 17, 18 ve 20-23 ise yalnız "(kütüphane) otomasyon sistemi" der
 (KM-6, EK-14).
 
 **Bakanlık sistemi.** İkincil basına göre MEB, 14.09.2026 öncesinde "Okul
@@ -140,7 +140,7 @@ Bu yüzden:
 
 1. **Konum dili.** Program kendini "okulun kütüphane işlerini yürüttüğü yerel araç"
    diye tanıtır. Bu kural arayüzü, kılavuzu, siteyi **ve evrakı** kapsar. Kartta (E2)
-   ya da ilişik belgesinde (E5) madde atfı basılacaksa şu kalıp kullanılır: "… Md.
+   ya da ilişik belgesinde (E5) madde atfı basılacaksa şu kalıp kullanılır: "… Yön. Md.
    20'de öngörülen kullanıcı kartının okulca düzenlenen yerel karşılığıdır; Bakanlık
    otomasyon sistemindeki kaydın yerine geçmez." (KM-7)
 2. **Dışa aktarım.** Birinci sınıf bir özelliktir. Şema tek ve sürümlüdür (§8.4).
@@ -192,12 +192,12 @@ Kütüphane Defteri dökümüne girmez (§8.4).
 
 ### KVKK
 
-**Dayanak.** 5/2-ç (hukuki yükümlülük). Yükümlülüğü kuran hükümler: Yönetmelik Md.
+**Dayanak.** 5/2-ç (hukuki yükümlülük). Yükümlülüğü kuran hükümler: Yön. Md.
 8/1-f, 16/2, 16/3, 18 ve 23 (ödünç kaydı, iade takibi, ayrılışta iadenin sağlanması).
 Program, Bakanlık sistemine erişilene dek bu yükümlülüğün yerine getirildiği yerel
 araçtır (KM-8).
 
-**Profil yasağı.** Nedeni şudur: ödünç verisi md. 6'ya kayabilir, 6/3'te ise genel bir
+**Profil yasağı.** Nedeni şudur: ödünç verisi KVKK md. 6'ya kayabilir, 6/3'te ise genel bir
 hukuki yükümlülük bendi yoktur. Bu yüzden şu kurallar CLAUDE.md'ye ve testlere girer
 (KM-14):
 - üye bazında konu ya da sınıf dağılımı üretilmez;
@@ -208,7 +208,7 @@ hukuki yükümlülük bendi yoktur. Bu yüzden şu kurallar CLAUDE.md'ye ve test
 - Kılavuz 7'deki ödül için iç çıktı yalnız yönetici kipinde, "iç kullanım" ibaresiyle
   basılır.
 
-**Aydınlatma metni (E13).** md. 10/1'in asgari unsurlarını taşır:
+**Aydınlatma metni (E13).** KVKK md. 10/1'in asgari unsurlarını taşır:
 - veri sorumlusu: Millî Eğitim Bakanlığı — okul müdürlüğü;
 - amaçlar;
 - hukuki sebep: 5/2-ç ve yukarıdaki maddeler;
@@ -216,12 +216,12 @@ hukuki yükümlülük bendi yoktur. Bu yüzden şu kurallar CLAUDE.md'ye ve test
 - kimlerin gördüğü, **masadaki öğrenci görevliler dahil**;
 - Bakanlık sistemine geçişte taşınabilirlik;
 - saklama süreleri (§6.4);
-- md. 11 hakları ve başvuru yolu.
+- KVKK md. 11 hakları ve başvuru yolu.
 
 Metin **e-Okul aktarımından önce** duyurulur (KM-13).
 
 **ISBN künye getirme (U13, §8.5) bu metne satır EKLEMEZ:** dışarı yalnız esere ait
-ISBN çıkar, gerçek kişiye ilişkin bir bilgi çıkmaz (md. 3/1-d), bu yüzden md. 10
+ISBN çıkar, gerçek kişiye ilişkin bir bilgi çıkmaz (KVKK md. 3/1-d), bu yüzden KVKK md. 10
 yükümlülüğü doğmaz. Özelliği anlatan satırlar E3 BTR bilgi notuna (§5.9), Hakkında
 sayfasına ve `docs/kurulum.md`'ye girer.
 
@@ -245,9 +245,9 @@ Her atıf bu metinlerden doğrulanır (KS kuralı) (KM-22).
 
 ### Okul türü
 
-- Md. 19'daki kayıp bedeli yalnız ortaöğretimde uygulanır. `SchoolConfig.kademe` ile
+- Yön. Md. 19'daki kayıp bedeli yalnız ortaöğretimde uygulanır. `SchoolConfig.kademe` ile
   açılır.
-- İlkokulda sınıf kitaplığı zorunludur (Md. 4/1-i, 5/1). U11 teslim akışı bunu
+- İlkokulda sınıf kitaplığı zorunludur (Yön. Md. 4/1-i, 5/1). U11 teslim akışı bunu
   karşılar.
 
 ---
@@ -370,7 +370,7 @@ koşullu "Güvenlik dosyasını sıfırla ve kuruluma dön" yolu vardır (§14.1
 ### 4.4 İki kip: görevli ve yönetici (U5)
 
 **Terim.** "Kütüphane yöneticisi" kütüphaneci ya da kütüphaneden sorumlu öğretmen
-demektir. Çoğu okulda kütüphaneci atanmaz (Md. 7/1).
+demektir. Çoğu okulda kütüphaneci atanmaz (Yön. Md. 7/1).
 
 **Durumlar.** `KİLİTLİ` → (parola ya da kurtarma anahtarı) → `YÖNETİCİ` ⇄ `GÖREVLİ`.
 Ayrıca `GÜVENLİK_DOSYASI_KAYIP` ve `YENİDEN_BAŞLAT_GEREK` durumları vardır.
@@ -421,13 +421,13 @@ Ayrıca `GÜVENLİK_DOSYASI_KAYIP` ve `YENİDEN_BAŞLAT_GEREK` durumları vardı
 **İstisnalar.**
 - Gerekçeli istisna yalnız **politika kuralı** olan gecikme engeline
   (`block_loan_if_overdue`) tanınır ve yalnız yönetici kipinde yapılır.
-- Md. 18 sayı sınırı ile Md. 16/1'de sayılan kaynaklar **hiçbir kipte** istisna almaz.
+- Yön. Md. 18 sayı sınırı ile Yön. Md. 16/1'de sayılan kaynaklar **hiçbir kipte** istisna almaz.
   Bunu validator ve test sağlar.
 
 **Kartsız ödünç (U12).**
 - Yalnız yönetici kipinde yapılır: okul no ile üye bulunur, kapalı listeden bir
   gerekçe seçilir.
-- Ödünç kaydına "kartsız" işareti düşer. Md. 23/1-a'dan sapma olarak kayda geçer.
+- Ödünç kaydına "kartsız" işareti düşer. Yön. Md. 23/1-a'dan sapma olarak kayda geçer.
 
 **Kartı yenile.** Yalnız yönetici kipindedir.
 - Yeni kart no verilir, eski no `CardRevocation` tablosuna yazılır.
@@ -461,7 +461,7 @@ anahtar, ESKİ bir güvenlik başlığıyla (devirden önceki yedek, `guvenlik-a
 `pre-parola-*`) DEK'i verir; yedek anahtar çifti DEK'ten türediği için devirden SONRA
 alınan yedekler de açılır, arşiv `guvenlik.json` yerine konursa güncel veritabanı da.
 "Eski parola kilidi artık açmaz" hiçbir metinde yazılmaz; görev devri, görevi
-devredenin bu bilgisayara (masa hesabının parolası değişir — Yönerge 6/4 "erişim
+devredenin bu bilgisayara (masa hesabının parolası değişir — BSG Yönergesi 6/4 "erişim
 hakları kaldırılır") ve yedeklere erişimi kesildiğinde anlam taşır (TB17, TB23).
 
 *F11 eki (27.09.2026, bakım kolu):* ilk iki adım TEK sunucu çağrısıdır
@@ -558,7 +558,7 @@ kipinde 403); arayüz Ayarlar → Güvenlik → **Görev Devri** kartıdır.
 | Nüsha özeti: "3 nüsha · 2 rafta · 1 ödünçte" | Kayıp/hasar kayıtları, bedeller |
 | Durumlar: Rafta / Ödünçte / **Ödünç verilmez — kütüphanede okunur** / Geçici olarak kullanım dışı / **Sınıf kitaplığında** (U11) | Bağışçı, fiyat, TKYS kodu, eski kayıt no |
 | Vitrin: **yeni gelenler** (`Copy.created_at`) · **çok okunanlar** (eşikli, sayı gösterilmez, yalnız sıra — §5.3) | Komisyon ve sayım kurulu adları |
-| Alfabetik dizinler: yazar, eser adı, konu (Md. 11/1) | Yedek, dışa aktarım, yönetim ekranları, PDF üretimi |
+| Alfabetik dizinler: yazar, eser adı, konu (Yön. Md. 11/1) | Yedek, dışa aktarım, yönetim ekranları, PDF üretimi |
 | Okul adı, kütüphane saatleri (`kd_katalog_okul` görünümü) | — |
 
 **"Ödünç verilmez"** tek bir türetimdir: `is_reference OR is_out_of_print OR
@@ -691,7 +691,7 @@ bağlantısı göremez (UY-10).
 - `/ara?q=&tur=&konu=&sayfa=`
 - `/eser/<id>`
 - `/yazarlar/<harf>` ve `/eserler/<harf>`: A-Z dizin, sayfalı. **Klavyesiz
-  gezinme** ve Md. 11/1'deki alfabetik düzen bu sayfalarla sağlanır (SU-15).
+  gezinme** ve Yön. Md. 11/1'deki alfabetik düzen bu sayfalarla sağlanır (SU-15).
 - `/konular`: DOS ana sınıfları.
 - `/hakkinda`: saatler; ağ kataloğunun ne gösterip ne göstermediği.
 
@@ -932,12 +932,12 @@ kuralıyla her zaman kapalıdır; `Student` ve `Personnel` **ayrılış havuzu**
 
 | Model | Değişiklik |
 |---|---|
-| `LibraryPolicy` | **Ödünç süresi 15 gün ve sabittir**, ayar alanı yoktur (Md. 18: "on beş gündür", KM-17). OYS'nin 1-15 aralığı ve dönem sonu tavanı **alınmaz** · sayı sınırları: öğrenci 1-3, öğretmen 1-5, `max_loans_staff` 1-5 (varsayılan 3) · `staff_loans_enabled` açılırken **müdürlük kararının tarihi ve sayısı** zorunludur. Diğer personele ödünç Yönetmelikte ayrıca düzenlenmemiştir. 13/1 diğer personeli yalnız kullanıcı hizmetlerinden yararlananlar arasında sayar. Karar şartı ve sayı sınırı **programın ihtiyat kuralıdır** (AT-4) · `son_odunc_tarihi` (yıl sonu, §8.3) · `idle_minutes` (3) · `admin_max_minutes` (30) · `popular_min_members` (5) · saklama süreleri (§6.4) |
+| `LibraryPolicy` | **Ödünç süresi 15 gün ve sabittir**, ayar alanı yoktur (Yön. Md. 18: "on beş gündür", KM-17). OYS'nin 1-15 aralığı ve dönem sonu tavanı **alınmaz** · sayı sınırları: öğrenci 1-3, öğretmen 1-5, `max_loans_staff` 1-5 (varsayılan 3) · `staff_loans_enabled` açılırken **müdürlük kararının tarihi ve sayısı** zorunludur. Diğer personele ödünç Yönetmelikte ayrıca düzenlenmemiştir. 13/1 diğer personeli yalnız kullanıcı hizmetlerinden yararlananlar arasında sayar. Karar şartı ve sayı sınırı **programın ihtiyat kuralıdır** (AT-4) · `son_odunc_tarihi` (yıl sonu, §8.3) · `idle_minutes` (3) · `admin_max_minutes` (30) · `popular_min_members` (5) · saklama süreleri (§6.4) |
 | `CommissionDecision` | Başkan ve katılımcılar **şifreli** · `DONATION_REVIEW` / `WEEDING` tür denetimi |
 | `Acquisition` | `source_note` (bağışçı) **şifreli** · + **bağış ön kaydı** `DonationIntake`: nüsha açılmadan liste tutulur; karar girilince seçili kalemler tek işlemle kataloglanır, reddedilenler işaretlenir (SU-23) |
-| `Work` | + `search_key`, `sort_key`, `author_sort_key`, `subject_sort_key` (T7) · + `isbn13` (normalize, ISBN-10 → 13, sağlama uyarısı) · + `section` → kontrollü **`Section`** listesi (ad, DOS aralığı, kısa tarif; Md. 4/1-a, 6/1) |
+| `Work` | + `search_key`, `sort_key`, `author_sort_key`, `subject_sort_key` (T7) · + `isbn13` (normalize, ISBN-10 → 13, sağlama uyarısı) · + `section` → kontrollü **`Section`** listesi (ad, DOS aralığı, kısa tarif; Yön. Md. 4/1-a, 6/1) |
 | `Copy` | **Tanımlayıcı tablosu** (SU-11, UY-22): `barcode` = 10 haneli kayıt no; `accession_no` aynı sayının tamsayı hâli, tek sayaçtan · `external_asset_ref` = TKYS sicil/kodu — **hiçbir akışta zorunlu değildir**, arayüzde geri plandadır ve Excel şablonunda da zorunlu değildir; yardım metni "Okulunuz Taşınır Kayıt ve Yönetim Sistemi'nde (TKYS) nüsha bazında kayıt tutmuyorsa bu alanı boş bırakın" der (S8 cevabı, 23.09.2026: sahada nüsha bazında TKYS kaydı fiilen tutulmuyor) · **`old_register_no`** = kitaptaki eski damga/defter no (isteğe bağlı) · `status` + `IN_REPAIR` giriş/çıkış yolu + **`DELIVERED`** (U11) · + `label_verified_at` · `shelf_location` → `Section` |
-| **Yeni** `Delivery` (U11) | Nüsha · alan (Personnel ya da ClassSection; teslim açıkken PROTECT, kapandıktan sonra saklama sonunda SET_NULL — §6.4) · teslim tarihi · beklenen dönüş · belge no · geri alma tarihi. Ödünç değildir, Md. 18 sayı sınırı uygulanmaz |
+| **Yeni** `Delivery` (U11) | Nüsha · alan (Personnel ya da ClassSection; teslim açıkken PROTECT, kapandıktan sonra saklama sonunda SET_NULL — §6.4) · teslim tarihi · beklenen dönüş · belge no · geri alma tarihi. Ödünç değildir, Yön. Md. 18 sayı sınırı uygulanmaz |
 | `CopyCounter` | Yıl `localdate()` ile alınır (D6) |
 | **Yeni** `IssuedCard` (V2-05) | Verilmiş **bütün** kart numaralarının kör indeksi. Kişisizdir ve kalıcıdır; üyelik katı silinse de kalır. Yeni kart numarası buna karşı çakışma denetiminden geçer. "Asla yeniden kullanılmaz" değişmezini bu tablo sağlar. `CardCounter` kalkar |
 | `CatalogImportRun` | + `source` (excel / ai_json / disa_aktarim) · + `payload_sha256` |
@@ -1165,7 +1165,7 @@ Excel'le başlayabilir (SU-10).
 - Aynı dosyanın ikinci kez uygulanması `payload_sha256` uyarısıyla engellenir. Satır
   başına en çok 50 nüsha açılır. `shelf_location` aktarılır (D5).
 - Tür ya da konu **"ders kitabı"** ise danışma bayrağı varsayılan olarak açık gelir
-  (Md. 14/1-a, 16/1-a). Önizlemede gösterilir (SU-24).
+  (Yön. Md. 14/1-a, 16/1-a). Önizlemede gösterilir (SU-24).
 - Bölüm/raf değerleri kontrollü `Section` listesiyle eşleştirilir. Eşleşmeyen değer
   önizlemede sorulur.
 - Uygulamadan sonra "bu partinin etiketlerini bas" kısayolu çıkar.
@@ -1198,13 +1198,13 @@ karar gelince toplu kataloglanır.
   - liste kişisel veri içermemelidir;
   - listeyi dış hizmete kullanıcı taşır;
   - program hiçbir servise bağlanmaz;
-  - bu adım Yönerge 11/23 ve 11/3-h/ı ile çatışabilir, asıl yol Excel'dir.
+  - bu adım BSG Yönergesi 11/23 ve 11/3-h/ı ile çatışabilir, asıl yol Excel'dir.
 - Komuta **yalnız künye sütunları** girer. Demirbaş no, edinim ve bağışçı bilgisi
   girmez.
 - ESTIMATED kodlar katalogda "tahmini" rozetiyle görünür.
 - *U13 eki (23.09.2026):* künye eksiğini kapatmak için **§8.5'teki ISBN yolu daha
   güvenlidir** ve kılavuzda önce o anlatılır: AI köprüsünde okulun **kitap listesi**
-  dış hizmete çıkar (Yönerge 11/23 ve 11/3-h/ı tartışması buradan doğar), ISBN
+  dış hizmete çıkar (BSG Yönergesi 11/23 ve 11/3-h/ı tartışması buradan doğar), ISBN
   yolunda dışarı yalnız kitabın arka kapağındaki numara çıkar.
 
 ### 8.3 Öğrenci ve personel; yıl akışları
@@ -1263,7 +1263,7 @@ mutabakatla karşılanır.
 - İçe aktarıcının **"dışa aktarım dosyası" kipi** barkodu ve kayıt no'yu korur,
   sayaçları ilerletir. **Gidiş-dönüş testi** bu kipte tanımlanır (EK-10).
 - **Üye özeti = kişisiz sayılar:** türe ve şubeye göre üye sayısı.
-- **Alfabetik katalog dökümü (E17):** yazar, eser adı ve konu eksenlerinde. Md. 11/1'in
+- **Alfabetik katalog dökümü (E17):** yazar, eser adı ve konu eksenlerinde. Yön. Md. 11/1'in
   gereğidir ve denetimde kanıt olur.
 - **Taşınır Kütüphane Defteri dökümü** (TMY 9/1-ç; ciltsiz süreli yayın girmez,
   10/1-a-4 ve 15/4) ve **Yönetim Hesabı Cetveli
@@ -1310,7 +1310,7 @@ F2'de hazırdır (`apps/kutuphane/isbn.py`, `barcode.py::classify_scan`); F3'ün
    (kaynaklar çevirmeni yazardan ayırmıyor), kullanıcıya sorulur.
 6. **Yerel önbellek:** aynı ISBN ikinci kez sorulmaz.
 7. **TLS sistem sertifika deposundan doğrulanır ve sistem proxy'si kullanılır.** MEBNET'te
-   SSL denetimli proxy vardır ve istemcilere MEB kök sertifikası kurulur (Yönerge 11/19,
+   SSL denetimli proxy vardır ve istemcilere MEB kök sertifikası kurulur (BSG Yönergesi 11/19,
    R8 §4); `certifi` ile çalışan bir istemci tam da hedeflenen ağda sessizce patlar.
 8. **Ağ Kataloğu süreci hiçbir dış bağlantı açmaz** (§4.1 değişmezi).
 9. **Fail-open.** Uç ölürse, yavaşsa, engelliyse ya da ağ kapalıysa program aksamaz:
@@ -1340,28 +1340,28 @@ nüsha açardı. Dosyanın sayfa adı da bu yüzden "Katalog" değil "Künye"dir
 keser). Kod: `apps/kutuphane/kunye/offline.py`, uçlar
 `library/metadata/offline-export|offline-preview/`, ekran `CevrimdisiKunyePaneli`.
 Kullanıcıya görünen iki ekranın dili ve onay akışı aynı kalır (sözlük). **Kurum bilgisayarına telefon, mobil modem ya da kişisel erişim noktası
-bağlanarak internet alınamaz** (Yönerge 11/18): bu yol *ayrı cihaz* demektir, aynı
-cihaza ikinci hat değil. Taşımada Yönerge 10/4-10/5'teki taşınabilir bellek kuralları
+bağlanarak internet alınamaz** (BSG Yönergesi 11/18): bu yol *ayrı cihaz* demektir, aynı
+cihaza ikinci hat değil. Taşımada BSG Yönergesi 10/4-10/5'teki taşınabilir bellek kuralları
 geçerlidir.
 
 **Mevzuat durumu** (depodaki metinlerden doğrulandı).
 - Yönerge **11/23** ("Bakanlığa ait … veri" dışarı aktarılmaz) ile **çatışmaz**: ISBN
   sorgusu dışarı veri çıkarmaz, veri getirir. §8.2 AI köprüsünden temel farkı budur.
 - Yönerge **11/3-h** ("resmî işlemler dışındaki interaktif uygulamalara erişmek") ile
-  **çatışmaz**: kataloglama, Yönetmelik md. 8/1-a ile kurulmuş resmî bir iştir.
+  **çatışmaz**: kataloglama, Yön. md. 8/1-a ile kurulmuş resmî bir iştir.
 - Yönerge **5/8** ve **6/7** kişisel veri paylaşımını yasaklar; "dışarı yalnız ISBN
   gider" kuralı testle kilitlendiği sürece devreye girmez. *(Bu yasak **11/8'de
   değildir**; 11/8 kişisel bilişim kaynaklarıyla ilgilidir ve bu belgede demirbaş
   bilgisayar bağlamında kullanılır.)*
-- **KVKK:** dışarı çıkan ISBN esere aittir, gerçek kişiye değil (md. 3/1-d), bu yüzden
-  kişisel veri işlenmez; md. 9 (yurt dışına aktarım) tetiklenmez ve md. 10 aydınlatma
+- **KVKK:** dışarı çıkan ISBN esere aittir, gerçek kişiye değil (KVKK md. 3/1-d), bu yüzden
+  kişisel veri işlenmez; KVKK md. 9 (yurt dışına aktarım) tetiklenmez ve KVKK md. 10 aydınlatma
   yükümlülüğü **doğmaz** — yükümlülük kişisel verinin elde edilmesine bağlıdır.
   **Bu yüzden aydınlatma metnine (E13) satır EKLENMEZ.** Gereken satırlar E3 BTR bilgi
   notuna (§5.9), Hakkında sayfasına ve `docs/kurulum.md`'ye girer.
 - **Operasyonel engel hukuki değildir:** Yönerge **11/12** kategorisi olmayan adrese
   erişim izni verilmediğini söyler ve talebi `yardimmasasi.meb.gov.tr`'ye bağlar; karar
   okulun elinde değildir. Bakanlık ucu ayrıca standart dışı **210 portunda ve düz
-  HTTP'de** çalışır; Yönerge 11/22 önceliği 21/80/443'e verir. İki adresin okul ağından
+  HTTP'de** çalışır; BSG Yönergesi 11/22 önceliği 21/80/443'e verir. İki adresin okul ağından
   erişilebilirliği **doğrulanmamıştır** ve BTR ile sınanır (S15).
 
 **Lisans ve izin durumu — açık kalan risk.** Bakanlık ucunun yayımlanmış bir kullanım
@@ -1381,21 +1381,21 @@ kitap perakendecileri (API yok, kullanım koşulları doğrulanamadı).
 ## 9. Dolaşım kuralları (testlerle sabitlenecek)
 
 1. **Kim ödünç alabilir.**
-   - Üye öğrenci ve öğretmen alabilir (Md. 16/1, 17/1).
+   - Üye öğrenci ve öğretmen alabilir (Yön. Md. 16/1, 17/1).
    - Diğer personele ödünç Yönetmelikte ayrıca düzenlenmemiştir; 13/1 diğer personeli
      yalnız kullanıcı hizmetlerinden yararlananlar arasında sayar. Programda bu seçenek
      okul müdürlüğü kararıyla açılır; bu, programın kuralıdır. Sayı sınırı okulun
      takdiridir (`staff_loans_enabled`, `max_loans_staff`).
    - Veli alamaz.
-2. **Üyelik isteğe bağlıdır** (Md. 17/1 "üye olmak isteyen"). Şube bazlı üyelik istek
+2. **Üyelik isteğe bağlıdır** (Yön. Md. 17/1 "üye olmak isteyen"). Şube bazlı üyelik istek
    listesinden yapılır.
-3. **Ödünç verilmeyenler** (Md. 16/1 a-c):
-   - danışma kaynağı: ders kitabı, ansiklopedi, sözlük, atlas (Md. 14/1-a);
+3. **Ödünç verilmeyenler** (Yön. Md. 16/1 a-c):
+   - danışma kaynağı: ders kitabı, ansiklopedi, sözlük, atlas (Yön. Md. 14/1-a);
    - piyasada mevcudu olmayan eser;
    - süreli yayın.
 
    Tek türetim `is_loanable`'dır (§5.1).
-4. **Süre ve sayı** (Md. 18):
+4. **Süre ve sayı** (Yön. Md. 18):
    - "Bir kitabı ödünç alma süresi **on beş gündür**." Süre sabittir.
    - Bir defada öğrenciye en fazla 3, öğretmene en fazla 5 kitap verilir.
    - Sayı sınırları ve 3. maddedeki kaynaklar **hiçbir kipte** istisna almaz.
@@ -1410,17 +1410,17 @@ kitap perakendecileri (API yok, kullanım koşulları doğrulanamadı).
        kaydırmanın **mevzuat dayanağı yoktur**. Okulun tercihidir: öğrenci okulda
        değilken sahte gecikme doğmasın diye iade tarihi dersin başladığı ilk güne kayar
        (UY-13, SU-6). Ayarla kapatılabilir.
-   - Pusulada ve kılavuzda kaydırılmış tarih "Md. 18 gereği" diye sunulmaz.
+   - Pusulada ve kılavuzda kaydırılmış tarih "Yön. Md. 18 gereği" diye sunulmaz.
    - İade tarihi dönem sonunu aşarsa ödünç anında **uyarı** verilir. Süre kısaltılmaz.
 6. **Uzatma, ceza ve harç yoktur.** Gecikme engeli (`block_loan_if_overdue`) bir
    politika kuralıdır; istisnası yalnız yönetici kipinde ve gerekçeyle tanınır.
 7. **Tek açık ödünç:** bir nüsha aynı anda yalnız bir açık ödünçte ya da teslimde
    olabilir.
 8. **Ayrılış.**
-   - Md. 16/3'ün amacına uygun olarak yerel kayıtta da üyelik sonlandırılır.
+   - Yön. Md. 16/3'ün amacına uygun olarak yerel kayıtta da üyelik sonlandırılır.
    - Açık ödünç ve teslim ilişik listesine düşer. Sonlanmış üye iade yapabilir.
    - "Bakanlık sistemi kullanımda" ayarı açıksa hatırlatma çıkar.
-9. **Kayıp ve hasar** (Md. 19): bedel seçenekleri yalnız ortaöğretimde sunulur.
+9. **Kayıp ve hasar** (Yön. Md. 19): bedel seçenekleri yalnız ortaöğretimde sunulur.
    Program tahsilat yapmaz. OKY 164/1-g bir disiplin konusudur; program disiplin
    sürecini başlatmaz.
 10. **Sayım sırasında iki ayrı seçenek** (KM-5, SU-7, EK-11, AT-2). Sayım
@@ -1434,12 +1434,12 @@ kitap perakendecileri (API yok, kullanım koşulları doğrulanamadı).
       çünkü ödünç ve iade TMY'de giriş-çıkış değildir (13/1, 23/4). 32/3 durdurmayı
       ayrıca "hizmetin aksamaması kaydıyla" tanır. Dayanak olarak en fazla 32/3'ün
       ikinci cümlesi (kurulun önlem alma sorumluluğu) anılabilir.
-    - **İade ve teslimden geri alma hiçbir zaman kilitlenmez** (Md. 23/1-c). Sayım
+    - **İade ve teslimden geri alma hiçbir zaman kilitlenmez** (Yön. Md. 23/1-c). Sayım
       sırasında iade edilen ya da geri alınan nüsha o turda "bulundu" sayılır.
     - Seçilen kilitler onaya ya da iptale kadar sürer. Onayda MISSING kalemler yeniden
       doğrulanır (D17).
 11. **Toplu teslim (U11).**
-    - Sınıf kitaplığına (şube) ya da öğretmene teslim **ödünç değildir**. Md. 18 sayı
+    - Sınıf kitaplığına (şube) ya da öğretmene teslim **ödünç değildir**. Yön. Md. 18 sayı
       sınırı uygulanmaz.
     - Teslim listesi (E15) basılır. Geri alma toplu okutmayla yapılır.
     - Sayımdaki yeri (AT-1). Sayım kurulu teslimdeki nüshanın yerinde mi sayılacağını,
@@ -1475,32 +1475,32 @@ Bütün PDF'ler KS'nin evrak şablon sistemi ve `shared/pdf.py` tek kapısı üz
 
 | # | Belge | Dayanak | Faz |
 |---|---|---|---|
-| E1 | Sırt etiketi · barkod etiketi · kalibrasyon sayfası | Md. 11 | F4 |
-| E2 | Üye kartı (tekli + şube tabakası). Madde atfı basılırsa §3'teki konum kalıbı kullanılır | Md. 20 | F6 |
-| E3 | Katalog afişi (dayanak yazılmaz) · **BTR bilgi notu** · PYS talep metni · yer imi dosyaları | Yönerge 5/11, 11/16, 11/22 (not ve talep için) | F5 |
-| E4 | Tek kişilik iade pusulası · toplu gecikmiş listesi (dipnotlu) | Md. 18, 8/1-f | F6 |
-| E5 | "Kütüphaneden ilişiği yoktur" belgesi (konum kalıbıyla) · ilişik listesi | Md. 16/3, 18 | F7 |
-| E6 | Kayıp/hasar tutanağı | Md. 19 | F7 |
-| E7 | Ayıklama: TMY yol eşlemesiyle belgeler (aşağıda) | Md. 12/1 · TMY 24/2, 27, 28, 31 | F8 |
-| E8 | El yazması ve nadir eserler listesi (komisyon kararına bağlı) | Md. 12/2 | F8 |
-| E9 | Yıl sonu kütüphane raporu, "Okul Müdürlüğüne", tarih/sayı, imza · bölümler: tespitler (+ onarım, hasar, kayıp sayıları), yıl içinde kazandırılanlar (yönteme göre), ayıklanan ve devredilen, koleksiyon özeti, kişisiz ödünç istatistiği · kişisel veri yok (test) | Md. 12/1, Kılavuz 2.4 | F8 |
-| E10 | Sayım tutanağı + XLSX. **Ödünç alanın kimliği basılmaz**, çünkü fazla/noksan sayfaları VİF'e bağlanıp muhasebe birimine gider (10/1-g, 32/8) · TMY 32/3 durdurma kararı ve "hizmet arası" okul kararı **ayrı satırlarda** · noksan düşüm teklifi (**32/7**) · ödünçteki nüsha "32/5'e kıyasen; 23/4" · Taşınır Sayım ve Döküm Cetveli (32/9) ÜRETİLMEZ (TKYS'nindir); tutanağın ekinde TMY 34/1 büyüklükleri ve "Bu döküm Taşınır Sayım ve Döküm Cetveli değildir" ibaresi (A8 kararı, 25.09.2026 — §14.1 F8 ekleri 13) | TMY 32, 34/1 | F9 |
+| E1 | Sırt etiketi · barkod etiketi · kalibrasyon sayfası | Yön. Md. 11 | F4 |
+| E2 | Üye kartı (tekli + şube tabakası). Madde atfı basılırsa §3'teki konum kalıbı kullanılır | Yön. Md. 20 | F6 |
+| E3 | Katalog afişi (dayanak yazılmaz) · **BTR bilgi notu** · PYS talep metni · yer imi dosyaları | BSG Yönergesi 5/11, 11/16, 11/22 (not ve talep için) | F5 |
+| E4 | Tek kişilik iade pusulası · toplu gecikmiş listesi (dipnotlu) | Yön. Md. 18, 8/1-f | F6 |
+| E5 | "Kütüphaneden ilişiği yoktur" belgesi (konum kalıbıyla) · ilişik listesi | Yön. Md. 16/3, 18 | F7 |
+| E6 | Kayıp/hasar tutanağı | Yön. Md. 19 | F7 |
+| E7 | Ayıklama: TMY yol eşlemesiyle belgeler (aşağıda) | Yön. Md. 12/1 · TMY 24/2, 27, 28, 31 | F8 |
+| E8 | El yazması ve nadir eserler listesi (komisyon kararına bağlı) | Yön. Md. 12/2 | F8 |
+| E9 | Yıl sonu kütüphane raporu, "Okul Müdürlüğüne", tarih/sayı, imza · bölümler: tespitler (+ onarım, hasar, kayıp sayıları), yıl içinde kazandırılanlar (yönteme göre), ayıklanan ve devredilen, koleksiyon özeti, kişisiz ödünç istatistiği · kişisel veri yok (test) | Yön. Md. 12/1, Kılavuz 2.4 | F8 |
+| E10 | Sayım tutanağı + XLSX. **Ödünç alanın kimliği basılmaz**, çünkü fazla/noksan sayfaları VİF'e bağlanıp muhasebe birimine gider (TMY 10/1-g, 32/8) · TMY 32/3 durdurma kararı ve "hizmet arası" okul kararı **ayrı satırlarda** · noksan düşüm teklifi (**32/7**) · ödünçteki nüsha "32/5'e kıyasen; 23/4" · Taşınır Sayım ve Döküm Cetveli (32/9) ÜRETİLMEZ (TKYS'nindir); tutanağın ekinde TMY 34/1 büyüklükleri ve "Bu döküm Taşınır Sayım ve Döküm Cetveli değildir" ibaresi (A8 kararı, 25.09.2026 — §14.1 F8 ekleri 13) | TMY 32, 34/1 | F9 |
 | E11 | Taşınır Kütüphane Defteri dökümü: **ciltsiz süreli yayın girmez** (TMY 10/1-a-4, 15/4; F10 testi) · Yönetim Hesabı Cetveli hazırlığı. Not: "Sayım kurulunca onaylanan Taşınır Sayım ve Döküm Cetveline dayanır; resmî cetveller TKYS'dedir" | TMY 9/1-ç, 10/1, 15/4, 34/2-c, 34/3-a | F10 |
-| E12 | "Ayın Kitapları" afişi: eser bazlı, eşikli, sayısız | Md. 15/1-ğ; Kılavuz 6.2 | F10 |
+| E12 | "Ayın Kitapları" afişi: eser bazlı, eşikli, sayısız | Yön. Md. 15/1-ğ; Kılavuz 6.2 | F10 |
 | E13 | Kütüphane aydınlatma metni (§3 asgari içerik) | KVKK md. 10 | F6 (duyuru F1'den önce, S7) |
 | E14 | Kurtarma anahtarı çıktısı (yazdır / PDF / elle; doğrulamalı) | — | F1 |
 | E15 | **Teslim listesi** (şube ya da öğretmen) + geri alma dökümü. Şube tesliminde Dayanıklı Taşınırlar Listesi işlevini görür | U11; TMY 32/5 ve 23/6'ya kıyasen, 23/4 (§9-11) | F7 |
-| E16 | Bağış ön kayıt listesi (komisyona sunulur) · karardan sonra **Bağış değerlendirme sonucu** (kabul/ret, gerekçeler, karar tarih/sayısı; VİF'e dayanak ve bağışçıya bilgi — "bağış kabul tutanağı" TMY'de yoktur; F8 ekleri 13) | Md. 10/3 · TMY 16/1, 13/2-c | F8 |
-| E17 | Alfabetik katalog dökümü (yazar / eser / konu) | Md. 8/1-a, 11/1 | F10 |
-| E18 | Görev devri notu: devir ve doğrulama anları, teslim edilenler (boş kutu; masa hesabının parolası değişir), notun düzenlendiği günün açık işlerinin kişisiz sayıları, eski parolanın sınırı, eski yedekler ve eski kâğıdın akıbeti (TB17, TB23), üç imza; adlar yalnız basım anında (§4.4 F11 eki; F11 düzeltme turu D-5, D-6, D-18, D-19) | KVKK 12/4 (öznesi veri sorumlusu) · Yönerge 6/4 (görev değişikliğinde kıyasen) | F11 |
+| E16 | Bağış ön kayıt listesi (komisyona sunulur) · karardan sonra **Bağış değerlendirme sonucu** (kabul/ret, gerekçeler, karar tarih/sayısı; VİF'e dayanak ve bağışçıya bilgi — "bağış kabul tutanağı" TMY'de yoktur; F8 ekleri 13) | Yön. Md. 10/3 · TMY 16/1, 13/2-c | F8 |
+| E17 | Alfabetik katalog dökümü (yazar / eser / konu) | Yön. Md. 8/1-a, 11/1 | F10 |
+| E18 | Görev devri notu: devir ve doğrulama anları, teslim edilenler (boş kutu; masa hesabının parolası değişir), notun düzenlendiği günün açık işlerinin kişisiz sayıları, eski parolanın sınırı, eski yedekler ve eski kâğıdın akıbeti (TB17, TB23), üç imza; adlar yalnız basım anında (§4.4 F11 eki; F11 düzeltme turu D-5, D-6, D-18, D-19) | KVKK 12/4 (öznesi veri sorumlusu) · BSG Yönergesi 6/4 (görev değişikliğinde kıyasen) | F11 |
 | E19 | **Masa kartı**: görevli öğrenci için tek sayfa kullanım ve gizlilik uyarısı | KVKK 12/1 | F6 |
 | E20 | Okuma ödülü **iç çıktısı**: yalnız yönetici kipinde, "iç kullanım" ibareli, ağa, panoya ve E9'a girmez (profil yasağı testine bağlı) | Kılavuz 7 (öneri) | F10 |
 
 **E7 — ayıklama gerekçesinden TMY yoluna** (KM-15):
 
-| Gerekçe (Md. 12/1) | TMY yolu | Belgeler |
+| Gerekçe (Yön. Md. 12/1) | TMY yolu | Belgeler |
 |---|---|---|
-| Yıpranma (WORN, 12/1-a) | 27/1 ya da ekonomik ömrü bittiyse 28 | KDTOT (10/1-e: komisyon imzası + harcama yetkilisi onayı) + VİF · 27/3: harcama yetkilisinin kusur değerlendirmesi (olağan yıpranmada 5/8) |
+| Yıpranma (WORN, 12/1-a) | 27/1 ya da ekonomik ömrü bittiyse 28 | KDTOT (TMY 10/1-e: komisyon imzası + harcama yetkilisi onayı) + VİF · 27/3: harcama yetkilisinin kusur değerlendirmesi (olağan yıpranmada 5/8) |
 | Bilimsel değer kaybı (OBSOLETE, 12/1-b) · 10. madde ölçütlerine aykırılık (CRITERIA_MISMATCH, 12/1-ç; **10/1-b hariç**, 10/1'in diğer bentleri ve 10/4) | 28 | Seçim ve Ayıklama Komisyonu bildirimi → 28/1 komisyonu değerlendirmesi → 28/3 tutanak → 28/4 onay → imha kararıysa **28/5 imha tutanağı** → 28/7 VİF eki. *Çıkarım:* 10/4'e aykırı kitap okul kütüphanelerinde ve sınıf kitaplıklarında bulundurulamaz; program bu gerekçeyi devir yoluna bağlamaz (10/4 başka idareyi bağlamaz — F8 ekleri, düzeltme turu 28) |
 | Düzeye uygunsuzluk (LEVEL_MISMATCH: 12/1-c ve **10/1-b** yaş/gelişim uyumsuzluğu) | **Devir zorunlu**: 12/1, 10/1-b'ye uygun olmayan kaynağın devrini ister; 12/1-c'yi de devre bağlamak programın kararıdır. 24/2 (MEB okulları arası) ya da 31 (başka idare) | Devir listesi (PDF + XLSX) |
 
@@ -1646,7 +1646,7 @@ ifadeleri ters çevrilir: `settings.py:3-7`, `server.py:8`, `docs/kurulum.md:83-
 
 | # | Kusur | Düzeltme | Faz |
 |---|---|---|---|
-| D1 | TMY atıfları eski: 32/6 → **32/7**, 32/4 → 32/5, 10/1-m → **34/2-c + 34/3-a** | Tam metinden doğrulanır | F9, F10 — F9 kısmı (32/7, 32/5) kapandı (§14.1 F9 ekleri 3); F10 kısmı (34/2-c + 34/3-a, E11) kapandı (§14.1 F10 ekleri 11) |
+| D1 | TMY atıfları eski: 32/6 → **32/7**, 32/4 → 32/5, 10/1-m → **34/2-c + 34/3-a** | Tam metinden doğrulanır | F9, F10 — F9 kısmı (32/7, 32/5) kapandı (§14.1 F9 ekleri 3); F10 kısmı (TMY 34/2-c + 34/3-a, E11) kapandı (§14.1 F10 ekleri 11) |
 | D2 | Türkçe arama ve eşleştirme bozuk | T7 | F2 |
 | D3 | `IN_REPAIR` durumuna yol yok. `DAMAGED` açılamıyor | Akışlar yazılır | F7 — kapandı (§14.1 F7 ekleri 3) |
 | D4 | Sayım kilidi `report_lost` ve `resolve_case`'i kapsamıyor | Kilit seçildiyse bunlar da kapsanır | F9 — kapandı (§14.1 F9 ekleri 4) |
@@ -1664,7 +1664,7 @@ ifadeleri ters çevrilir: `settings.py:3-7`, `server.py:8`, `docs/kurulum.md:83-
 | D16 | Sayım fazlası eski barkodu raf alanına yazıyor | `surplus_barcode` | F9 — kapandı (§14.1 F9 ekleri 7) |
 | D17 | Sayımda COMPLETED ile APPROVED arasında kilit boşluğu var (EK-12) | Kilit onaya kadar + onayda yeniden doğrulama | F9 — kapandı (§14.1 F9 ekleri 5, 9; düzeltme turu 30: onayda sayım fazlası da yeniden doğrulanır) |
 | D18 | TMY 32/3 zorunlu bir kilit gibi okunmuş, iade de kilitleniyor | §9-10 | F9 — kapandı (§14.1 F9 ekleri 4) |
-| D19 | Ödünç süresi 1-15 arası ayarlanabilir; Md. 18 süreyi sabit koyuyor | 15 gün sabit | F6 — kapandı (§14.1 F6 ekleri 12) |
+| D19 | Ödünç süresi 1-15 arası ayarlanabilir; Yön. Md. 18 süreyi sabit koyuyor | 15 gün sabit | F6 — kapandı (§14.1 F6 ekleri 12) |
 | D20 | Etiket kuyruğu barkod sırasında | Seçilebilir sıra | F4 |
 | D21 | Kart no sıralı, tahmin edilebilir | Rastgele + sağlama | F6 — kapandı (§14.1 F6 ekleri 12) |
 
@@ -1695,10 +1695,10 @@ ifadeleri ters çevrilir: `settings.py:3-7`, `server.py:8`, `docs/kurulum.md:83-
 | **F4 Etiketler** | Sırt, barkod ve kalibrasyon · Code128-C (X = 0,254 mm) · QR isteğe bağlı · basım sırası · doğrulama okutması · **yöntem B (önce etiket + hızlı kayıt) — okulun ASIL yolu olduğu için F4 KRİTİK YOLDADIR** (S8): okulda hazır liste yok, dönüşüm etiketsiz başlayamaz · D10, D20 | Code128 test vektörleri · PDF'te modül genişliği toleransı · basım durumu geri alınabilir · boş barkod aralığı ayırma ve basma uçtan uca · *gerçek okuyucu: F4 eki → F12* |
 | **F5 Ağ kataloğu + tepsi** | Katalog WSGI (görünümler + yaşam döngüsü, authorizer, şablonlar, tahta kipi, A-Z dizinler, vitrin) · soket + IP başına bağlantı sınırı · hız sınırı · CSP · IP adayları · Ağ Doktoru (beş madde denetimi, yer imi dosyaları, BTR notu, PYS metni) · güvenlik duvarı (Inno görevi + UAC + HKLM port) · tepsi kip matrisi · otomatik başlatma · **`kd-gunluk` + gün değişimi kapısı iskeleti** (son çalışma damgası, saatlik denetim, günlük yedek, IP denetimi; sonraki fazlar kendi işlerini buraya ekler) · uyku · ikinci açılış · görevli kipinde Çık (`app/quit/`) · geri yükleme bakım kapısı | §5.10-4…11, 13, 16, 17, 18 · **ikinci bilgisayardan** arama · 50 istemcili yük provası · yönetim arayüzü yük altında akıcı · geri yüklemede katalog durur ve yeniden açılışta kalkar · *tahta ve saha testleri (§5.10-15): F5 eki → F12* |
 | **F6 Üyelik + dolaşım** | Membership (istek listesi) · kart şeması + kartı yenile · **dolaşım masası** (§7.3) · görevli ekranı · kartsız ödünç (yönetici) · iade tarihi (kapalı gün) · gecikme kartı + pusula · E2, E4, E13, E19 · D8, D9, D12, D19, D21 | §9-1…8, 12, 13 testleri · görevli kipinde yalnız izinliler (§5.10-8 dolu) · hızlı okutmada okuma kaybı yok · §5.10-4/5 yeniden koşar |
-| **F7 Teslim, kayıp, ilişik, yıl akışları** | Toplu teslim (U11) + E15 · kayıp/hasar/onarım (D3) · ilişik + E5, E6 · yıl sonu ve yıl başı akışları | Md. 19 kademe kapısı · teslimde sayı sınırı yok, ödünçte var · yıl sonu akışı sentetik veriyle uçtan uca · §5.10-4/5 yeniden koşar |
+| **F7 Teslim, kayıp, ilişik, yıl akışları** | Toplu teslim (U11) + E15 · kayıp/hasar/onarım (D3) · ilişik + E5, E6 · yıl sonu ve yıl başı akışları | Yön. Md. 19 kademe kapısı · teslimde sayı sınırı yok, ödünçte var · yıl sonu akışı sentetik veriyle uçtan uca · §5.10-4/5 yeniden koşar |
 | **F8 Komisyon + ayıklama** | Komisyon · ayıklama (D7, D15, TMY yolu) · devir · nadir eser (D14) · bağış kararı → toplu katalog · E7, E8, E9, E16 · A8 kararı | Nadir eser ayıklanamaz · devir yalnız düzeye uygunsuzlukla · TMY yol eşlemesi testi · E9'da kişisel veri yok |
 | **F9 Sayım** | Anlık görüntü · iki ayrı seçenek: TMY 32/3 durdurması ve "hizmet arası" · iade her zaman açık · kuyruk · iptal · LOST uzlaştırma · **kayıp ve hasar dosyasının kayıttan düşme önerisinin düşülmesi** (TMY 27/1 + 10/1-e, kayıp/hasar tutanağıyla, komisyonsuz — F8 ekleri 34) · teslimdeki nüsha için kurul seçimi · D1, D4, D16, D17, D18 · E10 + **ekinde TMY 34/1 büyüklükleri** (A8; cetvel TKYS'de — F8 ekleri 13) | 32/3 durdurması açıkken edinim, kayıttan düşme, devir ve dosya çözümü kapalı, ödünç açık · hizmet arası açıkken yeni ödünç ve yeni teslim kapalı (F9 ekleri 27) · iki seçenek tutanakta ayrı satırda · iade hiçbir durumda kapanmaz · onayda durumu değişen kalem düşülmez · tutanakta ödünç alan kimliği yok · 32/7 |
-| **F10 Raporlar + dışa aktarım** | İstatistik (kişisiz, eşikli kırılımlar) · 10.000 eşiği (Md. 7) · çok okunanlar (k farklı üye; gün değişimi kapısına eklenir) + E12 · E11 (ciltsiz süreli yayın hariç), E17, E20 · dışa aktarım şeması + gidiş-dönüş · kişi dökümü · "Bakanlık sistemi kullanımda" hatırlatma ayarı · **sayıma "yıl sonu sayımı" işareti** (F9 ekleri K6 KARAR, 25.09.2026 — F10 sözleşmesine devredildi: işaretsiz sayımda E10 eki basılmaz ya da başlığı "Ara sayım — sayılar cetvele aktarılmaz" olur; bir alan + göç) | Gidiş-dönüş aynı kataloğu verir · §5.10-12 · profil yasağı testleri (§3) · ciltsiz süreli yayın E11'e girmez · işaretsiz sayımın eki cetvele aktarılacak sayı basmaz |
+| **F10 Raporlar + dışa aktarım** | İstatistik (kişisiz, eşikli kırılımlar) · 10.000 eşiği (Yön. Md. 7) · çok okunanlar (k farklı üye; gün değişimi kapısına eklenir) + E12 · E11 (ciltsiz süreli yayın hariç), E17, E20 · dışa aktarım şeması + gidiş-dönüş · kişi dökümü · "Bakanlık sistemi kullanımda" hatırlatma ayarı · **sayıma "yıl sonu sayımı" işareti** (F9 ekleri K6 KARAR, 25.09.2026 — F10 sözleşmesine devredildi: işaretsiz sayımda E10 eki basılmaz ya da başlığı "Ara sayım — sayılar cetvele aktarılmaz" olur; bir alan + göç) | Gidiş-dönüş aynı kataloğu verir · §5.10-12 · profil yasağı testleri (§3) · ciltsiz süreli yayın E11'e girmez · işaretsiz sayımın eki cetvele aktarılacak sayı basmaz |
 | **F11 Bakım** | Dış yedek hatırlatması · saklama/anonimleştirme (gün değişimi kapısına eklenir; azami gecikme, `pre-anonim` rotasyonu, tetikte eski `pre-migrate` silme, BelgeIzi, kapanmış teslim) · görev devri (E18) · güncelleme (GitHub Release, düğmeyle — T11 v4) | Eski exe yeni DB'yi açmaz · anonimleştirme sonrası yeniden basımda ibare var · açık yükümlülük varken kişi silinmez · temiz makinede geri yükleme provası |
 | **F12 Paketleme + saha kabulü** | Inno (yeni GUID, WebView2, iki mutex, kapatma olayı, güncelleme kipinde kural korunur) · `.deb` (ufw/firewalld) · `veri_sizintisi` ×2 · belgeler (kurulum, ağ kurulumu, yeni bilgisayara taşıma, kılavuz, masa kartı) · okulapp.org alanı (§17) · **ertelenen saha kapıları** · *27.09.2026 kullanıcı kararları: okulapp.org ayrı adım (depoda yalnız `docs/site-icerigi.md`), saha kabulünü kullanıcı yürütür (`docs/saha-kabulu.md` + deneme verisi üreticisi), ilk sürüm beta; ek olarak `THIRD_PARTY_LICENSES` (TB28) — F12 ekleri* | Temiz Windows 11'de uçtan uca: kurulum → sihirbaz → e-Okul → Excel katalog → etiket → dolaşım → ağdan arama → yedek/geri yükleme · Pardus'ta aynı zincir · tahtadan arama (S2'ye bağlı) · gerçek okuyucu · *kod tarafının kapısı (F12 ekleri BT-5): lisans dizini eksiksiz ve kapı testli · Inno `LicenseFile` ve `.deb` `copyright` · `veri_sizintisi` iki pakette · protokol her ertelenmiş kanıtı kapsar (eşleme testi) · deneme verisi içe aktarıcılarla uyumlu, depoya veri girmez · beta sürüm yolu sınanmış · bağımlılık zinciri değişmedi* |
 
@@ -2150,7 +2150,7 @@ Tahta, gerçek okul ağı ve Windows'a özgü davranışların saha kanıtı F12
    "Geçici olarak kullanım dışı" sözlükte "kullanılmaz"dır.
 4. **§5.4 — yol tablosu ve doğrulama.** §5.4'e ek yollar: `/katalog.css` (CSP
    `style-src 'self'` gömülü stili ayrı yoldan ister), `/saglik` (F0), `/eserler`
-   ve `/yazarlar` (harf seçimi), `/konular/<harf>` (Md. 11/1'in konu dizini;
+   ve `/yazarlar` (harf seçimi), `/konular/<harf>` (Yön. Md. 11/1'in konu dizini;
    `/konular` DOS ana sınıflarıdır). Arama metni 100 karakteri aşarsa reddedilmez,
    kırpılır ve sayfada not çıkar; `sayfa` rakam değilse 404, rakamsa kırpılır. Bakım
    503'ü `/saglik` ve `/katalog.css` dahil bütün yollara `Retry-After: 60` ile uygulanır.
@@ -2249,7 +2249,7 @@ Tahta, gerçek okul ağı ve Windows'a özgü davranışların saha kanıtı F12
     (üst çubuktaki sorar), kurucunun programı kendisi kapattığını, kurucu
     görevlerinin gerçek adlarını ve yedeğin kilitliyken de alındığını yazar. Çok
     okunanlar listesinin bu sürümde boş olduğu (ödünç verisi yok, madde 5)
-    kılavuzda açıkça söylenir. Yeni mevzuat atfı: **Yönerge 11/6** (IP ve MAC
+    kılavuzda açıkça söylenir. Yeni mevzuat atfı: **BSG Yönergesi 11/6** (IP ve MAC
     adresini yalnız yetkilendirilmiş kişiler değiştirir — kütüphane yöneticisi
     adresi elle değiştirmez; atıf haritasına satır eklendi), kılavuza 11/12 ve
     11/22 (ilk cümle) alıntıları; hepsi `docs/mevzuat/`'taki metinle birebir
@@ -2441,7 +2441,7 @@ Gerçek okuyucuyla hızlı okutma ve katlanmış pusulanın saha denemesi F12'de
    yokken gönderilen gerekçe kayda GEÇMEZ (gereksiz gerekçe yanıltıcı olurdu).
 3. **§9-5 — dönem sonu uyarısı ve kaydırma işareti.** Uyarı etkin ders yılının ödünç
    gününü kapsayan döneminden hesaplanır; ders yılı ya da dönem tanımlı değilse
-   üretilmez. Yönetici yanıtı `due_date_shifted` taşır; kaydırma "Md. 18 gereği" diye
+   üretilmez. Yönetici yanıtı `due_date_shifted` taşır; kaydırma "Yön. Md. 18 gereği" diye
    sunulmaz (kaynak taramasıyla testli).
 4. **§8.3 — yıl sonu tarihi.** Son sınıf, `SchoolConfig.kademe`'nin son sınıfıdır (4 ·
    8 · 12); `last_loan_date_graduating` tanımlıysa ona daha erken tarih uygulanır.
@@ -2572,8 +2572,8 @@ açık karar olarak yazıldı; kullanıcı 25.09.2026'da §7.3'ün aynen kalmas�
     cümlesi TB1'e göre düzeltildi (ad, okul no, kart no ve gerekçeler şifreli; sınıf,
     üye türü ve ödünç tarihleri düz). Görevlinin, okuttuğu kitabın o üyede olup
     olmadığını gördüğü yazıldı (madde 26).
-25. **Md. 20, §9-1 — kart notu ve pusula dış yüzü.** Md. 20 konum kalıbı yalnız öğrenci
-    ve öğretmen kartına basılır (Md. 20/1 kartı ikisine öngörür); diğer personelin
+25. **Yön. Md. 20, §9-1 — kart notu ve pusula dış yüzü.** Yön. Md. 20 konum kalıbı yalnız öğrenci
+    ve öğretmen kartına basılır (Yön. Md. 20/1 kartı ikisine öngörür); diğer personelin
     kartında atıfsız not vardır. Pusulanın katlanınca dışta kalan teslim notu
     kütüphaneyi anmaz ("Kişinin kendisine elden verilir; sınıfta okunmaz."); şeridin
     tam metni testle sabittir, kılavuz ve sözlük dış yüzü gerçeğe göre yazar.
@@ -2622,7 +2622,7 @@ yazıcıdan çıktısı saha denemesidir (F12).
    "Kayıttan düşme önerildi" ve "Bedelle başka eser alındı" yalnız öneri işareti
    koyar, nüshanın durumu değişmez. "Onarıldı" OYS'de yoktu (D3). Açık sayılanlar
    "Çözüm bekliyor", "Bedel belirlendi" ve "Bedel teslim alındı"dır: **bedel adımları
-   dosyayı kapatmaz** (Md. 19: önce temin; olmazsa bedelle aynısı ya da başka eser).
+   dosyayı kapatmaz** (Yön. Md. 19: önce temin; olmazsa bedelle aynısı ya da başka eser).
    Kişinin açık işi yalnız ilk ikisidir: "Bedel teslim alındı"da kişi İlişik
    Listesi'nden çıkar, dosya okulun açık işi olarak kalır (madde 26; madde 18'deki
    açık karar bununla kapandı). Bedel yolları yalnız
@@ -2650,7 +2650,7 @@ yazıcıdan çıktısı saha denemesidir (F12).
    reddedilirse hiçbiri; gerekçeler kitap kitap döner), bir listede en çok 500 nüsha.
    Belge no verilmezse program `<yıl>/<sıra>` biçiminde verir, kullanılmış numara
    tekrar verilmez; beklenen dönüş boşsa ders yılının son günüdür. Beklenen dönüşün
-   geçmesi gecikme değildir (yalnız rozet). Teslim alanın ödünç hakkı düşmez, Md. 18
+   geçmesi gecikme değildir (yalnız rozet). Teslim alanın ödünç hakkı düşmez, Yön. Md. 18
    sayı sınırı uygulanmaz (testli). Geri alma okutmayladır: tek okutma `{barcode}`,
    okuyucu kuyruğu `{barcodes}` (en çok 200); geri alma hiçbir durumda kilitlenmez.
 6. **§4.4 — görevli yüzeyi.** İzin listesine yalnız `library-delivery-take-back` POST
@@ -2671,7 +2671,7 @@ yazıcıdan çıktısı saha denemesidir (F12).
    Basılı ilişik listesi kaynak adı ve okul no basmaz.
 8. **E5 — "Kütüphaneden ilişiği yoktur" belgesi** yalnız açık işi olmayan kişiye, kişi
    başına bir sayfa, tek seferde en çok 150; açık işi olan seçilirse ad yazmayan, sayılı
-   ret (400). Metin konum kalıbını ve Md. 18 alıntısını taşır; "karne", "diploma",
+   ret (400). Metin konum kalıbını ve Yön. Md. 18 alıntısını taşır; "karne", "diploma",
    "borç" belgede, ekranda ve kılavuzda geçmez (testli). §3'teki "Bakanlık sistemi
    kullanımda" hatırlatması F10 ayarına bağlıdır, bu fazda yoktur.
 9. **§8.3 — yıl akışları.** Yıl Sonu ve Yıl Başı ekranları kayıt yazmaz; işin yapıldığı
@@ -2695,7 +2695,7 @@ yazıcıdan çıktısı saha denemesidir (F12).
 11. **E6, E15 — evrak.** Teslim listesi (şubede Dayanıklı Taşınırlar Listesi işlevi —
     TMY 23/6'ya kıyasen) ve geri alma dökümü; belge no ve teslim tarihi `Delivery`'de
     tutulur, `BelgeIzi` F11'dedir. Kayıp/hasar tutanağında sorumlunun adı şifreli
-    alandan çözülür; Md. 19 alıntısı ve "Bu tutanak bir ödeme ya da tahsilat belgesi
+    alandan çözülür; Yön. Md. 19 alıntısı ve "Bu tutanak bir ödeme ya da tahsilat belgesi
     değildir." satırı yalnız ortaöğretimde basılır.
 12. **§5.10-4/5 yeniden koştu.** `kutuphane_delivery`, `kutuphane_lossdamagecase` ve
     `kutuphane_copyrepair` katalog authorizer'ında reddedilir (görünümden bile); teslim
@@ -2725,7 +2725,7 @@ turunun tasarımdan iki sapması — dokuzuncu çözüm durumu "Kayba dönüşt�
     "Kayıp"sa `allowed_resolutions` yalnız "Bulundu"yu verir: öneri kalkar
     (`write_off_proposed_at` boşalır, F8/F9 kuyruğundan düşer), nüsha rafa döner, ödünç
     ya da teslim yeniden açılmaz (`loss_damage.oneri_geri_alinabilir`). "Bedelle başka
-    eser alındı"da bu yol YOKTUR (Md. 19: "kaybedilenin kaydı silinerek başka eser satın
+    eser alındı"da bu yol YOKTUR (Yön. Md. 19: "kaybedilenin kaydı silinerek başka eser satın
     alınır"); onay metni ve kılavuz bunu söyler, bilinen sınır (h). Nüsha asıl kayıttan
     düşülmüşse yol kapanır.
 15. **Açık hasar dosyalı nüsha kaybolursa** (bulgu: kayıp bildirilemiyor, ödünç açık
@@ -2766,7 +2766,7 @@ turunun tasarımdan iki sapması — dokuzuncu çözüm durumu "Kayba dönüşt�
     göre güncellendi.
 18. **"Bedel kaydedildi" açık iştir; karar korundu** (bulgu: kişinin ilişiği okulun satın
     almasına bağlanıyor). Madde 2'nin kararı değişmedi; sonucu madde 2'ye ve kılavuza
-    açıkça yazıldı. Md. 19/1'in ikinci cümlesini okulun işi sayıp dosyayı açık tutarken
+    açıkça yazıldı. Yön. Md. 19/1'in ikinci cümlesini okulun işi sayıp dosyayı açık tutarken
     kişiyi ilişikten ayırmak bir kullanıcı kararıdır. *(Karar verildi — 25.09.2026:
     bedel iki adıma ayrıldı; "Bedel teslim alındı"da kişi ilişikten ayrılır, dosya okul
     için açık kalır. Ayrıntı madde 26.)*
@@ -2781,7 +2781,7 @@ turunun tasarımdan iki sapması — dokuzuncu çözüm durumu "Kayba dönüşt�
     taşınmaz. Kapanmış teslimler türüne bakılmadan taşınır.
 21. **E6 sayfa bütçesi** (bulgu: gerçek uzunluktaki veride imzalar tek başına ikinci
     sayfaya düşüyordu; test kısa yazar ve tek satırlık notla yanlış yeşil veriyordu).
-    Sorumlu notunun satır sonları tutanakta boşluğa iner; ÇÖZÜM bölümü, Md. 19 alıntısı ve
+    Sorumlu notunun satır sonları tutanakta boşluğa iner; ÇÖZÜM bölümü, Yön. Md. 19 alıntısı ve
     imzalar tek bölünmez kutudadır; aralıklar daraltıldı. Sayfa bütçesi testi en uzun okul
     ve kişi adı, çeviri künyeli yazar, 64 karakterlik TKYS kodu, 40 karakterlik belge no ve
     satır satır 500 karakterlik notla, ödünç ve öğretmen teslimi yolunda, ortaöğretim ve
@@ -2807,7 +2807,7 @@ turunun tasarımdan iki sapması — dokuzuncu çözüm durumu "Kayba dönüşt�
 
 **Kullanıcı kararı (25.09.2026).**
 
-26. **Md. 19 bedel adımı ikiye ayrıldı** (madde 18'in açık kararı). Ortaöğretimde kayıp ya
+26. **Yön. Md. 19 bedel adımı ikiye ayrıldı** (madde 18'in açık kararı). Ortaöğretimde kayıp ya
     da hasar dosyasının bedel yolu iki kayıttır; program tahsilat YAPMAZ, yalnız kaydeder
     (dil "bedel belirlendi", "bedel teslim alındı" — borç, ceza, tahsilat yok):
     - **"Bedel belirlendi"** (`PRICE_DETERMINED`; eski "Bedel kaydedildi"): o günkü piyasa
@@ -2856,13 +2856,13 @@ bağlamı açıkken okutulan teslimdeki kitaba "Teslimden geri al" önerisi çı
 "Aynısı temin edildi"den sonra gelen kitabın etiketini tek nüsha olarak yeniden basmanın
 yolu yoktur (Basım Geçmişi'ndeki "Yeniden bas" bütün partiyi basar). (g) 60'tan uzun
 teslim listesinde son sayfaya yalnız not ve imza düşebilir. (h) "Bedelle başka eser
-alındı" ile kapanan kayıp dosyasında kitap sonradan bulunursa rafa dönüş yolu yoktur (Md.
+alındı" ile kapanan kayıp dosyasında kitap sonradan bulunursa rafa dönüş yolu yoktur (Yön. Md.
 19 bu yolda kaybedilenin kaydının silinmesini ister); nüsha F8 ayıklamasında ele alınır.
 *KAPANDI (25.09.2026 kullanıcı kararı, F8 ekleri 14):* nüsha kayıttan düşülmemişse
 "Bulundu (bedel teslim alınmıştı)" ile rafa döner; kayıp nüsha ayıklanmaz, kaydı sayımda
 kapanır.
 (i) Kayıp/hasar tutanağı alan sınırındaki veride (500 karakterlik kaynak adı ve yazar)
-iki sayfa olur; ÇÖZÜM, Md. 19 alıntısı ve imzalar birlikte ikinci sayfaya geçer.
+iki sayfa olur; ÇÖZÜM, Yön. Md. 19 alıntısı ve imzalar birlikte ikinci sayfaya geçer.
 
 **F8 ekleri (25.09.2026).** F8'de tasarımdan bilinçli sapmalar ve tasarımda yazmayan
 kararlar. Üç iş kolunda (model, servis ve uçlar — madde 1-12; evrak ve ekranlar — madde
@@ -2879,7 +2879,7 @@ saha denemesidir (F12).
 1. **§6.2 — modeller ve tek göç** (`0007_ayiklama_nadir_eser_yil_raporu`):
    `WeedingBatch` + `WeedingItem`, `RareWorksSubmission` + `RareWorksSubmissionItem`,
    `AnnualLibraryReview`. Şifreli: harcama yetkilisinin adı (`approved_by_name`) ve
-   TMY komisyonu üyeleri (`tmy_commission_members` — 10/1-e ve 28/1 komisyonu).
+   TMY komisyonu üyeleri (`tmy_commission_members` — TMY 10/1-e ve 28/1 komisyonu).
    Kalem, nadir eser satırı ve yıl sonu raporu kişisizdir.
 2. **D15 — durum makinesi.** Taslak → Komisyona sunuldu → Komisyon kararı bağlandı →
    Harcama yetkilisi onayladı → Uygulandı; uygulanmamış teklif her adımda iptal edilir.
@@ -2887,7 +2887,7 @@ saha denemesidir (F12).
    kararı bağlanmış ya da onaylanmış teklifi taslağa döndürür ve sonraki adımların
    bütün kayıtlarını (karar bağı, onay, şifreli adlar, imha kararı, dışarıda bırakma
    işaretleri) temizler. OYS'nin tek "onay" adımı ikiye ayrıldı: ayıklamaya Seçim ve
-   Ayıklama Komisyonu karar verir (Md. 12/1), kayıttan düşmeyi ve devri harcama
+   Ayıklama Komisyonu karar verir (Yön. Md. 12/1), kayıttan düşmeyi ve devri harcama
    yetkilisi onaylar (TMY 10/1-e, 28/4; 24, 31). Komisyonun ayıklanmasına karar
    vermediği ve harcama yetkilisinin onaylamadığı kalem (28/2) SİLİNMEZ, gerekçesiyle
    işaretlenir — tutanak teklif edileni ve ayıklananı birlikte gösterir. Nüsha durumu
@@ -2902,11 +2902,11 @@ saha denemesidir (F12).
    ölçüt zorunludur ve 10/1-b seçilemez (`ck_weedingitem_criterion`; ileti kullanıcıyı
    "Kurumun düzeyine uygun değil" gerekçesine yönlendirir).
 4. **Onay kuralları (TMY).** Harcama yetkilisinin adı ve onay tarihi zorunludur;
-   tarih bugünden sonra ve komisyon kararından önce olamaz (10/1-a: VİF "dayanağını
+   tarih bugünden sonra ve komisyon kararından önce olamaz (TMY 10/1-a: VİF "dayanağını
    oluşturan belgenin tarihinden önceki bir tarihi taşıyamaz"). 28 yolunda kalem varsa
    TMY komisyonu zorunludur ve en az üç kişidir (28/1); 27/1 yolunda isteğe bağlıdır
-   (10/1-e: durumu belgeleyen tutanak varsa komisyon kurulmadan harcama yetkilisi
-   onaylar; Md. 12/1'in ayıklama tutanağının bu belge sayılması yorumdur ve harcama
+   (TMY 10/1-e: durumu belgeleyen tutanak varsa komisyon kurulmadan harcama yetkilisi
+   onaylar; Yön. Md. 12/1'in ayıklama tutanağının bu belge sayılması yorumdur ve harcama
    yetkilisinin takdiridir — düzeltme turu 27). İmha kararı yalnız 28 yolunda ve kalem
    düzeyindedir (28/5 imha tutanağı E7'de — düzeltme turu 29). Devir kaleminde devralacak kurum onaydan önce
    yazılır; komisyon "devredilsin" dedikten sonra okul bulunabileceği için kurum
@@ -2921,19 +2921,19 @@ saha denemesidir (F12).
    o dosyaya bağlanıyordu. *Bugün:* F7'nin kayıttan düşme önerilerinin hiçbiri aday
    değildir; KAYIP nüshanın önerisi yanıtın `lost_proposals`, HASAR dosyasının önerisi
    `damage_proposals` bölümünde gerekçesiyle gösterilir ve teklife eklenemez. Gerekçe:
-   Md. 12/1'in a-ç bentleri kaybı saymaz; kaybolan taşınır TMY 27/1'le, kayıp tutanağı
-   (E6) varsa komisyon kurulmadan harcama yetkilisi onayıyla düşülür (10/1-e) — bu bir
+   Yön. Md. 12/1'in a-ç bentleri kaybı saymaz; kaybolan taşınır TMY 27/1'le, kayıp tutanağı
+   (E6) varsa komisyon kurulmadan harcama yetkilisi onayıyla düşülür (TMY 10/1-e) — bu bir
    Seçim ve Ayıklama Komisyonu kararı değildir. Kayıp nüshanın kayıttan düşülmesi
    (`WITHDRAWN_LOST`) F9 sayımının kayıp nüsha uzlaştırmasına bırakıldı (§14.1 F9
    "LOST uzlaştırma"). F9'dan önce ayrı bir "kayıp nüshanın kayıttan düşülmesi"
    teklifi istenirse F9 sözleşmesine yazılır.
 7. **D14 — nadir eser.** Liste bir komisyon kararına bağlıdır (gönderimden önce; DB
-   kısıtı); karar türü "Ayıklama"dır (Md. 12 "Bakım, onarım ve ayıklama" başlığı;
+   kısıtı); karar türü "Ayıklama"dır (Yön. Md. 12 "Bakım, onarım ve ayıklama" başlığı;
    ayrı bir karar türü AÇILMADI — istenirse `CommissionDecisionType`'a eklenir).
    Gönderim tarihi bugünden sonra ve karardan önce olamaz; gönderilmiş liste
    değişmez ve içindeki nüshanın nadir eser işareti kaldırılamaz
    (`catalog.ensure_rare_flag_change`). Karar bağlanmış (henüz gönderilmemiş) listedeki
-   işaret de kaldırılamaz — Md. 12/2 listeyi "komisyon tarafından tespit edilen" diye
+   işaret de kaldırılamaz — Yön. Md. 12/2 listeyi "komisyon tarafından tespit edilen" diye
    tanımlar (düzeltme turu 23); hiçbir listede ya da kararı bağlanmamış listede olan
    işaret veri hatası olarak düzeltilebilir.
 8. **E9 verisi — yıl sonu raporu.** Ders yılı başına tek rapor (DB kısıtı). Dönem:
@@ -2942,7 +2942,7 @@ saha denemesidir (F12).
    iki yılın arasında kaybolmasın (rapor sonraki ders yılı tanımlanmadan sonlandırılırsa
    yaz ayıklaması hiçbir rapora girmez — kural kalır, ekran uyarır: madde 35, kullanıcı
    kararı 25.09.2026). Bölümler: koleksiyon özeti, yıl
-   içinde kazandırılanlar (yalnız Md. 10/5 yolları; kayıt içi girişler ayrı — düzeltme
+   içinde kazandırılanlar (yalnız Yön. Md. 10/5 yolları; kayıt içi girişler ayrı — düzeltme
    turu 31), ayıklanan ve devredilen (gerekçe ve TMY yoluna göre), tespitler (onarım,
    hasar, kayıp, çözümler, kayıttan düşme önerileri), kişisiz ödünç istatistiği.
    **Profil yasağı:** üye türü ve sınıf düzeyi kırılımında grupta k farklı üyeden azı
@@ -2953,7 +2953,7 @@ saha denemesidir (F12).
    (yeniden basım aynı sayıları taşır); sonlandırma geri alınabilir.
 9. **Bağış kararı → toplu katalog (F2 davranışı değişti).** (a) Edinim tarihi kabul
    tarihidir: verilmezse komisyon kararı ile geliş tarihinin geç olanı; verilen tarih
-   karardan (10/1-a, Md. 10/3), gelişten önce ve bugünden sonra olamaz. F2'de varsayılan
+   karardan (TMY 10/1-a, Yön. Md. 10/3), gelişten önce ve bugünden sonra olamaz. F2'de varsayılan
    geliş tarihiydi. (b) Kabul edilen kalem katalogda zaten varsa (F3 içe aktarımının
    ölçütü: ISBN-13 + aynı ad ya da aynı ad + aynı yazar, TR katlamalı) yeni eser
    açılmaz, nüshalar o esere eklenir; şüpheli aday kendiliğinden bağlanmaz. Karar
@@ -2981,7 +2981,7 @@ kabul edildi, uygulandı.**
     KARARI (25.09.2026): ÖNERİ KABUL.** *Karar.* (1) Program Taşınır Sayım ve Döküm
     Cetveli'ni **üretmez** (TKYS'nindir). **F9 sözleşmesi:** sayım tutanağının (E10)
     ekinde, aşağıdaki *Öneri* paragrafındaki TMY 34/1 büyüklükleri kütüphane materyali
-    için nüsha sayısıyla verilir (önceki yıldan devir · yıl içinde giren — Md. 10/5 yolları
+    için nüsha sayısıyla verilir (önceki yıldan devir · yıl içinde giren — Yön. Md. 10/5 yolları
     ve sayım fazlası, programa aktarım ayrı satırda · yıl içinde çıkan · gelecek yıla
     devir = sayımda bulunan · sayım fazlası ve noksanı · ödünçteki ve teslimdeki nüshanın
     sayılışı ayrı satırda) ve ek "Bu döküm Taşınır Sayım ve Döküm Cetveli değildir; resmî
@@ -2992,7 +2992,7 @@ kabul edildi, uygulandı.**
     uygulanmadan 400 "Komisyon kararı uygulandıktan sonra basılır."; `shared.pdf`
     kapısından). İçerik: geliş tarihi, bağışçı (şifreli alandan, yalnız belgeye), Seçim
     ve Ayıklama Komisyonu kararının tarih ve sayısı, edinim tarihi, sonuç sayıları,
-    "KABUL EDİLEN KAYNAKLAR" ve "REDDEDİLEN KAYNAKLAR" (ret gerekçesiyle) tabloları, Md.
+    "KABUL EDİLEN KAYNAKLAR" ve "REDDEDİLEN KAYNAKLAR" (ret gerekçesiyle) tabloları, Yön. Md.
     10/3 alıntısı, TMY 16/1 ve 13/2-c notu, "Hazırlayan — Kütüphane yöneticisi" imzası,
     TKYS dipnotu; bir kabul ve bir retle gerçek uzunlukta tek sayfa (test). Ad bilinçle
     "tutanak" değildir. Bağış ön kaydı penceresinde E16'nın altında ayrı satırdır;
@@ -3006,8 +3006,8 @@ kabul edildi, uygulandı.**
     sayım kurulu tarafından Taşınır Sayım ve Döküm Cetveli düzenlenir. Cetvel, sayım
     kurulu ile taşınır kayıt yetkilisi tarafından imzalanır." Cetvel sayım tutanağı
     ve giriş-çıkış belgeleriyle taşınır kayıt yetkilisinin yıl sonu hesabını oluşturur
-    (32/9), taşınır mal yönetim hesabının parçasıdır (34/2-b) ve Kütüphane Yönetim
-    Hesabı Cetveli ona dayanır (34/3-a). 10/1-ğ: cetvel "Taşınır I. Düzey Detay
+    (TMY 32/9), taşınır mal yönetim hesabının parçasıdır (TMY 34/2-b) ve Kütüphane Yönetim
+    Hesabı Cetveli ona dayanır (TMY 34/3-a). 10/1-ğ: cetvel "Taşınır I. Düzey Detay
     Kodunda gösterilen her bir taşınır grubu için" düzenlenir, taşınırlar II. düzey
     detay kodu düzeyinde kaydedilir; "Gelecek Yıla Devir" sütunu sayım tutanaklarının
     "Sayımda Bulunan Miktar"ına eşit olmalıdır. Yönetim hesabında "önceki yıldan
@@ -3024,9 +3024,9 @@ kabul edildi, uygulandı.**
     S8: okullar TKYS'de nüsha bazında kayıt tutmuyor). Program E10'un ekinde, taşınır
     kayıt yetkilisinin cetvele aktaracağı **34/1 büyüklüklerini** kütüphane materyali
     için nüsha sayısıyla verir: **önceki yıldan devir** (dönem başında kayıtta olan) ·
-    **yıl içinde giren** (Md. 10/5 yolları ve sayım fazlası; programa aktarım ayrı
+    **yıl içinde giren** (Yön. Md. 10/5 yolları ve sayım fazlası; programa aktarım ayrı
     satırda) · **yıl içinde çıkan** (kayıttan düşme, devir, sayım noksanı) · **gelecek
-    yıla devir** (= sayımda bulunan, 10/1-ğ) · sayım fazlası ve noksanı; ödünçteki ve
+    yıla devir** (= sayımda bulunan, TMY 10/1-ğ) · sayım fazlası ve noksanı; ödünçteki ve
     teslimdeki nüshanın nasıl sayıldığı ayrı satırda (§9-10/11). Çıktı "Bu döküm Taşınır
     Sayım ve Döküm Cetveli değildir; resmî cetvel TKYS'de düzenlenir." ibaresini taşır
     (E11 notuyla aynı dil). *Seçenek:* cetvel iddiası hiç kurulmaz, ek yalnız "Sayım
@@ -3034,9 +3034,9 @@ kabul edildi, uygulandı.**
     *Bağış.* TMY'nin 10/1 belge listesinde **"bağış kabul tutanağı" diye bir belge
     yoktur.** TMY'nin bağış yolu: bağış teslim alındığında taşınır kayıt yetkilisi VİF
     düzenler ve bir nüshası bağışçıya verilir (16/1); değer, bağışçının belgeyle
-    belirttiği değer, yoksa değer tespit komisyonunun belirlediği değerdir (13/2-c,
+    belirttiği değer, yoksa değer tespit komisyonunun belirlediği değerdir (TMY 13/2-c,
     13/3); muayene ve kabul hemen yapılamıyorsa Taşınır Geçici Alındısı düzenlenir,
-    kabul edilmeyenlerde geri alınır (10/1-d). Yönetmelik Md. 10/3 ve Kılavuz 2.3.3
+    kabul edilmeyenlerde geri alınır (TMY 10/1-d). Yön. Md. 10/3 ve Kılavuz 2.3.3
     bağışı Seçim ve Ayıklama Komisyonunun değerlendirmesine bağlar. *Öneri:* program
     TMY belgesi (VİF, Taşınır Geçici Alındısı) üretmez; iki hazırlık çıktısı verir —
     (1) E16 bağış ön kayıt listesi (komisyona sunulur) ve (2) kararın ardından
@@ -3071,11 +3071,11 @@ kabul edildi, uygulandı.**
     bekliyor" ve "Bedel belirlendi"), E6 (durum yeni adla, bedel iki tarihiyle) ve E9
     (çözüm kırılımına kendiliğinden girer) tutarlıdır; testler
     `test_kayip_hasar.py::TestBedeldenSonraBulunma`. Aşağıdaki metin kararın dayanağıdır.
-    (Düzeltme turunda denetime göre düzeltildi.) Md. 19/1: "…temin
+    (Düzeltme turunda denetime göre düzeltildi.) Yön. Md. 19/1: "…temin
     edilememesi hâlinde o günkü piyasa bedeli, hasara uğratan veya kaybeden kişiden
     alınır. Kaynak bedeli ile mevcudu varsa aynısı yoksa kaybedilenin kaydı silinerek
     başka eser satın alınır." Madde, bedelden sonra kitabın bulunmasını düzenlemez; iki
-    durumda da teslim alınmış bir bedel vardır ve **bedelin kişiye iadesinin Md. 19'da
+    durumda da teslim alınmış bir bedel vardır ve **bedelin kişiye iadesinin Yön. Md. 19'da
     dayanağı yoktur** — (a) ile (b) arasında bedel bakımından bir ayrım yapılamaz.
     (a) *"Bedel teslim alındı"da (dosya okul için açık) kitap bulunursa.* Bedelin
     alınma sebebi (kaynağın temin edilememesi) ortadan kalkmıştır. Öneri: yalnız KAYIP
@@ -3085,7 +3085,7 @@ kabul edildi, uygulandı.**
     F9'dadır — madde 6); geri dönüş yalnız dolaşım durumudur. Geri dönüşün TMY 32/3
     durdurmasına bağlanması TMY'nin değil, projenin §9-10 kararıdır.
     (b) *"Bedelle başka eser alındı" ile kapanmış dosyada kitap bulunursa (F7 bilinen
-    sınır h).* Md. 19'un "kaydı silinerek" hükmü kaybı varsayar; asıl kayıttan düşme
+    sınır h).* Yön. Md. 19'un "kaydı silinerek" hükmü kaybı varsayar; asıl kayıttan düşme
     yapılmadan (nüsha hâlâ "Kayıp") kitap bulunursa kayıt henüz silinmemiştir. Öneri:
     "Kayıttan düşme önerildi"deki gibi **"Bulundu"** seçilebilsin — öneri kalkar, nüsha
     "Kayıp"tan rafa döner; bedelle alınan eser ayrıca kayıtta kalır. Kayıttan düşme
@@ -3104,12 +3104,12 @@ karşılaştırılır (`test_komisyon_belgeleri.py`, `test_yil_raporu_belgesi.py
 
 15. **E7 — ayıklama belgeleri TMY yoluna göre** (`komisyon_belgeleri.py`, ortak şablon
     `documents/komisyon_listesi.html`). Beş belge: **ayıklama teklif listesi** (kalem
-    varsa her durumda); **ayıklama tutanağı** (Md. 12/1'in "bir tutanakla tespit"i; karar
+    varsa her durumda); **ayıklama tutanağı** (Yön. Md. 12/1'in "bir tutanakla tespit"i; karar
     bağlandıktan sonra; komisyonun ayıklamadığı kalemler gerekçesiyle ayrı tabloda; imza
     karardaki başkan ve üyeler — şifreli alandan); **kayıttan düşme teklif listesi**
     (Kayıttan Düşme Teklif ve Onay Tutanağına ESAS HAZIRLIK: 27/1 ve 28 yolu ayrı tabloda,
     onaylanmayanlar ayrı; 28 yolunda TMY komisyonu yoksa üç boş imza satırı (28/1), yalnız
-    27/1 varsa komisyonsuz onay notu (10/1-e); harcama yetkilisinin "OLUR"u onaydan önce
+    27/1 varsa komisyonsuz onay notu (TMY 10/1-e); harcama yetkilisinin "OLUR"u onaydan önce
     boştur); **imha tutanağı** (28/5 şablonu — yalnız onaylı teklifte imha kararı ve etkin
     28 kalemi varsa; imha tarihi, yeri ve yöntemi elle yazılır); **devir listesi** (PDF +
     XLSX; 24/2 ve 31 notları; birden çok devralanda "Devralacak" sütunu). Basılabilirlik
@@ -3118,8 +3118,8 @@ karşılaştırılır (`test_komisyon_belgeleri.py`, `test_yil_raporu_belgesi.py
     gerekçe). Programın çıktısına "Kayıttan Düşme Teklif ve Onay Tutanağı" adı bilinçle
     VERİLMEDİ: resmî tutanak ve VİF TKYS'dedir, dipnot bunu söyler (madde 13'teki ilke).
     "İmha" yalnız imha tutanağında geçer (testli; ekranda yalnız 28/5 kutusunda).
-16. **E8, E16.** El yazması ve nadir eserler listesi: Md. 12/2 alıntısı, karar bağlanmamışsa
-    boş imza satırları, gönderim tarihi ve yazı sayısı. Bağış ön kayıt listesi: Md. 10/3
+16. **E8, E16.** El yazması ve nadir eserler listesi: Yön. Md. 12/2 alıntısı, karar bağlanmamışsa
+    boş imza satırları, gönderim tarihi ve yazı sayısı. Bağış ön kayıt listesi: Yön. Md. 10/3
     alıntısı, "Kabul / Ret" sütunu BOŞ basılır (komisyonda doldurulur); kararın sonucu bu
     listeye yazılmaz; onu karardan sonra "Bağış değerlendirme sonucu" verir (madde 13,
     kullanıcı kararı 25.09.2026). Bağışçı adı (şifreli) yalnız belgenin kendisine çözülür.
@@ -3154,7 +3154,7 @@ karşılaştırılır (`test_komisyon_belgeleri.py`, `test_yil_raporu_belgesi.py
 21. **Kılavuz ve sözlük kolu (25.09.2026).** "Ayıklama ve Nadir Eserler" bölümüne iki alt
     başlık: **"Ayıklama kayıttan düşme değildir"** (komisyon kararı ile harcama yetkilisinin
     onayı iki ayrı adım; TMY 10/1-e, 28/4) ve **"Seçim ve Ayıklama Komisyonu ve kararları"**
-    (Md. 10/1'in ilk iki cümlesi; bileşim yalnız Md. 4/1-ı'ya gönderilir, çünkü bentteki bir
+    (Yön. Md. 10/1'in ilk iki cümlesi; bileşim yalnız Yön. Md. 4/1-ı'ya gönderilir, çünkü bentteki bir
     sözcük kılavuzun kalıntı taramasına takılır; üç karar türü ve neye bağlandıkları; bağış
     kararı ve toplu kataloglama özetle — adımlar Katalog bölümünde; "kataloglama taşınır kaydı
     değildir", TMY 16/1; hurdaya ayırmayı değerlendiren 28/1 komisyonu Seçim ve Ayıklama
@@ -3188,7 +3188,7 @@ yazıldı (madde 34-35).
     bilinçli adım). `selectors_ayiklama.decided_rare_items_for_copy`.
 24. **Kullanımdaki kararın tarihi, ona dayanan kaydın tarihinden sonraya alınamaz**
     (`commissions.update_commission_decision`, D7'nin tarih yüzü). "Karardan önce olamaz"
-    kuralı (onay, gönderim, bağış edinimi — 10/1-a) yalnız bağlı kayıt yazılırken
+    kuralı (onay, gönderim, bağış edinimi — TMY 10/1-a) yalnız bağlı kayıt yazılırken
     sınanıyordu; kararın tarihi sonradan ileri alınınca geriye dönük bozuluyordu. Tarih
     ileri alınırken onaylanmış/uygulanmış teklifin onay tarihi, gönderilmiş listenin
     gönderim tarihi ve bağış ediniminin tarihi yeniden sınanır; geri almak ve sayıyı
@@ -3211,14 +3211,14 @@ yazıldı (madde 34-35).
 27. **10/1-e yorumu takdir olarak yazılır** (madde 4, §10 E7 sapma notu). Kayıttan düşme
     teklif listesinin notu "onaylanabilir … bu belge sayılıp sayılmayacağını harcama
     yetkilisi değerlendirir" der; ekran, kılavuz ve sözlük aynı dilde.
-28. **Mevzuata metinde olmayan hüküm yüklenmez.** Md. 12/1 devri 10/1-b için ister;
-    düzeye uygunsuzluğun (12/1-c) devre bağlanması ve devrin "yalnız" bu gerekçeyle
+28. **Mevzuata metinde olmayan hüküm yüklenmez.** Yön. Md. 12/1 devri 10/1-b için ister;
+    düzeye uygunsuzluğun (Yön. 12/1-c) devre bağlanması ve devrin "yalnız" bu gerekçeyle
     yapılması programındır (iletiler, yardım metni ve teklif listesi notu böyle der; belge
-    gerekçesi "(Md. 12/1-c; 10/1-b)"). Md. 12/2 ayıklama yasağı koymaz ("…ayıklanamaz;
-    listesi Genel Müdürlüğe gönderilir (Md. 12/2)"). Bağışın "kabulü" Kılavuz 2.3.3'tür,
+    gerekçesi "(Yön. Md. 12/1-c; 10/1-b)"). Yön. Md. 12/2 ayıklama yasağı koymaz ("…ayıklanamaz;
+    listesi Genel Müdürlüğe gönderilir (Yön. Md. 12/2)"). Bağışın "kabulü" Kılavuz 2.3.3'tür,
     10/3 "değerlendirilir" der. 10/4 okul kütüphanelerini bağlar ("hiçbir kütüphanede"
-    kalktı). Genel Bakış kartı Kılavuz 2.4'ün cümlesini Md. 12/1'e atfediyordu; kart artık
-    Md. 12/1'in söylediğini yazar. İletilerdeki ayar sekmesi adı "Ders Yılları" (sözlük §4.3).
+    kalktı). Genel Bakış kartı Kılavuz 2.4'ün cümlesini Yön. Md. 12/1'e atfediyordu; kart artık
+    Yön. Md. 12/1'in söylediğini yazar. İletilerdeki ayar sekmesi adı "Ders Yılları" (sözlük §4.3).
 29. **Hurdaya ayırma: imha kalem düzeyinde, 28/8, işin uzmanı.** İmha kararı teklif
     düzeyinde tek bayraktı; bütün 28 kalemleri İmha tutanağına giriyordu. `WeedingItem.destruction_decided`
     (DB kısıtı: yalnız 28 yolunda) ve onayda `destruction_items` (verilmezse onaylanan
@@ -3237,7 +3237,7 @@ yazıldı (madde 34-35).
     gizlemesi F10 ekleri K1 kararıyla — 27.09.2026 — kaldırıldı, şema 3*). Türetme testi:
     `test_yil_sonu_raporu.py::TestTamamlayiciGizleme`. Küçük bir okulda bu, kırılımın
     tamamen "—" olması demektir; bilinçlidir.
-31. **E9 "kazandırılan" yalnız Md. 10/5 yolları.** Mevcut koleksiyonun programa aktarımı
+31. **E9 "kazandırılan" yalnız Yön. Md. 10/5 yolları.** Mevcut koleksiyonun programa aktarımı
     (programın ilk yılında binlerce nüsha) "yıl içinde kazandırılan" diye raporlanıyordu.
     Toplam ve eser sayısı dört yoldan; programa aktarım ve sayım fazlası ayrı alt başlıkta
     ("Kayıt içi girişler (kazandırılan sayılmaz)"), ekranda "Kayıt içi giriş" kartı.
@@ -3252,7 +3252,7 @@ yazıldı (madde 34-35).
     yönlendirme yardım metninde.
 33. **Hasar dosyasından gelen kalem belgede ayrılır — madde 34 kararıyla TEMİZLENDİ.**
     Kayıttan düşme teklif listesi hasar önerisinden gelen kalemi "Aşırı kullanımdan
-    yıpranmış (Md. 12/1-a)" ve 5/8'in "olağan yıpranmada sorumluluk aranmaz" cümlesiyle
+    yıpranmış (Yön. Md. 12/1-a)" ve 5/8'in "olağan yıpranmada sorumluluk aranmaz" cümlesiyle
     basıyordu; hasar olağan yıpranma değildir. Ara düzeltme ("— hasar dosyasından"
     işareti, o kalem varken 5/8'in basılmaması, dayanağa Kayıp/hasar tutanağı) madde 34'ün
     (a) kararıyla gereksiz kaldı ve kaldırıldı (25.09.2026): hasar önerisi artık teklife
@@ -3269,24 +3269,24 @@ yazıldı (madde 34-35).
     `selectors_ayiklama.damage_write_off_proposals` — nüsha rafta, ödünçte, teslimde ya da
     onarımda olabilir) gerekçesiyle gösterilir ve teklife eklenemez (ileti
     `weeding.DAMAGE_PROPOSAL_MESSAGE`: "Hasar dosyasında kayıttan düşme önerilen nüsha
-    ayıklamaya konmaz (Md. 12/1 gerekçelerinden değildir); sayımda kayıttan düşülür.").
-    Engel yalnız EKLEMEDEDİR: teklif sürerken yazılan hasar önerisi komisyonun Md. 12/1
+    ayıklamaya konmaz (Yön. Md. 12/1 gerekçelerinden değildir); sayımda kayıttan düşülür.").
+    Engel yalnız EKLEMEDEDİR: teklif sürerken yazılan hasar önerisi komisyonun Yön. Md. 12/1
     gerekçesiyle verdiği kararı düşürmez (uygulanırsa nüsha ayıklamayla çıkar). Ekranda
     "Kalem ekle" penceresinin altında iki bilgi kutusu ("Kayıp nüshaların kayıttan düşme
     önerileri", "Hasar dosyalarının kayıttan düşme önerileri"). **F9 sözleşmesi:** kayıp
     ve hasar dosyasının kayıttan düşme önerisi sayımda **TMY 27/1 ve 10/1-e yolundan,
     kayıp/hasar tutanağıyla (E6), komisyonsuz — harcama yetkilisinin onayıyla** düşülür
     (kayıpta `WITHDRAWN_LOST`; hasarda F9 uygun terminal durumu belirler). Madde 33'ün ara
-    belge düzeltmesi temizlendi. Aşağıdaki metin kararın dayanağıdır. Md. 12/1-a
-    "aşırı kullanımdan dolayı yıpranan" der; bir kişinin hasara uğrattığı kaynak (Md. 19)
-    ayrı bir olgudur ve Md. 12/1'in bentlerinde hasar yoktur. Madde 6'nın kayıp için kurduğu
+    belge düzeltmesi temizlendi. Aşağıdaki metin kararın dayanağıdır. Yön. Md. 12/1-a
+    "aşırı kullanımdan dolayı yıpranan" der; bir kişinin hasara uğrattığı kaynak (Yön. Md. 19)
+    ayrı bir olgudur ve Yön. Md. 12/1'in bentlerinde hasar yoktur. Madde 6'nın kayıp için kurduğu
     gerekçe (a-ç bentleri kaybı saymaz; kayıp tutanağıyla 10/1-e'nin komisyonsuz onayı)
     hasara da uyar. *(a)* Hasar önerisi kayıptaki gibi ayıklama dışında tutulur ve TMY
     27/1 + 10/1-e yolundan (E6 Kayıp/hasar tutanağıyla komisyonsuz onay) F9 ile birlikte
     düşülür; aday listesindeki "Kayıttan düşme önerisi" hasar kalemleri ayrı bölüme geçer
     (F7 ekleri (a) ve bu belgenin madde 6'sı birlikte güncellenir). *(b)* Ayıklamada kalır;
-    hasar kaleminde belge gerekçeyi "Hasar — Kayıp/hasar tutanağı (Md. 19)" diye basar
-    (Md. 12/1 bendi yerine), 5/8'i basmaz, 27/3'ü korur ve dayanağa tutanağı ekler — madde
+    hasar kaleminde belge gerekçeyi "Hasar — Kayıp/hasar tutanağı (Yön. Md. 19)" diye basar
+    (Yön. Md. 12/1 bendi yerine), 5/8'i basmaz, 27/3'ü korur ve dayanağa tutanağı ekler — madde
     33 bunun belge kısmını zaten yapar. *Öneri:* (a) — kayıp ve hasar aynı TMY yolundan
     düşülür, Seçim ve Ayıklama Komisyonuna mevzuatta olmayan bir gerekçe sunulmaz.
 35. **Yaz ayıklaması ve raporun dönemi. KULLANICI KARARI (25.09.2026): SEÇENEK (a) —
@@ -3391,14 +3391,14 @@ gerçek yazıcıdan çıktısı ve sayım gününün kendisi saha denemesidir (F
    madde 28, 29) o turda "bulundu" sayılır.
 9. **Tamamla (32/6) ve onay (D17).** İlk turda noksan varsa sayım ikinci tura geçer; ikinci
    turun sonunda sonuçlar kesinleşir. Onay TEK işlemdir: harcama yetkilisinin adı ve onay
-   tarihi zorunlu; tarih tamamlanma gününden önce ve bugünden sonra olamaz (10/1-a: VİF
+   tarihi zorunlu; tarih tamamlanma gününden önce ve bugünden sonra olamaz (TMY 10/1-a: VİF
    dayanağından önceki tarihi taşıyamaz). Her noksan kalem onayda YENİDEN sınıflanır:
    durumu değişmiş (kütüphaneye dönmüş, ödünç verilmiş, kayıttan çıkmış) kalem düşülmez,
    "Onayda durumu değişmişti — düşülmedi" ve "Onayda durumu: …" notuyla kalır. Harcama
    yetkilisinin onaylamadığı noksan ya da hasar kalemi gerekçesiyle "Onaylanmadı" olur ve
    kayıtta kalır. Düşülecek nüshanın durumu arada değiştiyse bütün onay geri sarılır.
 10. **Kayıp ve hasar (F8 ekleri 34).** Kayıptaki nüsha bulunmazsa 32/7 ile düşülür ("Kayıp
-    (kayıttan düşüldü)"); kayıp dosyası AÇIK kalır (Md. 19 yükümlülüğü TMY çıkışından
+    (kayıttan düşüldü)"); kayıp dosyası AÇIK kalır (Yön. Md. 19 yükümlülüğü TMY çıkışından
     bağımsızdır), bulunma yolları kalkar, temin ve bedel yolları açık kalır ve eski kayda
     dokunmaz. Kayıp önerisi noksanla bağlanır; düşüldükten sonra öneri geri alınamaz. Hasar
     önerisi: sayımda bulunan (rafta ya da onarımda, açık ödünç ya da teslim yok) nüsha
@@ -3428,14 +3428,14 @@ gerçek yazıcıdan çıktısı ve sayım gününün kendisi saha denemesidir (F
     durumu değişenler. "Kayıp/hasar tutanağı" sütunu kalemi dosyaya tespit tarihiyle bağlar.
     İmzalar SAYIM KURULU ve OLUR; dipnot resmî Sayım Tutanağı, Kayıttan Düşme Teklif ve Onay
     Tutanağı ve VİF'in TKYS'de düzenlendiğini söyler. **Ödünç alanın ve teslim alanın
-    kimliği YOK** (10/1-g, 32/8) — sentetik adla PDF ve Excel taraması. Kurul ve harcama
+    kimliği YOK** (TMY 10/1-g, 32/8) — sentetik adla PDF ve Excel taraması. Kurul ve harcama
     yetkilisinin adları şifreli alandan yalnız belgeye çözülür. Excel sayfaları: Sayım
     tutanağı · Kalemler · Cetvele aktarılacak sayılar.
 14. **A8 eki (F8 ekleri 13).** Yeni sayfada "EK: TAŞINIR SAYIM VE DÖKÜM CETVELİNE AKTARILACAK
     SAYILAR": 34/1 alıntısı; önceki yıldan devir, yıl içinde giren (10/5 yolları ve sayım
     fazlası; programa aktarım ayrı satırda — taşınır girişi değildir), yıl içinde çıkan
     (ayıklama, sayım noksanı, kayıp, hasar, devir), kayda göre yıl sonu, **gelecek yıla
-    devir = sayımda bulunan miktar** (10/1-ğ), fark, fazla ve noksan; "Bu döküm Taşınır Sayım
+    devir = sayımda bulunan miktar** (TMY 10/1-ğ), fark, fazla ve noksan; "Bu döküm Taşınır Sayım
     ve Döküm Cetveli değildir; resmî cetvel TKYS'de düzenlenir." Çıkışın tarihi kayıttan
     düşmeyi onaylayan harcama yetkilisinin onay tarihidir. Sayım sürerken gelecek yıla devir
     "Sayım tamamlanınca yazılır". Fark satırı: madde 25 (KARAR: gelecek yıla devirden onayda
@@ -3654,10 +3654,10 @@ alındı ve karar aşağıda K1-K7'dedir. Hiçbir bulgu bütünüyle reddedilmed
     taşır: "Sayım fazlası — Sayım · 2026 · 21.12.2026 (TMY 17, 32/7)" (`stocktake.sayim_adi`).
     XLSX'in ek sayfasında sayılar ve özetteki mali yıl SAYI hücresidir (`#,##0`); ek satırları
     ham sayıyı taşır (`EkSatiri`).
-37. **Ekin ara sayım notu.** Cetvel yıl sonu hesabı içindir (10/1-ğ "yıl sonu hesaplarına ilişkin
+37. **Ekin ara sayım notu.** Cetvel yıl sonu hesabı içindir (TMY 10/1-ğ "yıl sonu hesaplarına ilişkin
     işlemlerinde", 32/9 "yıl sonu hesabını oluşturur"); 32/1 yıl sonu sayımını harcama
     yetkilisinin gerekli gördüğü sayımdan ayırır. Program bu ayrımı tutmadığı için ek her sayımda
-    şu paragrafı taşır: "… Bu sayım yıl sonu sayımı değilse (md. 32/1: harcama yetkilisinin
+    şu paragrafı taşır: "… Bu sayım yıl sonu sayımı değilse (TMY md. 32/1: harcama yetkilisinin
     gerekli gördüğü sayım), aşağıdaki sayılar yılın o güne kadarki durumunu gösterir ve cetvele
     aktarılmaz." "Yıl sonu sayımı" işareti K6 (KARAR: F10'a devredildi; F9'da bu koşullu
     not kalır).
@@ -3668,7 +3668,7 @@ alındı ve karar aşağıda K1-K7'dedir. Hiçbir bulgu bütünüyle reddedilmed
     K2 kararına dek ara önlemdir: TMY 32/3 durdurması sürerken Tamamlandı'da getirilen kayıp
     kitap ne okutulabilir ne dosyası kapatılabilir; onarımcıdaki kitap okutulamaz. Onaylanmama
     gerekçesinde yardım "Kişi adı yazmayın." (gerekçe tutanağa ve Excel'e basılır; sayfalar VİF'e
-    eklenip muhasebe birimine gider — 10/1-g, 32/8). Kılavuzun "sayımda okutun" cümlesi
+    eklenip muhasebe birimine gider — TMY 10/1-g, 32/8). Kılavuzun "sayımda okutun" cümlesi
     Tamamlandı'da yapılamayanı söylüyordu; düzeltildi. *K1 ve K2 KARAR'ından (25.09.2026)
     sonra ara önlem sadeleşti (madde 44, 47): kayıp uyarısı "Onaylanmadı" yerine onaydan
     ÖNCE bulunmayı söyler ("… Kitap sayım tamamlandıktan sonra getirildiyse onaydan önce
@@ -3697,7 +3697,7 @@ alındı ve karar aşağıda K1-K7'dedir. Hiçbir bulgu bütünüyle reddedilmed
     kararı bekleyen M" sayacı vardır.
 43. **Kılavuz ve sözlük.** Kılavuzun Sayım ve Kayıp ve Hasar bölümleri ile sözlük §4 ve §4.15
     yukarıdaki davranışları yazar; BENIOKU atıf haritası (şubede kayda göre almanın dayanağı
-    yok; ekin ara sayım notu — 10/1-ğ, 32/9, 32/1) güncellendi. `makemigrations --check` temiz
+    yok; ekin ara sayım notu — TMY 10/1-ğ, 32/9, 32/1) güncellendi. `makemigrations --check` temiz
     (göç değişmedi); genişletilmiş depo sızıntısı taraması bulgu vermedi.
 
 **Düzeltme turundan karara kalanlar — KARAR (25.09.2026), ANA OTURUM KARARI (öneriler kabul).**
@@ -3723,7 +3723,7 @@ alındı ve karar aşağıda K1-K7'dedir. Hiçbir bulgu bütünüyle reddedilmed
   "Onarımdan geri alınamadı; kayda göre alındı."); sayım sırasında onarımdan dönen bulunmuş
   sayılır. Tutanakta AYRI satırda: SONUÇLAR'da "Kayda göre alınan (onarımda — sayım kurulunun
   kararı)", kurul seçimi tablosunda "Onarımdaki nüsha". Dayanak metinden doğrulandı: TMY'de
-  onarıma gönderilmiş taşınırın sayımına ilişkin hüküm YOKTUR (md. 32'nin hiçbir fıkrası
+  onarıma gönderilmiş taşınırın sayımına ilişkin hüküm YOKTUR (TMY md. 32'nin hiçbir fıkrası
   onarımı anmaz — test; BENIOKU §4), bu yüzden dayanaksız ama açık ibare: "sayım kurulunun
   kararıdır; Taşınır Mal Yönetmeliğinde onarıma gönderilmiş taşınırın sayımına ilişkin
   doğrudan hüküm yoktur." (`selectors_sayim.REPAIR_NOTE`; 32/5 atfedilmez). Sayım
@@ -3743,7 +3743,7 @@ alındı ve karar aşağıda K1-K7'dedir. Hiçbir bulgu bütünüyle reddedilmed
   kapalı KALIR; ret iletisi TMY'ye dayandırılmaz: **"Sayım sürerken programa aktarım
   yapılamaz; sayım bitince aktarın."** (`tmy_kapisi.PROGRAMA_AKTARIM`,
   `PROGRAMA_AKTARIM_MESSAGE`, kod `sayim_programa_aktarim`; yolu `edinim_islemi(method)`
-  seçer). Edinim (Md. 10/5 yolları ve sayım fazlası — gerçek taşınır girişi) iletisi TMY
+  seçer). Edinim (Yön. Md. 10/5 yolları ve sayım fazlası — gerçek taşınır girişi) iletisi TMY
   32/3'e dayanmaya devam eder. Ekranda İçe Aktarma'da ve programa aktarım edinimli Hızlı
   Kayıt'ta bant "Sayım sürüyor" (`AktarimBandi`). Bilinçli sınır: Hızlı Kayıt'ın etiket ön
   denetimi (`check_label`) edinimi bilmez, durdurmada "edinim ve yeni nüsha kaydı" iletisini
@@ -3806,7 +3806,7 @@ alındı ve karar aşağıda K1-K7'dedir. Hiçbir bulgu bütünüyle reddedilmed
     `bash scripts/gates.sh` bu turda koşulmadı.
 
 **F10 ekleri (27.09.2026).** F10'da tasarımdan bilinçli sapmalar ve tasarımda yazmayan
-kararlar. İki iş kolunda (R: istatistik, Md. 7 kartı, çok okunanlar, E12, E20 — madde 1-6;
+kararlar. İki iş kolunda (R: istatistik, Yön. Md. 7 kartı, çok okunanlar, E12, E20 — madde 1-6;
 D: dışa aktarım şeması ve kipi, E17, E11, kişi dökümü, K6 işareti, A21 — madde 7-14)
 yapıldı, bütünleştirildi ve denetimden sonra bir düzeltme turundan geçti (madde 15-35).
 Kararına sunulan dört konu (K1-K4) **27.09.2026'da KULLANICI KARARI ile bağlandı ve
@@ -3815,7 +3815,7 @@ kaldırıldı (üyelik sayısı ödünç verisi değildir); K2, K3 ve K4'te bug�
 Bekleyen karar yoktur. Kod kapısı (§14.1
 F10 satırı: gidiş-dönüş, §5.10-12, profil yasağı testleri, ciltsiz süreli yayın E11'e
 girmez, E20 ve kişi dökümü yalnız yönetici kipinde, §5.10-4/5 vitrin, A21, K6) ve `bash
-scripts/gates.sh` yeşildir (madde 35). **D1'in F10 kısmı kapandı** (34/2-c + 34/3-a — madde
+scripts/gates.sh` yeşildir (madde 35). **D1'in F10 kısmı kapandı** (TMY 34/2-c + 34/3-a — madde
 11). Her atıf `docs/mevzuat/` metninden doğrulandı (atıf haritası `BENIOKU.md` §3.1, §3.2).
 E11, E12, E17, E20 ve kişi dökümünün gerçek yazıcı çıktısı F12'ye ertelendi.
 
@@ -3827,7 +3827,7 @@ E11, E12, E17, E20 ve kişi dökümünün gerçek yazıcı çıktısı F12'ye er
    `selectors_yil_raporu._dolasim` (k farklı üye eşiği + tamamlayıcı gizleme, F8 ekleri 30);
    konu ekseni dolaşımda hiç yoktur. Dönem: etkin ders yılı, başka ders yılı ya da serbest
    tarih aralığı (sınırı madde 34, K2).
-3. **Md. 7/1 bilgi kartı** (`kitap_esigi`): elde bulunan kitap nüshası 10.000'i AŞINCA Genel
+3. **Yön. Md. 7/1 bilgi kartı** (`kitap_esigi`): elde bulunan kitap nüshası 10.000'i AŞINCA Genel
    Bakış'ta; yalnız bilgi, bağlantı ve düğme yok. Sayım kuralı madde 24-25.
 4. **Çok okunanlar** (`services.populer`, `kd_katalog_populer`): gün değişimi kapısında günde
    bir; eşik pencerede en az k FARKLI üye (§5.10-12 testli); dönem penceresi vitrin, ay
@@ -3850,9 +3850,9 @@ E11, E12, E17, E20 ve kişi dökümünün gerçek yazıcı çıktısı F12'ye er
    Ad", konu — her konu ayrı giriş), TR sıralı, PDF bir eksen + XLSX üç sayfa, bölüm süzgeci.
    Büyük koleksiyonda süre TB36.
 10. **E11 Taşınır Kütüphane Defteri dökümü** (`tmy_dokumleri`): nüsha başına satır, kayıt no
-    sırasıyla; ciltletilmemiş süreli yayın GİRMEZ (kod kapısı, 10/1-a-4, 15/4); kayıttan
+    sırasıyla; ciltletilmemiş süreli yayın GİRMEZ (kod kapısı, TMY 10/1-a-4, 15/4); kayıttan
     çıkmış nüsha çıkış tarihiyle kalır.
-11. **E11 Yönetim hesabı cetveli hazırlığı** (34/2-c, 34/3-a — **D1'in F10 kısmı**; OYS'nin
+11. **E11 Yönetim hesabı cetveli hazırlığı** (TMY 34/2-c, 34/3-a — **D1'in F10 kısmı**; OYS'nin
     "10/1-m" atfı yoktur): YALNIZ "yıl sonu sayımı" işaretli ve onaylanmış sayımdan; sayılar
     `selectors_sayim.tmy_34_1`'den (E10'un ekiyle aynı), tutarlar birim fiyatı kayıtlı
     nüshalardan; not "Sayım kurulunca onaylanan Taşınır Sayım ve Döküm Cetveline dayanır;
@@ -3880,7 +3880,7 @@ kararını değiştirecek olanlar düzeltilmedi, kararına sunuldu (K1-K4).
     yoksa teslim alan) `selectors_teslim.person_case_q` adıyla genelleşti ve döküm onu
     kullanır. Test: öğretmenin dökümünde dosya ve not YOK, öğrencininkinde VAR; üyeliksiz
     teslim dosyası öğretmenindir.
-16. **Kişi dökümünün kapsamı — DÜZELTİLDİ.** Belge md. 11/a'yı alıntılıyor ama neyi
+16. **Kişi dökümünün kapsamı — DÜZELTİLDİ.** Belge KVKK md. 11/1-a'yı alıntılıyor ama neyi
     aramadığını söylemiyordu. Not eklendi (`KAPSAM_NOTU`): üyelik, ödünç, kişiye bağlı dosya
     ve teslim kayıtlarını kapsar; serbest metindeki adlar (üyeliksiz dosyanın sorumlu notu,
     kurul ve komisyon üyeleri, onaylayan, bağışçı) aranmaz. Kılavuz aynısını yazar. Sorumlu
@@ -3928,14 +3928,14 @@ kararını değiştirecek olanlar düzeltilmedi, kararına sunuldu (K1-K4).
     İptal edilmiş sayım listelenmez; doğrudan istenirse "İptal edilmiş sayımdan yönetim hesabı
     cetveli hazırlığı basılmaz." Ekran açıklaması (`YIL_SONU_ACIKLAMASI`) ve kılavuz kuralı
     söyler.
-24. **Md. 7 kartının metni — DÜZELTİLDİ.** Kart "kayıttan düşülmemiş" diyor, sözlüğün
+24. **Yön. Md. 7 kartının metni — DÜZELTİLDİ.** Kart "kayıttan düşülmemiş" diyor, sözlüğün
     "devredilmemiş"ini atlıyordu. Metin sözlükle eşit (`MD7_SAYIM_KURALI`); kayıp bildirilmiş
     ama kayıttan düşülmemiş kitap sayıya dahildir ve kart bunu SAYIYLA yazar (`lost_books`;
     "Kayıp bildirilmiş ama henüz kayıttan düşülmemiş N kitap bu sayıya dahildir."). Kaybın
     dışlanması K3'e sunuldu — karar (a): sayıda kalır.
-25. **Md. 7 sayım kuralının dayanağı — DÜZELTİLDİ.** BENIOKU ve docstring "kitap"ı
+25. **Yön. Md. 7 sayım kuralının dayanağı — DÜZELTİLDİ.** BENIOKU ve docstring "kitap"ı
     Yönetmelik 4/1-d'ye dayandırıyordu; 4/1-d "Kütüphane"nin tanımıdır ve aynı madde hem
-    dergiyi dışlamaya hem referans kaynağını dahil etmeye gerekçe olamaz (16/1-a/b de danışma
+    dergiyi dışlamaya hem referans kaynağını dahil etmeye gerekçe olamaz (Yön. 16/1-a/b de danışma
     kaynağını kitaptan ayrı bent sayar). Kural artık **programın sayım kuralı** diye yazılır:
     kaynak türü "Kitap", danışma kitapları dahil; Yönetmelik "kitap"ı tanımlamaz.
 26. **E17'de kurum yazarı — DÜZELTİLDİ.** "Millî Eğitim Bakanlığı" "Bakanlığı, Millî Eğitim"
@@ -4029,10 +4029,10 @@ seçenek ve uygulanan her maddenin başındadır. Seçenekler kayıt için oldu�
   farklı üye sayısı k'dan azken "Verilen ödünç", "Ödünç alan farklı üye" ve aylık toplamları da
   gizlemek (ekran değişir). **Öneri (a):** eşik yönetici karşısında bir gizlilik sınırı
   değildir; ekranın çıktısı yoktur ve konu ekseni yoktur.
-- **K3 — Md. 7 kartında kayıp nüsha. KULLANICI KARARI (27.09.2026): SEÇENEK (a).** Kayıp
+- **K3 — Yön. Md. 7 kartında kayıp nüsha. KULLANICI KARARI (27.09.2026): SEÇENEK (a).** Kayıp
   bildirilmiş ama kayıttan düşülmemiş kitap sayılır ve `lost_books` ile ayrıca yazılır
   (bugünkü davranış); kod değişmedi. Seçenekler: (a) Bugünkü gibi: kayıp bildirilmiş ama
-  kayıttan düşülmemiş kitap kayıtta olduğu için sayılır, kart sayısını ayrıca yazar (madde 24); (b) "elde bulunan" kaybı dışlar (Md. 7 sayısı ile istatistiğin "Elde
+  kayıttan düşülmemiş kitap kayıtta olduğu için sayılır, kart sayısını ayrıca yazar (madde 24); (b) "elde bulunan" kaybı dışlar (Yön. Md. 7 sayısı ile istatistiğin "Elde
   bulunan nüsha"sı ayrışır, sözlük satırı değişir). **Öneri (a):** kayıt, kayıttan düşme
   onayına dek nüshayı taşır (F7, F9 LOST uzlaştırma); kart bilgi verir, hüküm kurmaz.
 - **K4 — Kişi dökümünde serbest metin ve ara sayımın kesim tarihi. KULLANICI KARARI
@@ -4197,7 +4197,7 @@ alanı ve göç YOK (bu kolun hiçbir kararı veritabanına yazmaz).
   `documents/gorev_devri_notu.html` (gerçek uzunlukta veriyle en çok iki sayfa). Uçlar
   `library/` önekindedir: kütüphane uç testi bütün uçların bu önekte olmasını ister ve açık
   işler özeti kütüphane modellerini okur (`okul` `kutuphane`'yi import etmez). Notun atıfları
-  metinden doğrulandı: KVKK 12/4 (görevden ayrılınca da süren gizlilik), Yönerge 6/4 (çalışma
+  metinden doğrulandı: KVKK 12/4 (görevden ayrılınca da süren gizlilik), BSG Yönergesi 6/4 (çalışma
   sona erince şifrelerin ve donanımın iadesi, erişim haklarının kaldırılması). "İmha"
   kullanıcı metninde yok (sözlük §1): eski kâğıt "yırtılarak yok edilir".
 - **B-5 — TB17/TB23 değerlendirmesi.** DEK döndürme v1 dışında kalır (gerekçe teknik borçta:
@@ -4260,7 +4260,7 @@ küçük metin düzeltmesi dışında: K-5).
   yazar: İndirilenler'de kopya bırakmama · **son iki yedek** · saklama işleminden sonra yeni yedek
   ve öncekilerin silinmesi · görev devrinden sonra aynısı · belleği elden çıkarmadan önce silme ·
   kayıp bellekte okul müdürlüğüne bildirim (KVKK 12/5 alıntısız; bildirimin gerekip gerekmediğini
-  okul müdürlüğü değerlendirir — yedek şifrelidir). Sorumluluk Yönerge 10/5'e dayanır. "Son iki
+  okul müdürlüğü değerlendirir — yedek şifrelidir). Sorumluluk BSG Yönergesi 10/5'e dayanır. "Son iki
   yedek" programın **önerisidir** (metin "Önerilen düzen" der, okul müdürlüğü başka düzen
   belirleyebilir; `docs/mevzuat/BENIOKU.md` §4). Kullanıcı metninde "imha" yoktur (sözlük §1
   "Silme ve imha"). *("Son iki yedek" önerisi KULLANICI KARARI 27.09.2026 ile onaylandı —
@@ -4291,7 +4291,7 @@ küçük metin düzeltmesi dışında: K-5).
   provası", "Eski program, yeni veri" satırları; "Yedek" ve "Sürüm" satırları genişledi; §4.2'ye
   açılış iletilerinin başlıkları, §4.6'ya görev devrinin alan adları, §4.18'e "Ne Kalır" ve kılavuz
   ara başlıkları ile USB kuralı satırı, yeni §4.19 Güncelleme ekranı. Testler:
-  `test_bakim_kilavuz_metinleri.py` (atıflar fıkrada — KVKK 4/2-d, 7/1, 12/5, Yönerge 10/3, 10/5;
+  `test_bakim_kilavuz_metinleri.py` (atıflar fıkrada — KVKK 4/2-d, 7/1, 12/5, BSG Yönergesi 10/3, 10/5;
   süreler `LibraryPolicy`'den; kurulum §11 ↔ `desktop/errors.py`) ve `KilavuzPage.test.tsx`.
 
 **F11 ekleri — bütünleştirme (27.09.2026).** Kod ve göç değişmedi; bir test eklendi (BT-1).
@@ -4385,7 +4385,7 @@ Her düzeltme kilitleyen testle; tasarım kararını değiştiren iki kalem KB-1
   edilmemiş kaynak izlenebilir" kalktı; açık ödünç ya da kapanmamış dosyada üyelik ve bağların
   iş kapanana dek kaldığı, süresi dolmamış başka kaydı olan kişinin beklediği, A3'ün iade edilen
   ya da kayba dönüşen her ödünce (üyelik sürse de sona ermiş olsa da) uygulandığı, dosyaya bağlı
-  ödüncün dosyayla birlikte ve teslim listesinin birlikte koparıldığı yazıldı (Tebliğ md. 5/1-j).
+  ödüncün dosyayla birlikte ve teslim listesinin birlikte koparıldığı yazıldı (Aydınlatma Tebliği md. 5/1-j).
   Metin en uzun veriyle iki sayfada kaldı (test). Kılavuz aynı maddeleri yazar.
 - **D-3 — açık ya da süresi dolmamış dosyaya bağlı ödünç bekler (düşük).** Ödünç → dosya.loan →
   dosya.membership zinciri anonimleştirilmiş ödüncü kişiye bağlıyordu (sonda). Kişi bağı
@@ -4401,7 +4401,7 @@ Her düzeltme kilitleyen testle; tasarım kararını değiştiren iki kalem KB-1
   `test_gorev_devri.py::test_sinir_eski_parola_eski_baslikla_devirden_sonraki_yedegi_ve_kilidi_acar`
   sabitler). E18, kart, kurtarma anahtarı yenileme penceresi (F1 metni), kılavuz, kurulum §1.6
   ve §6.3, tasarım §4.4 ve risk 9, TB17/TB23 düzeltildi. E18'in teslim listesine ve kılavuza
-  "Kütüphane masası Windows hesabının parolası değiştirildi" (Yönerge 6/4 "erişim hakları
+  "Kütüphane masası Windows hesabının parolası değiştirildi" (BSG Yönergesi 6/4 "erişim hakları
   kaldırılır"); not `pre-parola-*` yedeğinin kendiliğinden silinmediğini de yazar. Arşivin
   üretilmesi ve DEK'ten bağımsız yedek anahtarı: KB-2.
 - **D-6 — E18 başlığı dürüst (düşük).** Açık işler basım anının sayılarıdır: "DEVİR GÜNÜ AÇIK
@@ -4431,7 +4431,7 @@ Her düzeltme kilitleyen testle; tasarım kararını değiştiren iki kalem KB-1
   adımı (kılavuz, kurulum §7) bunu söyler.
 - **D-12 — "kişisel veri içermeyen" iddiası kalktı (orta).** Aydınlatma metni, Saklama ekranının
   "Ne Kalır" kartı ve kılavuz bağı koparılan kaydın belge no ya da dosya numarasıyla arşivdeki
-  ıslak imzalı asılla eşleşebildiğini yazar; "anonim hâle getirilir (md. 7/1)" yerine "kişiyle
+  ıslak imzalı asılla eşleşebildiğini yazar; "anonim hâle getirilir (KVKK md. 7/1)" yerine "kişiyle
   bağı koparılır" (sözlük). Sözcük "anonimleştirme" sözlük terimi olarak kalır. Daha güçlü
   çözüm: KB-1.
 - **D-13 — E18 ek notu en çok 8 satır (orta).** 46 satırlık not üç, 300 satırlık yedi sayfaya
@@ -4452,8 +4452,8 @@ Her düzeltme kilitleyen testle; tasarım kararını değiştiren iki kalem KB-1
 - **D-19 — atıflar fıkranın öznesine ve koşuluna bağlandı (düşük).** KVKK 12/4'ün öznesi veri
   sorumluları ile veri işleyenlerdir (okulun personeli 3/1-ğ'deki veri işleyen değildir): metin
   kuralı onlara bağlar, "veri sorumlusu okuldur; görevi devreden de okulun bu kuralı gereği
-  açıklamaz" der. Yönerge 6/4 "çalışması sona eren kullanıcı"dır; okulda kalan kişinin görev
-  değişikliğinde "kıyasen uygulanır". Yönerge 10/5'in öznesi personeldir: kılavuz atfı
+  açıklamaz" der. BSG Yönergesi 6/4 "çalışması sona eren kullanıcı"dır; okulda kalan kişinin görev
+  değişikliğinde "kıyasen uygulanır". BSG Yönergesi 10/5'in öznesi personeldir: kılavuz atfı
   personelin cümlesine bağlar, düzeni okul müdürlüğünün belirlediğini ayrı söyler. E18,
   kılavuz, kurulum ve `docs/mevzuat/BENIOKU.md` aynı dili kullanır (testler özne ve koşulu da
   arar).
@@ -5060,7 +5060,7 @@ YOK, görevli izin listesi DEĞİŞMEDİ, yeni uç yok (dört belge ucuna kapı 
   lisans listesiyle `test_surum_yolu.py`'de eşitlenir); site indirme bölümüne aynı
   yönlendirme. Bu bir lisans metni okumasıdır, hukuki görüş değildir. *Not (doğrulanacak):*
   LGPL-2.1'in md. 4'ü, kütüphanenin nesne kodu dağıtılırken kaynağın birlikte ya da aynı
-  yerden verilmesini ister (yazılı teklif md. 6(c)'de, kütüphaneyi kullanan eser için
+  yerden verilmesini ister (yazılı teklif LGPL-2.1 md. 6(c)'de, kütüphaneyi kullanan eser için
   geçer). LGPL-2.1 metni bu depoda yoktur (derlemede `yerel-kutuphaneler/`'e girer); madde
   KB-1 (b) işinde metinden doğrulanır — MSYS2 kaynak arşivlerinin Release'e konması Windows
   için bunu da karşılar, kararlı öncesi listede kalır.
@@ -5191,12 +5191,12 @@ okulapp.org sayfaları bu kaydın dışındadır (ayrı iş kolu, okulapp.org de
   kurum adı yazılmaz" olur; ajan brifingini ana oturum kullanıcı onayıyla düzeltir (bu iş kolları
   CLAUDE.md'ye yazmadı).
 - **İA-3 — E13 okuma ödülü iç çıktısını (E20) anlatır.** Programda ödünç kaydından adlı
-  sıralamanın çıktığı tek yer aydınlatma metninde yoktu; Tebliğ md. 5/1-b (amaç ayrıca
+  sıralamanın çıktığı tek yer aydınlatma metninde yoktu; Aydınlatma Tebliği md. 5/1-b (amaç ayrıca
   aydınlatılır), 5/1-g (belirli amaç) ve 5/1-h (hukuki sebep açıkça) gereği üç yere yazıldı:
   **amaç** — okul isterse Uygulama Kılavuzu'nun 7. bölümündeki okuma ödülü önerisi için
   adayların belirlenmesi; ölçüt seçilen dönemde ödünç alınıp iade edilmiş farklı eser; sayı,
   okul no ve kitap adı basılmaz; öneri bağlayıcı değildir, ödüle okul karar verir ·
-  **hukuki sebep** — aynı md. 5/2-ç; yükümlülük Yönetmelik md. 8/1-c ("Okuma kültürünü
+  **hukuki sebep** — aynı KVKK md. 5/2-ç; yükümlülük Yön. md. 8/1-c ("Okuma kültürünü
   oluşturmaya yönelik etkinlikler düzenler.") · **kimler görür** — yalnız yönetici kipinde
   basılır, "İç kullanım" ibarelidir, okul içinde ödül kararı için kullanılır; asılmaz,
   çoğaltılmaz; Ağ Kataloğuna, panoya, yıl sonu raporuna ve velilerle paylaşılan çıktılara
@@ -5216,11 +5216,11 @@ okulapp.org sayfaları bu kaydın dışındadır (ayrı iş kolu, okulapp.org de
   taşıyordu — hücre artık `overflow-wrap: anywhere` ile kırılır, etiket sütunu %27. En uzun
   veride ikinci sayfada 13 pt, olağan veride 173 pt boş kalır (önce 11 pt / 101 pt). Testler
   (`test_dolasim_belgeleri.py`): yeni satırlar PDF metninde, "okuyan" yok; atıf
-  `docs/mevzuat`'tan (md. 8/1-c bendi, Kılavuz 7'nin öneri cümlesi); en uzun veride iki sayfa,
+  `docs/mevzuat`'tan (Yön. Md. 8/1-c bendi, Kılavuz 7'nin öneri cümlesi); en uzun veride iki sayfa,
   etiket tek satırda ve okuma ödülü satırı belgede. **KULLANICI KARARI (29.09.2026): ONAYLANDI**
   — hukuki sebep KVKK md. 5/2-ç + Okul Kütüphaneleri Yönetmeliği md. 8/1-c (görev bağlayıcı),
   yöntem Uygulama Kılavuzu 7'nin bağlayıcı olmayan önerisi (ödül yöntemi okulun tercihi); metin
-  olduğu gibi kalır. Seçilmeyen seçenek md. 5/2-f (meşru menfaat) idi: kamu kurumunun
+  olduğu gibi kalır. Seçilmeyen seçenek KVKK md. 5/2-f (meşru menfaat) idi: kamu kurumunun
   yönetmelikle verilmiş görevinde metnin geri kalanıyla tutarsız olurdu.
 - **L-1 — Logo: taslak A "Raf ve etiket" (KULLANICI KARARI 1; TB4 kapandı).** Cilt laciverti
   (#1c3259), köşeleri yuvarlatılmış karo; safran (#eea23f) raf üzerinde üç kitap sırtı (kâğıt
@@ -5440,7 +5440,7 @@ YOK, program kodu değişmedi.
 | S12 | Kütüphane bilgisayarının demirbaş kaydı | Kullanıcı |
 | S13 | UPS önerisi (elektrik kesintisi) | Okul yönetimi |
 | S14 *(23.09.2026)* | **Bakanlık kataloğu ucunun kullanım izni ve atıf kuralı** için Kültür ve Turizm Bakanlığı Kütüphaneler ve Yayımlar Genel Müdürlüğü'ne yazılı soru: (a) 210 portundaki SRU ucu okul kütüphanelerince kullanılabilir mi, (b) belgeli ve kalıcı bir uç ile atıf/lisans koşulu var mı. Uç bugün belgesizdir (§8.5, TB20); yanıt gelene kadar yalnız tek tek sorgu yapılır, toplu indirme ve yeniden dağıtım yapılmaz | Kullanıcı |
-| S15 *(23.09.2026)* | **İki adresin okul ağından erişilebilirliğini BTR ile sınama** (§8.5 künye getirme buna bağlıdır): `Test-NetConnection koha.ekutuphane.gov.tr -Port 210` ve `Test-NetConnection openlibrary.org -Port 443`. Geçmezse erişim talebi Yardım Masası'ndan açılır (Yönerge 11/12); hiç açılmazsa yalnız çevrimdışı dosya yolu kalır. Komutlar BTR bilgi notunda ve kurulum kılavuzunda verilir | Kullanıcı + BTR |
+| S15 *(23.09.2026)* | **İki adresin okul ağından erişilebilirliğini BTR ile sınama** (§8.5 künye getirme buna bağlıdır): `Test-NetConnection koha.ekutuphane.gov.tr -Port 210` ve `Test-NetConnection openlibrary.org -Port 443`. Geçmezse erişim talebi Yardım Masası'ndan açılır (BSG Yönergesi 11/12); hiç açılmazsa yalnız çevrimdışı dosya yolu kalır. Komutlar BTR bilgi notunda ve kurulum kılavuzunda verilir | Kullanıcı + BTR |
 
 ---
 
@@ -5480,7 +5480,7 @@ YOK, program kodu değişmedi.
 |---|---|---|---|
 | 1 | Tahta VLAN erişimi okulun kontrolünde değil | Tahtalar aylarca bekleyebilir | S1/S2 erken yapılır · okul bilgisayarlarından erişim bağımsız · saha kapısı F12'ye ertelenir |
 | 2 | Bakanlık sistemi zorunlu hâle gelir | Yerel ödünç çift iş olur | Çıkış planı (§3) · dışa aktarım · katalog/etiket/sayım/komisyon çıktılarının bağımsız değeri |
-| 3 | **U10:** ilçe ya da Bakanlık, port açmayı Yönerge 11/22 kapsamında izne bağlı sayar | Ağ kataloğu kapatılır | Program ağ kataloğu olmadan tam çalışır · BTR notu ilçe yazısına ek olarak hazır |
+| 3 | **U10:** ilçe ya da Bakanlık, port açmayı BSG Yönergesi 11/22 kapsamında izne bağlı sayar | Ağ kataloğu kapatılır | Program ağ kataloğu olmadan tam çalışır · BTR notu ilçe yazısına ek olarak hazır |
 | 4 | Tepsi + pywebview uyumu (özellikle Qt) | Açılış ya da kapanış sorunu | F0 spike'ı · Linux'ta küçültme yedeği |
 | 5 | hiddenimports körlüğü (segno, pystray) | Paket sahada çöker | Dört halka + masaüstü zinciri + `--bagimlilik-duman` |
 | 6 | Güvenlik duvarında kalıntı kural ya da üçüncü parti güvenlik duvarı | Katalog erişilmez | Beş madde denetimi · kurulumda temizlik · belge |
@@ -5543,7 +5543,7 @@ yazılmaz.
 
 | Dosya | İçerik |
 |---|---|
-| `CLAUDE.md` | Altın kurallar: iki yüzey değişmezleri (§4.1), katalog alanları şifrelenmez, kör indeks, kip fail-closed, profil yasağı kuralları (§3), Md. 18 süre sabit, sayım durdurma isteğe bağlı, TR arama, tarih ve büyük harf tuzakları, dört halka + masaüstü bağımlılık zinciri · "bulgu DEĞİL" tablosu |
+| `CLAUDE.md` | Altın kurallar: iki yüzey değişmezleri (§4.1), katalog alanları şifrelenmez, kör indeks, kip fail-closed, profil yasağı kuralları (§3), Yön. Md. 18 süre sabit, sayım durdurma isteğe bağlı, TR arama, tarih ve büyük harf tuzakları, dört halka + masaüstü bağımlılık zinciri · "bulgu DEĞİL" tablosu |
 | `AGENTS.md` | CLAUDE.md'ye işaret |
 | `docs/tasarim/2026-09-21-genel-tasarim.md` | Bu belge |
 | `docs/kesif/2026-09-21-kesif-raporlari.md` · `2026-09-21-tasarim-denetimi.md` | Kanıt ve denetim |
@@ -5572,11 +5572,11 @@ sınandı. Sonuç: **124 bulgu, hiçbiri çürütülmedi.** Ayrıntı:
 
 - **Mevzuat okuması.**
   - "Bakanlıkça belirlenen" ifadesinin iki ayrı konusu ayrıldı (9/2 ile 8/1-a ve 11/1).
-  - Md. 18'deki süre sabit (15 gün) kabul edildi.
+  - Yön. Md. 18'deki süre sabit (15 gün) kabul edildi.
   - TMY 32/3 isteğe bağlı durdurma olarak yazıldı; iade hiçbir zaman kilitlenmiyor.
   - Ödünç TMY'de giriş-çıkış değil (13/1, 23/4).
   - Ayıklama gerekçeleri TMY yollarına bağlandı (27/28/24/31).
-  - Yönerge 11/7'nin lafzı ("aktif ağ cihazı") düzeltildi; 5/11, 11/16, 11/22,
+  - BSG Yönergesi 11/7'nin lafzı ("aktif ağ cihazı") düzeltildi; 5/11, 11/16, 11/22,
     11/8 ve 11/23 eklendi.
   - Kılavuz ve TMY atıf hataları düzeltildi.
 - **Güvenlik.**
@@ -5627,9 +5627,9 @@ sınandı. Sonuç: **124 bulgu, hiçbiri çürütülmedi.** Ayrıntı:
 - TMY 32/3 durdurması ile "hizmet arası" ayrıldı;
 - teslimin sayımdaki yeri kıyas diliyle yazıldı;
 - iade tarihi kaydırmasının iki ayrı dayanağı yazıldı (TBK 93'e kıyas / okul tercihi);
-- Md. 13/1 ifadesi düzeltildi;
-- E7 eşlemesi düzeltildi (10/1-e, 10/1-b devri);
-- E10 atfı (10/1-g) ve E11 süreli yayın kuralı eklendi;
-- Yönerge 4/1-s tanımı ve 11/9 notu yazıldı;
+- Yön. Md. 13/1 ifadesi düzeltildi;
+- E7 eşlemesi düzeltildi (TMY 10/1-e, Yön. 10/1-b devri);
+- E10 atfı (TMY 10/1-g) ve E11 süreli yayın kuralı eklendi;
+- BSG Yönergesi 4/1-s tanımı ve 11/9 notu yazıldı;
 - Inno'da tek kapatma yolu seçildi;
 - bind/connect terimleri tutarlı hâle getirildi.

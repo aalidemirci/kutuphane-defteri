@@ -54,8 +54,8 @@ def _class_label(class_level: int, class_section: str) -> str:
 class SchoolLevel(models.TextChoices):
     """Okulun kademesi (tasarım §3 "Okul türü", §6.1 `SchoolConfig.kademe`).
 
-    Md. 19 kayıp bedeli yalnız ortaöğretimde uygulanır; ilkokulda sınıf
-    kitaplığı zorunludur (Md. 4/1-i, 5/1). Bu kurallar F6/F7'de buna bağlanır.
+    Yön. Md. 19 kayıp bedeli yalnız ortaöğretimde uygulanır; ilkokulda sınıf
+    kitaplığı zorunludur (Yön. Md. 4/1-i, 5/1). Bu kurallar F6/F7'de buna bağlanır.
     F1'de kademe sınıf seviyelerini KISITLAMAZ (1-12 okul içi sabit kalır).
     """
 
@@ -288,7 +288,7 @@ class Holiday(BaseModel):
 class MemberKind(models.TextChoices):
     """Personelin üye türü (sözlük: "öğretmen" / "diğer personel").
 
-    Md. 18 sayı sınırı (öğretmen 5) ve diğer personele ödünç kararı (F6) buna
+    Yön. Md. 18 sayı sınırı (öğretmen 5) ve diğer personele ödünç kararı (F6) buna
     bağlanır. Şifrelenmez (tasarım §6.3 "açık kalanlar"). Unvanın yerini
     ALMAZ: e-Okul'daki görev metni yalnız bu iki değerden birini seçmek için
     aktarım sırasında geçici okunur, saklanmaz (C sözleşmesi, F1 eki).

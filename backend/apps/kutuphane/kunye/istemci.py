@@ -3,7 +3,7 @@
 **Yeni bağımlılık YOKTUR** (CLAUDE.md §2-10): `urllib.request` kullanılır.
 Seçim tesadüfi değil, §8.5-7'nin gereğidir: `requests`/`httpx` gövdesi
 `certifi` ile gelir ve **sistem sertifika deposunu görmez**; MEBNET'te SSL
-denetimli proxy vardır ve istemcilere MEB kök sertifikası kurulur (Yönerge
+denetimli proxy vardır ve istemcilere MEB kök sertifikası kurulur (BSG Yönergesi
 11/19). `certifi` ile çalışan bir istemci tam da hedeflenen ağda sessizce
 patlardı. `ssl.create_default_context()` Windows'ta sistem deposunu, Pardus'ta
 OpenSSL'in sistem yollarını okur; `ProxyHandler()` de sistem/ortam proxy'sini.

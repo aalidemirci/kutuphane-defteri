@@ -1,9 +1,9 @@
 {% extends "documents/base.html" %}
-{% comment %}Kayıp/hasar tutanağı (E6; tasarım §9-9, Md. 19) — bağlam
+{% comment %}Kayıp/hasar tutanağı (E6; tasarım §9-9, Yön. Md. 19) — bağlam
 apps/kutuphane/teslim_belgeleri.py::case_report_context'ten gelir.
 
 Kurumsal biçim: antet, tespit cümlesi, kaynak, ilgili kişi, çözüm, imza alanları.
-Kişinin adı şifreli alandan çözülür (yalnız yönetici kipinde basılır). Md. 19
+Kişinin adı şifreli alandan çözülür (yalnız yönetici kipinde basılır). Yön. Md. 19
 alıntısı ve tahsilat notu YALNIZ ortaöğretimde basılır (`md19`, `payment_note`
 boşsa bölüm yoktur). Program tahsilat yapmaz; disiplin süreci anılmaz. "zayi",
 "telef", "borç" ve "ceza" sözcükleri kullanılmaz (sözlük).
@@ -11,7 +11,7 @@ boşsa bölüm yoktur). Program tahsilat yapmaz; disiplin süreci anılmaz. "zay
 Tek sayfa bütçesi gerçek uzunlukta veriyle testlidir (test_teslim_belgeleri.py:
 en uzun kaynak adı ve yazar, 64 karakterlik TKYS kodu, satır satır yazılmış 500
 karakterlik sorumlu notu). Sorumlu notunun satır sonları bağlamda boşluğa iner.
-ÇÖZÜM bölümü, Md. 19 alıntısı ve imza alanları TEK kutudadır (`.kapanis`,
+ÇÖZÜM bölümü, Yön. Md. 19 alıntısı ve imza alanları TEK kutudadır (`.kapanis`,
 bölünmez): sayfa taşsa bile imzalar içerikten ayrı bir sayfaya tek başına düşmez.
 `text-transform` YOK.{% endcomment %}
 {% block extra_style %}

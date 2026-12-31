@@ -1,4 +1,4 @@
-"""Yıl sonu kütüphane raporu (F8 — Md. 12/1, Kılavuz 2.4; E9 verisi).
+"""Yıl sonu kütüphane raporu (F8 — Yön. Md. 12/1, Kılavuz 2.4; E9 verisi).
 
 Kod kapısı: **E9'da kişisel veri yok** — `TestKisiselVeriYok` sentetik adlarla
 (öğrenci, öğretmen, bağışçı, komisyon, harcama yetkilisi, sorumlu notu) dolu bir
@@ -327,7 +327,7 @@ class TestTamamlayiciGizleme:
             for _ in range(5):
                 odunc_ver(uye(ogrenci(class_level=duzey)))
         duzeysiz = uye(ogrenci(class_level=None))
-        for _ in range(3):  # Md. 18 sayı sınırı
+        for _ in range(3):  # Yön. Md. 18 sayı sınırı
             odunc_ver(duzeysiz)
 
         dolasim = selectors_yil_raporu.annual_review_stats(etkin_yil())["circulation"]

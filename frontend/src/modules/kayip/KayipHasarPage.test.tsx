@@ -1,4 +1,4 @@
-// Kayıp ve Hasar sayfası (F7, Md. 19, D3): çözülmemiş dosyalar varsayılan; satır dosya
+// Kayıp ve Hasar sayfası (F7, Yön. Md. 19, D3): çözülmemiş dosyalar varsayılan; satır dosya
 // ayrıntısını açar; `?dosya=` doğrudan açar; dosya açma pencereleri; tahsilat dili yok.
 
 import { render, screen, waitFor, within } from "@testing-library/react";
@@ -114,7 +114,9 @@ describe("KayipHasarPage", () => {
     kayip.listele.mockResolvedValue({ ...sayfa([]), price_options_available: true });
     ciz();
     expect(
-      await screen.findByText(/piyasa bedeli yalnız kaydedilir \(Yönetmelik Md\. 19\)/),
+      await screen.findByText(
+        /piyasa bedeli yalnız kaydedilir \(Okul Kütüphaneleri Yönetmeliği Md\. 19\)/,
+      ),
     ).toBeInTheDocument();
     expect(
       screen.getByText(/bedel teslim alınınca kişinin açık işi biter, dosya okulun açık işi/),

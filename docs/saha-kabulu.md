@@ -514,7 +514,7 @@ Saha gerçeği: okulların çoğunda hazır liste yoktur ve asıl geçiş yolu *
   - *Yap:* Kişiler → **Kart Basımı** → şube seç → **Kesim çizgisi bas** → **Önizle** →
     gerçek boyutta basın → **Basıldı olarak işaretle**. Kartları kesin.
   - *Gör:* A4'te 2 × 5 kart (85 × 54 mm), kesim çizgileri kartı ortalar; öğrenci ve
-    öğretmen kartında Md. 20 konum notu, diğer personelin kartında atıfsız not.
+    öğretmen kartında Okul Kütüphaneleri Yönetmeliği Md. 20 konum notu, diğer personelin kartında atıfsız not.
   - *Kaynak:* E2 (§16).
 - [ ] **9.3 Kart barkodu okunur**
   - *Yap:* Dolaşım Masası'nda 5 kartı okutun.
@@ -530,7 +530,7 @@ Saha gerçeği: okulların çoğunda hazır liste yoktur ve asıl geçiş yolu *
   - *Yap:* Dolaşım Masası'nda üye kartını, sonra 8.5'te kaydettiğiniz bir kitabın kütüphane
     etiketini okutun; ardından aynı kitabı kart okutmadan okutun.
   - *Gör:* "Ödünç verildi."; iade tarihi bugünden 15 gün sonra (kapalı güne düşerse izleyen
-    açık güne kayar ve bu "Md. 18 gereği" diye sunulmaz); ikinci okutma "İade alındı."
+    açık güne kayar ve bu "Okul Kütüphaneleri Yönetmeliği Md. 18 gereği" diye sunulmaz); ikinci okutma "İade alındı."
 - [ ] **10.2 Sayı sınırı ve ödünç verilmeyen kaynak**
   - *Yap:* Bir öğrenciye 4. kitabı, bir öğretmene 6. kitabı vermeyi deneyin (8.3'te
     etiketlenen Sanat nüshaları ve 8.5'teki kitaplar); 8.3'te etiketlenen bir Danışma

@@ -1,4 +1,4 @@
-// Bağış ön kayıtları (Md. 10/3) — gelen bağış kataloğa HEMEN girmez.
+// Bağış ön kayıtları (Yön. Md. 10/3) — gelen bağış kataloğa HEMEN girmez.
 //
 // Akış: okula bağış gelir → kitaplar ön kayda yazılır (nüsha AÇILMAZ) → Seçim ve
 // Ayıklama Komisyonu kararı girilir → kabul edilen kalemler TEK İŞLEMDE
@@ -11,7 +11,7 @@
 //
 // F8: (1) Bağış ön kayıt listesi (E16) komisyona sunulmak üzere ayrıntı penceresinden
 // basılır. (2) Edinim tarihi verilmezse komisyon kararının tarihi ile geliş tarihinin
-// geç olanıdır; karardan ve gelişten önce, bugünden sonra olamaz (TMY 10/1-a, Md. 10/3 —
+// geç olanıdır; karardan ve gelişten önce, bugünden sonra olamaz (TMY 10/1-a, Yön. Md. 10/3 —
 // kural sunucuda). (3) Kabul edilen kalem katalogda zaten varsa yeni eser açılmaz,
 // nüshalar o esere eklenir: birebir eşleşme kendiliğinden bağlanır ("Yeni eser aç" ile
 // ayrılabilir), şüpheli aday kendiliğinden bağlanmaz ("… eserine nüsha ekle" ile seçilir;
@@ -399,8 +399,8 @@ function OnKayitAyrintisi({
             <div className="min-w-0">
               <p className="text-label-large text-on-surface">{BAGIS_LISTESI_BELGESI}</p>
               <p className="text-body-small text-on-surface-variant">
-                Seçim ve Ayıklama Komisyonuna sunulur (Yönetmelik Md. 10/3); “Kabul / Ret” sütunu
-                komisyonda doldurulur.
+                Seçim ve Ayıklama Komisyonuna sunulur (Okul Kütüphaneleri Yönetmeliği Md. 10/3);
+                “Kabul / Ret” sütunu komisyonda doldurulur.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">

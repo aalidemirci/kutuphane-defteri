@@ -385,7 +385,7 @@ export const ARA_SAYIM_ADI = "Ara sayım — sayılar cetvele aktarılmaz";
 export const YIL_SONU_SAYIMI = "Yıl sonu sayımı";
 export const YIL_SONU_ACIKLAMASI =
   "Taşınır Mal Yönetmeliği yıl sonu sayımını harcama yetkilisinin gerekli gördüğü sayımdan " +
-  `ayırır (md. 32/1). Sayım tutanağının ekindeki “${EK_ADI}” ve yönetim hesabı cetveli ` +
+  `ayırır (aynı Yönetmelik md. 32/1). Sayım tutanağının ekindeki “${EK_ADI}” ve yönetim hesabı cetveli ` +
   "hazırlığı yalnız yıl sonu sayımından basılır; işaretsiz sayımın eki " +
   `“${ARA_SAYIM_ADI}” başlığını alır. Bir mali yılın tek yıl sonu sayımı olur. İşaret sayım ` +
   "onaylanana dek değiştirilebilir.";

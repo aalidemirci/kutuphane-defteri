@@ -187,11 +187,11 @@ def test_kilavuz_32_1_ifadesini_kisaltmadan_yazar() -> None:
 
 
 def test_hizmet_arasi_icin_13_1_odunc_saymaz() -> None:
-    """ "Ödünç, yönetmeliğin saydığı giriş ve çıkış hâllerinden değildir (md. 13/1)": fıkra
+    """ "Ödünç, yönetmeliğin saydığı giriş ve çıkış hâllerinden değildir (TMY md. 13/1)": fıkra
     giriş ve çıkış hâllerini sayar, ödünç aralarında yoktur."""
     fikra = _fikra(_TMY, 13, 1)
     assert "ödünç" not in fikra.casefold()
-    assert "ödünç, yönetmeliğin saydığı giriş ve çıkış hâllerinden değildir (md. 13/1)" in (
+    assert "ödünç, yönetmeliğin saydığı giriş ve çıkış hâllerinden değildir (TMY md. 13/1)" in (
         _bolum("sayim")
     )
 
@@ -241,7 +241,7 @@ _ATIFLAR: tuple[tuple[str, Path, int, int, tuple[str, ...]], ...] = (
     ),
     # "başkan + taşınır kayıt yetkilisi + en az üç kişilik sayım kurulu"
     (
-        "(md. 32/2)",
+        "(TMY md. 32/2)",
         _TMY,
         32,
         2,
@@ -254,7 +254,7 @@ _ATIFLAR: tuple[tuple[str, Path, int, int, tuple[str, ...]], ...] = (
     # "okuyucuya verilen kütüphane materyali Taşınır Teslim Belgesi düzenlenmeden ödünç takip
     # sistemiyle izlenir"
     (
-        "(md. 23/4)",
+        "(TMY md. 23/4)",
         _TMY,
         23,
         4,
@@ -266,7 +266,7 @@ _ATIFLAR: tuple[tuple[str, Path, int, int, tuple[str, ...]], ...] = (
     ),
     # sınıf kitaplığı ortak kullanım alanı gibi yerinde; öğretmende kişilere verilen miktar
     (
-        "md. 32/5'in birinci cümlesine kıyasen",
+        "TMY md. 32/5'in birinci cümlesine kıyasen",
         _TMY,
         32,
         5,
@@ -276,10 +276,10 @@ _ATIFLAR: tuple[tuple[str, Path, int, int, tuple[str, ...]], ...] = (
         ),
     ),
     # "bulunamayan kitaplar bir kez daha aranır"
-    ("(md. 32/6)", _TMY, 32, 6, ("bir kez daha tekrarlanır",)),
+    ("(TMY md. 32/6)", _TMY, 32, 6, ("bir kez daha tekrarlanır",)),
     # "noksan için KDTOT ve VİF, fazla için VİF düzenlettirilerek … uygunluğu sağlanır"
     (
-        "(md. 32/7)",
+        "(TMY md. 32/7)",
         _TMY,
         32,
         7,
@@ -314,10 +314,10 @@ _ATIFLAR: tuple[tuple[str, Path, int, int, tuple[str, ...]], ...] = (
     ),
     ("(TMY md. 10/1-g, 32/8)", _TMY, 32, 8, ("muhasebe birimine gönderilir",)),
     # "taşınır kodu düzeyindeki resmî Sayım Tutanağı"
-    ("(md. 10/1-g)", _TMY, 10, 1, ("Sayım Tutanağına Taşınır Kodu düzeyinde kaydedilir",)),
+    ("(TMY md. 10/1-g)", _TMY, 10, 1, ("Sayım Tutanağına Taşınır Kodu düzeyinde kaydedilir",)),
     # "cetveli … sayım kurulu düzenler; sayım kurulu ile taşınır kayıt yetkilisi imzalar"
     (
-        "(md. 32/9)",
+        "(TMY md. 32/9)",
         _TMY,
         32,
         9,
@@ -328,7 +328,7 @@ _ATIFLAR: tuple[tuple[str, Path, int, int, tuple[str, ...]], ...] = (
     ),
     # "“Gelecek Yıla Devir” = “Sayımda Bulunan Miktar”"
     (
-        "(md. 10/1-ğ)",
+        "(TMY md. 10/1-ğ)",
         _TMY,
         10,
         1,
@@ -338,10 +338,10 @@ _ATIFLAR: tuple[tuple[str, Path, int, int, tuple[str, ...]], ...] = (
         ),
     ),
     # hizmet arası: "ödünç giriş ve çıkış hâllerinden değildir" (olumsuzu ayrı testte)
-    ("(md. 13/1)", _TMY, 13, 1, ("teslim alındığında giriş", "çıkış kaydedilir")),
+    ("(TMY md. 13/1)", _TMY, 13, 1, ("teslim alındığında giriş", "çıkış kaydedilir")),
     # hizmet arasının tutanaktaki dayanağı: "önlem almak sayım kurulunun görevidir"
     (
-        "(md. 32/3, ikinci cümle)",
+        "(TMY md. 32/3, ikinci cümle)",
         _TMY,
         32,
         3,
@@ -349,7 +349,7 @@ _ATIFLAR: tuple[tuple[str, Path, int, int, tuple[str, ...]], ...] = (
     ),
     # "kasıt, kusur, ihmal ya da tedbirsizliği harcama yetkilisi değerlendirir"
     (
-        "(md. 27/3)",
+        "(TMY md. 27/3)",
         _TMY,
         27,
         3,
@@ -357,7 +357,7 @@ _ATIFLAR: tuple[tuple[str, Path, int, int, tuple[str, ...]], ...] = (
     ),
     # fazlanın kayda esas değeri
     (
-        "(md. 17/1, ikinci cümle)",
+        "(TMY md. 17/1, ikinci cümle)",
         _TMY,
         17,
         1,
@@ -368,7 +368,13 @@ _ATIFLAR: tuple[tuple[str, Path, int, int, tuple[str, ...]], ...] = (
     ),
     # "iade hiçbir durumda durmaz" — iade otomasyon üzerinden alınır (alıntısız: fıkra
     # kılavuzun yasak sözcüğünü taşır)
-    ("(Yönetmelik Md. 23/1-c)", _YONETMELIK, 23, 1, ("c) Kaynak teslim edildiğinde",)),
+    (
+        "(Okul Kütüphaneleri Yönetmeliği Md. 23/1-c)",
+        _YONETMELIK,
+        23,
+        1,
+        ("c) Kaynak teslim edildiğinde",),
+    ),
 )
 
 
@@ -423,7 +429,7 @@ def test_kilavuz_sinif_kitapliginda_kayda_gore_alma_olmadigini_yazar() -> None:
 
 def test_kilavuz_onarimdaki_nushanin_dayanagini_uydurmaz() -> None:
     """K2 (25.09.2026): TMY'de onarıma gönderilmiş taşınırın sayımına ilişkin hüküm yok —
-    kılavuz ve dayanak metni 32/5'i atfetmez, bunu açıkça söyler. Sayımın maddesinde (md. 32)
+    kılavuz ve dayanak metni 32/5'i atfetmez, bunu açıkça söyler. Sayımın maddesinde (TMY md. 32)
     hiçbir fıkrada "onarım" sözcüğü yoktur (BENIOKU §4)."""
     metin = _bolum("sayim")
     assert selectors_sayim.REPAIR_NOTE.split("; ", 1)[1].rstrip(".") in metin

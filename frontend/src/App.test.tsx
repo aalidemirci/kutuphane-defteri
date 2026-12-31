@@ -125,7 +125,7 @@ vi.mock("./modules/sayim/api", async (importOriginal) => {
   return { ...actual, sayimApi: { ...actual.sayimApi, ...sayimApiMock } };
 });
 
-// Raporlar (F10) kendi uçlarına gider; burada yalnız rota ve başlık. Genel Bakış'ın Md. 7/1 ve
+// Raporlar (F10) kendi uçlarına gider; burada yalnız rota ve başlık. Genel Bakış'ın Yön. Md. 7/1 ve
 // çok okunanlar kartları özet beklemede kaldığı için çizilmez.
 const raporlarApiMock = vi.hoisted(() => ({ istatistik: vi.fn(), pano: vi.fn() }));
 vi.mock("./modules/raporlar/api", async (importOriginal) => {

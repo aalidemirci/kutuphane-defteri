@@ -31,9 +31,9 @@ Bu hazırlıkları kurulumdan önce yapın; sonradan değiştirmek zahmetlidir.
 
 ### 1.1 Bilgisayar okul demirbaşı olmalı
 
-Program **yalnız kurum demirbaşı bir bilgisayara** kurulur (Bilgi ve Sistem
-Güvenliği Yönergesi md. 11/8, 11/23). Kurulum sihirbazı "bu bilgisayar okul
-demirbaşıdır" onayını ister; bilgisayarın demirbaş no'su isteğe bağlıdır.
+Program **yalnız kurum demirbaşı bir bilgisayara** kurulur
+(Bilgi ve Sistem Güvenliği Yönergesi md. 11/8, 11/23). Kurulum sihirbazı "bu
+bilgisayar okul demirbaşıdır" onayını ister; bilgisayarın demirbaş no'su isteğe bağlıdır.
 Kişisel bilgisayara kurmayın.
 
 ### 1.2 Kütüphane masası için ayrı Windows hesabı (önerilir)
@@ -135,9 +135,9 @@ değiştirin** ve yenisini görevi devredene vermeyin (§1.2). Devirden sonra ye
 şifreli yedek alıp USB'ye koyun ve devirden önce alınmış USB yedeklerini silin (§6.3).
 Eski anahtar kâğıdını "Eski anahtar — <tarih> öncesi yedekler için" diye ayrı zarfta
 saklayın; o yedekler kalmayınca kâğıdı yırtarak yok edin (gizli bilgi içeren atık
-evrak yok edilir — Yönerge md. 10/3). Çalışması sona eren kullanıcı bilişim
+evrak yok edilir — Bilgi ve Sistem Güvenliği Yönergesi md. 10/3). Çalışması sona eren kullanıcı bilişim
 sistemlerinin kullanımına yönelik şifreleri iade eder, erişim hakları kaldırılır
-(Yönerge md. 6/4); okulda kalan kişinin görev değişikliğinde bu kural kıyasen
+(Bilgi ve Sistem Güvenliği Yönergesi md. 6/4); okulda kalan kişinin görev değişikliğinde bu kural kıyasen
 uygulanır. Görevi devreden eski parolayı hiçbir yerde saklamaz. Veri sorumluları ile
 veri işleyenler öğrendikleri kişisel verileri Kanuna aykırı olarak başkasına
 açıklayamaz ve işleme amacı dışında kullanamaz, bu görevden ayrıldıktan sonra da
@@ -482,13 +482,13 @@ değiştirir; kayıtların eski hâli bir süre daha yedeklerde kalır:
 **USB bellekteki yedekler okulun sorumluluğundadır.** Program onlara ulaşamaz ve
 onları silemez; saklanmalarının ve silinmelerinin düzenini okul müdürlüğü belirler.
 Personel USB bellekteki ve harici diskteki bilgilerin güvenliğini sağlar; bu
-ortamlara konan önemli veri şifrelenerek saklanır (Bilgi ve Sistem Güvenliği
-Yönergesi md. 10/5). Önerilen düzen (okul müdürlüğü başka bir düzen belirleyebilir):
+ortamlara konan önemli veri şifrelenerek saklanır
+(Bilgi ve Sistem Güvenliği Yönergesi md. 10/5). Önerilen düzen (okul müdürlüğü başka bir düzen belirleyebilir):
 
 1. İndirilen yedek bilgisayarın İndirilenler klasörüne düştüyse USB belleğe
    **taşıyın**; bilgisayarda kopya bırakmayın, Geri Dönüşüm Kutusu'nu da denetleyin.
    Yedeği e-postayla göndermeyin, ortak klasöre ya da bulut depolama hizmetine
-   koymayın (Yönerge md. 11/23).
+   koymayın (Bilgi ve Sistem Güvenliği Yönergesi md. 11/23).
 2. USB bellekte **son iki yedeği** tutun; yenisini alınca daha eskilerini silin.
 3. **Saklama işleminden sonra** yeni bir şifreli yedek alın ve işlemden önce alınmış
    USB yedeklerini silin: eski yedekler silinen kayıtları taşımayı sürdürür.
@@ -678,8 +678,8 @@ yerel ağdan gelen bağlantıya izin verilmelidir.
   adresine) sabit adres ayırır (teknik adı: DHCP rezervasyonu) ya da bunu yetkili
   birimden ister. Kütüphane
   yöneticisi bilgisayarın adresini elle değiştirmez: IP ve MAC adresi yalnız
-  Bakanlıkça yetkilendirilmiş kişilerce değiştirilir (Bilgi ve Sistem
-  Güvenliği Yönergesi md. 11/6).
+  Bakanlıkça yetkilendirilmiş kişilerce değiştirilir
+  (Bilgi ve Sistem Güvenliği Yönergesi md. 11/6).
 - **Adres değişirse** afiş ve yer imleri eski adresi gösterir. Program gün
   değişiminde adresi denetler; son basılan afişteki adresten farklıysa Ağ
   Doktoru'nun "Katalog Durumu" kartında "Bu bilgisayarın IP adresi değişti
@@ -775,7 +775,7 @@ Test-NetConnection openlibrary.org -Port 443
   geri aktarabilirsiniz.
 
 **Kütüphane bilgisayarına telefon, mobil modem ya da kişisel erişim noktası
-bağlayarak internet almayın**; Yönerge md. 11/18 bunu açıkça yasaklar. Çözüm
+bağlayarak internet almayın**; Bilgi ve Sistem Güvenliği Yönergesi md. 11/18 bunu açıkça yasaklar. Çözüm
 ayrı bir cihazdır, aynı cihaza ikinci hat değildir.
 
 ## 9. İndirilen dosyayı doğrulama

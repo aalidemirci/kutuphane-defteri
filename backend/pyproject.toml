@@ -11,7 +11,9 @@
 target-version = "py312"
 line-length = 100
 src = ["."]
-extend-exclude = ["*/migrations/*"]
+# `scripts/mevzuat/`: mevzuat denetçisinin çekirdeği evrakmotoru'dan aynen alınır, burada
+# biçimlenmez (projeye özel tek dosya `mevzuat_proje.py`).
+extend-exclude = ["*/migrations/*", "**/scripts/mevzuat/*"]
 
 [tool.ruff.lint]
 # E/F: pyflakes+pycodestyle, I: isort, UP: pyupgrade, B: bugbear,
@@ -32,7 +34,7 @@ known-first-party = ["apps", "config", "shared"]
 python_version = "3.12"
 strict = true
 plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
-exclude = ['migrations/']
+exclude = ['migrations/', 'scripts/mevzuat/']
 ignore_missing_imports = true
 warn_unused_ignores = true
 

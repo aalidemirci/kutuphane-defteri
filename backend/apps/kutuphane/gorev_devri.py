@@ -29,7 +29,7 @@ güncel veriyi de. Görev devri bu yüzden görevi devredenin bu bilgisayara (ma
 hesabının parolası değişir) ve yedeklere erişimi kesildiğinde anlam taşır; not bunu
 ve sayıları yazar. Mevzuat atıfları depodaki metinden doğrulanır ve fıkranın
 öznesine bağlanır: KVKK md. 12/4'ün öznesi veri sorumlusudur (okul) — yükümlülük
-görevden ayrılınca da sürer; Yönerge md. 6/4 çalışması sona eren kullanıcıyı anlatır
+görevden ayrılınca da sürer; BSG Yönergesi md. 6/4 çalışması sona eren kullanıcıyı anlatır
 (şifrelerin ve donanımın iadesi, erişim haklarının kaldırılması), okulda kalan
 kişinin görev değişikliğinde kıyasen uygulanır.
 
@@ -93,7 +93,7 @@ EKSIK_MESAJI: Final = (
 #: F11 düzeltme turu: yeni parolayı görevi devralan KENDİSİ belirler (ekran ve kılavuz),
 #: devreden onu teslim edemez; masa hesabının parolası DEĞİŞTİRİLİR — görev devri
 #: kayıtların şifreleme anahtarını değiştirmediği için görevi devredenin bu bilgisayara
-#: erişimi kesilmelidir (Yönerge md. 6/4 "erişim hakları kaldırılır").
+#: erişimi kesilmelidir (BSG Yönergesi md. 6/4 "erişim hakları kaldırılır").
 TESLIM_KALEMLERI: Final[tuple[str, ...]] = (
     "Yeni yönetici parolası: görevi devralan belirledi; parolayı bilen ikinci görevliye "
     "kapalı zarfla bildirildi",

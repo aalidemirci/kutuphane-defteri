@@ -1,5 +1,5 @@
 // Raporlar → Dökümler (F10 — D kolu): dışa aktarım ve üye özeti (tasarım §8.4), alfabetik
-// katalog dökümü (E17 — Md. 11/1), Taşınır Kütüphane Defteri dökümü ve yönetim hesabı cetveli
+// katalog dökümü (E17 — Yön. Md. 11/1), Taşınır Kütüphane Defteri dökümü ve yönetim hesabı cetveli
 // hazırlığı (E11 — TMY 9/1-ç, 34/2-c, 34/3-a) ve kişi dökümü (KVKK md. 11).
 //
 // Bölüm KENDİ BAŞINA durur (Raporlar sayfasına bir bileşen olarak girer). Bütün uçlar
@@ -46,11 +46,12 @@ export const ALFABETIK_KATALOG_ACIKLAMASI =
 export const DEFTER_ACIKLAMASI =
   "Her nüsha kayıt no sırasıyla bir satırda (Taşınır Mal Yönetmeliği md. 9/1-ç). Kayıttan " +
   "düşülmüş ve devredilmiş nüsha çıkış tarihiyle kalır. Ciltletilmemiş süreli yayın girmez " +
-  "(md. 10/1-a-4, 15/4). Resmî taşınır kaydı Taşınır Kayıt ve Yönetim Sistemi'ndedir (TKYS).";
+  "(aynı Yönetmelik md. 10/1-a-4, 15/4). Resmî taşınır kaydı Taşınır Kayıt ve Yönetim Sistemi'ndedir (TKYS).";
 export const YONETIM_HESABI_ACIKLAMASI =
-  "Taşınır mal yönetim hesabının büyüklükleri (md. 34/1) nüsha sayısı ve birim fiyatı kayıtlı " +
-  "nüshaların tutarıyla. Sayım kurulunca onaylanan Taşınır Sayım ve Döküm Cetveline dayanır; " +
-  "resmî cetveller TKYS'dedir. Yalnız yıl sonu sayımı olarak işaretlenmiş ve onaylanmış sayımdan " +
+  "Taşınır mal yönetim hesabının büyüklükleri (Taşınır Mal Yönetmeliği md. 34/1) nüsha sayısı ve " +
+  "birim fiyatı kayıtlı nüshaların tutarıyla. Sayım kurulunca onaylanan Taşınır Sayım ve Döküm " +
+  "Cetveline dayanır; resmî cetveller TKYS'dedir. Yalnız yıl sonu sayımı olarak işaretlenmiş ve " +
+  "onaylanmış sayımdan " +
   "basılır.";
 /** E17 bölüm seçicisinin yardımı (bölümsüz eserler yalnız kendi seçeneğinde ve "Bütün bölümler"de). */
 export const BOLUM_SECICI_YARDIMI =

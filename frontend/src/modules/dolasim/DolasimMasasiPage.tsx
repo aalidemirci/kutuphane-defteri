@@ -5,7 +5,7 @@
 //
 // F7: sağ üstteki bağlantılar masanın yan ekranlarını açar — Teslimler (sınıf
 // kitaplığına ya da öğretmene toplu teslim ve geri alma, U11) ve Kayıp ve Hasar
-// (Md. 19 dosyaları, D3). İkisi de yalnız yönetici kipindedir.
+// (Yön. Md. 19 dosyaları, D3). İkisi de yalnız yönetici kipindedir.
 
 import { Link } from "react-router-dom";
 

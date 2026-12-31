@@ -1,5 +1,5 @@
 // Eser Ayrıntısı → nüsha penceresindeki "Kayıp, Hasar ve Onarım" bölümü (F7; D3,
-// Md. 19, U11). Nüshanın dolaşım dışı durumunu gösterir — açık teslimi (kime, hangi
+// Yön. Md. 19, U11). Nüshanın dolaşım dışı durumunu gösterir — açık teslimi (kime, hangi
 // belgeyle), çözülmemiş kayıp/hasar dosyası — ve durumuna uygun işlemleri sunar:
 //
 // | Durum | İşlemler |

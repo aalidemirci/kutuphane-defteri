@@ -1,4 +1,4 @@
-// Kayıp bildirimi ve hasar dosyası penceresi (F7, Md. 19, D3). Başlık soru, gövde
+// Kayıp bildirimi ve hasar dosyası penceresi (F7, Yön. Md. 19, D3). Başlık soru, gövde
 // sonuç; ödünçteki kitapta sorumlu ödünçten gelir (üye sorulmaz); hasarda onarıma
 // gönderme seçilebilir; önceden seçilmiş nüshada okutma kutusu yoktur. Adlar uydurmadır.
 

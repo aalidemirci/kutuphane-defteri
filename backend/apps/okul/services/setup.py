@@ -18,7 +18,7 @@ yüzde aynıdır (`SETUP_STEPS`):
    bu karardan önce tamamlanmış (damgasız) kurulum kilitlenmez; yol haritası ve
    Güvenlik ekranı uyarı gösterir (`recovery_key_confirmed`).
 2. `school` — okul adı, kademe, kısa ad ve "bu bilgisayar okul demirbaşıdır"
-   onayı (Yönerge 11/8, 11/23). Demirbaş no isteğe bağlıdır.
+   onayı (BSG Yönergesi 11/8, 11/23). Demirbaş no isteğe bağlıdır.
 3. `calendar` — aktif ders yılı ve iki dönemi. Kapalı günler bu adımda girilir
    ama tamamlamanın koşulu değildir (yol haritasında ayrı maddedir).
 

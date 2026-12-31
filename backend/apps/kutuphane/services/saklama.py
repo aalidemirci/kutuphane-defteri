@@ -1,7 +1,7 @@
 """Saklama taraması ve onaylı anonimleştirme tetiği (tasarım §6.4 — BAĞLAYICI; D13, TB16; F11).
 
 KVKK md. 4/2-d kişisel verinin "İlgili mevzuatta öngörülen veya işlendikleri amaç
-için gerekli olan süre kadar muhafaza edilme"sini, md. 7/1 işlenmesini gerektiren
+için gerekli olan süre kadar muhafaza edilme"sini, KVKK md. 7/1 işlenmesini gerektiren
 sebepler ortadan kalkınca "silinir, yok edilir veya anonim hâle getirilir"
 olmasını ister (docs/mevzuat/6698-kvkk.md). Silme, Yok Etme veya Anonim Hâle
 Getirme Yönetmeliği depoda YOKTUR; ona atıf yapılmaz (TB9, §6.4-4).

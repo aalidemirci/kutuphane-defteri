@@ -204,7 +204,7 @@ it("metin kripto jargonu kullanmaz (teknik adlar yalnız Hakkında sayfasında)"
   expect(screen.queryByText(/X25519|AES-256|NAS/)).not.toBeInTheDocument();
 });
 
-it("buluta kopyalamayı önermez (Yönerge 11/23: bulut depolama sistemine veri aktarılmaz)", async () => {
+it("buluta kopyalamayı önermez (BSG Yönergesi 11/23: bulut depolama sistemine veri aktarılmaz)", async () => {
   render(
     <SnackbarProvider>
       <SifreliYedekleme parolaKurulu />

@@ -38,7 +38,7 @@ from apps.kutuphane.models import (
     Work,
 )
 
-#: `Copy.is_loanable` özelliğinin DB tarafı karşılığı (Md. 14/1-a, 16/1).
+#: `Copy.is_loanable` özelliğinin DB tarafı karşılığı (Yön. Md. 14/1-a, 16/1).
 #: İKİSİ AYNI SONUCU VERMEK ZORUNDADIR — koruma testi bütün kombinasyonlarda
 #: karşılaştırır (`tests/test_models.py::test_oduncluk_suzgeci_ozellikle_ayni_sonucu_verir`).
 LOANABLE_Q = (
@@ -49,7 +49,7 @@ LOANABLE_Q = (
     & Q(status=CopyStatus.AVAILABLE)
 )
 
-#: Eser listesinin sıralama eksenleri (Md. 11/1 üç ekseni + en yeni).
+#: Eser listesinin sıralama eksenleri (Yön. Md. 11/1 üç ekseni + en yeni).
 WORK_ORDERINGS: dict[str, tuple[str, ...]] = {
     "title": ("sort_key", "pk"),
     "author": ("author_sort_key", "sort_key", "pk"),
@@ -299,7 +299,7 @@ def collection_summary() -> dict[str, Any]:
     - `copy_count` kayıt defterinin toplamıdır: kayıttan düşülmüş ve devredilmiş
       nüshalar da sayılır (TMY dökümünün baktığı sayı).
     - `in_stock_count` **elde bulunan** nüshadır (terminal durumlar düşülür), bütün
-      kaynak türleriyle. Md. 7/1'in "kitap sayısı 10.000'i aşan" eşiği bunun KİTAP
+      kaynak türleriyle. Yön. Md. 7/1'in "kitap sayısı 10.000'i aşan" eşiği bunun KİTAP
       türündeki kısmıdır (F10): Genel Bakış'ın bilgi kartı
       `selectors_istatistik.kitap_esigi`'nden okunur (süreli yayın ve görsel-işitsel
       materyal sayılmaz — programın sayım kuralı, `selectors_istatistik`).

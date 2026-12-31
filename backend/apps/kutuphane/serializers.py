@@ -104,12 +104,12 @@ def _iliski_hatalari(tekil: str, zorunlu: str) -> dict[str, Any]:
 class LibraryPolicySerializer(serializers.ModelSerializer[LibraryPolicy]):
     """Kütüphane politikası — sayısal sınırların üst değerleri mevzuattandır.
 
-    **`loan_period_days` SALT OKUNURDUR ve modelde alan DEĞİLDİR** (D19): Md. 18
+    **`loan_period_days` SALT OKUNURDUR ve modelde alan DEĞİLDİR** (D19): Yön. Md. 18
     ödünç süresini "on beş gün" olarak sabitler. Değer yine de yanıta konur ki
     arayüz "15 gün" yazısını koda gömmek zorunda kalmasın; gövdede gönderilse
     yok sayılır.
 
-    Sınır validator'ları modelden gelir (öğrenci ≤ 3, öğretmen ≤ 5 — Md. 18);
+    Sınır validator'ları modelden gelir (öğrenci ≤ 3, öğretmen ≤ 5 — Yön. Md. 18);
     diğer personele ödüncün müdürlük kararı şartı (AT-4) servistedir ve alan
     adlarıyla 400 döner.
     """
@@ -445,7 +445,7 @@ class CopyBulkCreateSerializer(CopyWriteSerializer):
 # Komisyon kararı
 # ---------------------------------------------------------------------------
 class CommissionDecisionSerializer(serializers.ModelSerializer[CommissionDecision]):
-    """Seçim ve Ayıklama Komisyonu kararı (Md. 4/1-ı, 10/1).
+    """Seçim ve Ayıklama Komisyonu kararı (Yön. Md. 4/1-ı, 10/1).
 
     `chair_name` ve `participants_text` ŞİFRELİDİR (§6.3): parola kurulmadan
     yazan istek 409 `parola_gerekli` alır. `in_use` karara bağlı edinim ya da
@@ -490,9 +490,9 @@ class CommissionDecisionSerializer(serializers.ModelSerializer[CommissionDecisio
 # Edinim
 # ---------------------------------------------------------------------------
 class AcquisitionSerializer(serializers.ModelSerializer[Acquisition]):
-    """Edinim partisi (Md. 10/5 + iki kayıt-içi giriş).
+    """Edinim partisi (Yön. Md. 10/5 + iki kayıt-içi giriş).
 
-    Bağışta komisyon kararı zorunludur ve türü denetlenir (Md. 10/3, D7) —
+    Bağışta komisyon kararı zorunludur ve türü denetlenir (Yön. Md. 10/3, D7) —
     ikisi de serviste (`services.catalog.ensure_acquisition_decision`).
     `source_note` (bağışçı, satıcı) ŞİFRELİDİR.
     """
@@ -582,7 +582,7 @@ class DonationIntakeItemSerializer(serializers.ModelSerializer[DonationIntakeIte
 
 
 class DonationIntakeSerializer(serializers.ModelSerializer[DonationIntake]):
-    """Bağış ön kaydı — komisyon kararına kadar nüsha açılmaz (Md. 10/3).
+    """Bağış ön kaydı — komisyon kararına kadar nüsha açılmaz (Yön. Md. 10/3).
 
     `donor_name` ŞİFRELİDİR (§6.3). Karar alanları (`status`,
     `commission_decision`, `acquisition`, `decided_at`) salt okunurdur: karar
@@ -821,7 +821,7 @@ class CatalogImportApplySerializer(CatalogImportPreviewSerializer):
     """`POST library/import/apply/` — önizlemedeki gövde + açılacak edinim partisi.
 
     Edinim alanları `AcquisitionSerializer` ile aynı adları taşır; kurallar
-    (bağışta komisyon kararı ve türü — Md. 10/3, D7) servistedir.
+    (bağışta komisyon kararı ve türü — Yön. Md. 10/3, D7) servistedir.
     """
 
     method = serializers.ChoiceField(

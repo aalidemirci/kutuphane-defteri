@@ -16,7 +16,7 @@ toplamak fiilen imkânsızdır):
 3. Son sınıflar ve ayrılanlar için açık ödünç ve teslim listesi (ilişik listesi
    kapsamlı çıktısı) ve son sınıf şubelerinin sınıf kitaplıkları.
 4. Mezuniyetten önce ilişik listesi ve "Kütüphaneden ilişiği yoktur" belgeleri.
-   Belge karne ya da diplomanın ön koşulu diye SUNULMAZ (dayanağı yok; Md. 18
+   Belge karne ya da diplomanın ön koşulu diye SUNULMAZ (dayanağı yok; Yön. Md. 18
    yalnız "iadesi sağlanır" der).
 
 **Yıl başı**: ders yılı → yeni e-Okul listeleri → mutabakat (Ayrılış Havuzu) →
@@ -117,7 +117,7 @@ class YearEndSummary:
     graduating_students: int
     graduating_clear_students: int
     counts: selectors_ilisik.ClearanceCounts
-    #: F8: etkin ders yılının yıl sonu kütüphane raporu (Md. 12/1, E9) — `{id,
+    #: F8: etkin ders yılının yıl sonu kütüphane raporu (Yön. Md. 12/1, E9) — `{id,
     #: is_finalized}` ya da henüz açılmadıysa None. Adım rayına bilinçli olarak
     #: GİRMEZ (`steps` değişmedi); Genel Bakış kartı ve Yıl Sonu ekranı okur.
     annual_review: dict[str, Any] | None = None

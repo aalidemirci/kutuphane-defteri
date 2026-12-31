@@ -1,4 +1,4 @@
-// Nadir Eserler (F8; Md. 12/2, D14): listeler · yeni liste · liste penceresi (karar bağlama,
+// Nadir Eserler (F8; Yön. Md. 12/2, D14): listeler · yeni liste · liste penceresi (karar bağlama,
 // eser ekleme ve çıkarma, Genel Müdürlüğe gönderim — onaylı, belge) · nadir eser işaretli
 // nüshalar (bildirildi rozeti, süzgeç). Bütün adlar uydurmadır.
 

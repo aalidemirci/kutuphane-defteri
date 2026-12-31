@@ -129,8 +129,8 @@ Kütüphaneleri Yönetmeliği (RG 23.11.2024/32731) ile TMY'ye bağlıdır. Meti
      `{"code":"kip_yetkisiz"}` (belirteç 403'ünden ayrılır).
    - `HEALTH_PATH`, `setup/status/`, `security/status/` hiçbir durumda
      kesilmez.
-   - `override_reason` taşıyan ödünç görevli kipinde 403 alır. **Md. 18 sayı
-     sınırı ve Md. 16/1 kaynakları hiçbir kipte istisna almaz.**
+   - `override_reason` taşıyan ödünç görevli kipinde 403 alır. **Yön. Md. 18 sayı
+     sınırı ve Yön. Md. 16/1 kaynakları hiçbir kipte istisna almaz.**
    - Boşta dönüş sunucuda tembel dolar; yalnız `X-KD-Etkinlik` başlıklı
      istekler süreyi tazeler. Varsayılan 3 dk, mutlak 30 dk.
    - Koruyan test URL desenlerini dolaşır (§5.10-8). Yeni bir uç izin listesine
@@ -152,12 +152,12 @@ Kütüphaneleri Yönetmeliği (RG 23.11.2024/32731) ile TMY'ye bağlıdır. Meti
    e-Okul'a aktarılmaz. Çok okunanlar en az k farklı üye eşiğiyle (varsayılan
    5) hesaplanır ve **sayı gösterilmez**.
 
-6. **Md. 18 süresi sabittir:** "Bir kitabı ödünç alma süresi on beş gündür."
+6. **Yön. Md. 18 süresi sabittir:** "Bir kitabı ödünç alma süresi on beş gündür."
    `LibraryPolicy`'de süre ayar alanı YOKTUR (OYS'nin 1-15 aralığı alınmadı).
    Sayı sınırı öğrenciye 3, öğretmene 5. İade tarihi `bugün + 15`; kaydırma iki
    ayrı kuraldır: hafta sonu/resmî/dini tatilde TBK 93'e **kıyasen** izleyen iş
    gününe; ara tatil ve yarıyılda **okulun tercihiyle** (dayanağı yok, ayarla
-   kapanır). Kaydırılmış tarih kullanıcıya "Md. 18 gereği" diye sunulmaz.
+   kapanır). Kaydırılmış tarih kullanıcıya "Yön. Md. 18 gereği" diye sunulmaz.
    Uzatma, ceza ve harç yoktur.
 
 7. **Sayımda iki ayrı seçenek** (§9-10). **TMY 32/3 durdurması** isteğe
@@ -251,7 +251,12 @@ Kütüphaneleri Yönetmeliği (RG 23.11.2024/32731) ile TMY'ye bağlıdır. Meti
       blokları yazılmaz.
 
 13. **Mevzuat atfı depodaki metinden doğrulanır** (`docs/mevzuat/`,
-    atıf haritası `BENIOKU.md`). Yeni atıf eklemeden önce metin eklenir. Konum
+    atıf haritası `BENIOKU.md`; metin elle düzenlenmez, evrakmotoru'ndan `mevzuat_esitle.py` ile
+    gelir). Yeni atıf eklemeden önce metin eklenir. **Her atıfta mevzuatın adı ya da
+    kısaltması yazılır** (yazımı `docs/sozluk.md` §3); kural sayısı ve alıntısı
+    `apps/kutuphane/mevzuat.py`'dedir. Bütün depoyu
+    `packaging/tests/test_mevzuat_atiflari.py` sınar (tek dosya: `python
+    scripts/mevzuat/mevzuat_atif.py --dokum <dosya>`); hata atıfta düzeltilir. Konum
     dili: program kendini "okulun kütüphane işlerini yürüttüğü **yerel araç**"
     diye tanıtır; "Bakanlık otomasyon sisteminin yerine geçer" iddiası hiçbir
     metinde (arayüz, kılavuz, site, evrak) yer almaz.
@@ -464,7 +469,7 @@ kılavuz bölümleri. Tasarımdan sapmalar ve F1'de alınan kararlar: tasarım �
 **"F1 ekleri"**; kalan riskler `docs/teknik-borc.md` (TB16-TB19).
 
 **F2 Katalog — kod tarafı bitti (23.09.2026).** `LibraryPolicy` (ödünç süresi
-alanı YOK — Md. 18 sabit), `Section`, `Work`, `Copy`, `CopyCounter`,
+alanı YOK — Yön. Md. 18 sabit), `Section`, `Work`, `Copy`, `CopyCounter`,
 `Acquisition`, `DonationIntake` + kalemleri, `CommissionDecision`,
 `CatalogImportRun`, `LabelSheetTemplate` + `LabelCalibration` modelleri (tek
 göç `0001_initial`) · Türkçe arama anahtarı ve üç eksenli TR sıralama
@@ -553,7 +558,7 @@ tek açık teslim), `LossDamageCase` (sorumlu notu şifreli, bedel yalnız kayı
 sınırı yok, belge no `<yıl>/<sıra>`), okutmayla geri alma (görevli kipine açık tek
 F7 ucu `library-delivery-take-back`), E15 teslim listesi ve geri alma dökümü (oturumdan
 ya da belge no'dan) · ödünç ile teslim arasında tek açık kayıt (nüsha durumunun
-koşullu geçişi — `services.nusha_durumu`) · kayıp/hasar/onarım (D3 kapandı): Md. 19
+koşullu geçişi — `services.nusha_durumu`) · kayıp/hasar/onarım (D3 kapandı): Yön. Md. 19
 kademe kapısı (bedel yolları yalnız ortaöğretimde, tahsilat yok), **bedel iki
 adımdır** — "Bedel belirlendi"de kişinin açık işi sürer, "Bedel teslim alındı"da
 biter (ilişikten çıkar, E5 basılır) ve dosya okulun açık işi olarak bedelle alıma dek
@@ -574,7 +579,7 @@ belgelerinin gerçek yazıcı çıktısı F12'ye ertelendi.
 **F8 Komisyon + ayıklama — kod tarafı bitti (25.09.2026, dal `f8-ayiklama`).**
 `WeedingBatch` + `WeedingItem`, `RareWorksSubmission` + satırı, `AnnualLibraryReview` —
 tek göç `0007_ayiklama_nadir_eser_yil_raporu` · ayıklama iki karardır: Seçim ve Ayıklama
-Komisyonu kararı (Md. 12/1) ile harcama yetkilisi onayı (TMY 10/1-e, 28/4); durum
+Komisyonu kararı (Yön. Md. 12/1) ile harcama yetkilisi onayı (TMY 10/1-e, 28/4); durum
 makinesi taslak → sunuldu → karar → onay → uygulandı, geri çekme ve iptal (D15) · **E7
 tablosu tek kaynak** (`models.WEEDING_PATHS`; DB kısıtı + servis + `weeding/rules/`):
 10/1-b gerekçeli kalem 28'e gidemez, devir yalnız düzeye uygunsuzlukla · yalnız raftaki
@@ -583,7 +588,7 @@ yalnız "Uygulandı"da değişir (terminal, yumuşak silme değil) · nadir eser
 karara bağlı (D14); gönderilmiş ya da kararı bağlanmış listedeki işaret kaldırılamaz ·
 bağış kararı → toplu katalog (edinim tarihi kabul tarihidir, katalogdaki esere bağlanır) ·
 karar kullanımı (D7) · E7 (beş belge TMY yoluna göre, imha kalem düzeyinde), E8, E9
-(kişisiz; eşik + tamamlayıcı gizleme; kazandırılan yalnız Md. 10/5), E16 · Ayıklama,
+(kişisiz; eşik + tamamlayıcı gizleme; kazandırılan yalnız Yön. Md. 10/5), E16 · Ayıklama,
 Nadir Eserler, Yıl Sonu Raporu ekranları, kılavuz ve sözlük §4.14. D7, D14, D15 kapandı.
 Sapmalar, kararlar ve düzeltme turu: tasarım §14.1 **"F8 ekleri"** (madde 22-33: teklife ya
 da nadir listesine girmiş nüsha silinemez, kararın tarihi ona dayanan kayıttan sonraya
@@ -636,7 +641,7 @@ ama TMY'siz iletiyle (K4), ikinci turda fazla teyidi yok (K5), harfli eski etike
 `LibraryPolicy.ministry_system_in_use`, `LibraryPolicy.popular_min_members` 3-10) · Raporlar
 sayfası (yalnız yönetici kipi): **İstatistik** kişisiz ve k eşikli — dolaşım hesabı E9'unkidir
 (`selectors_yil_raporu._dolasim`, farklı üye eşiği + tamamlayıcı gizleme), konu ekseni yok ·
-**Md. 7/1 kartı** (elde bulunan kitap 10.000'i AŞINCA; yalnız bilgi; kayıp bildirilmiş ama
+**Yön. Md. 7/1 kartı** (elde bulunan kitap 10.000'i AŞINCA; yalnız bilgi; kayıp bildirilmiş ama
 düşülmemiş kitabı ayrıca yazar) · **çok okunanlar** (`kd_katalog_populer`, gün değişimi
 kapısında; en az k FARKLI üye — §5.10-12; sayı yok, yalnız sıra; kapanan pencere dondurulur) +
 **E12 Ayın Kitapları** afişi · **E20 okuma ödülü iç çıktısı** (yalnız yönetici kipi, "İç
@@ -659,7 +664,7 @@ hatırlatma) · kılavuz, sözlük §4.16-4.17. **D1'in F10 kısmı kapandı.** 
 KULLANICI KARARI K1 — üyelik sayısı ödünç verisi değildir: Üye Özeti eşiksiz kalır, İstatistik
 ve E9'daki aktif üye gizlemesi kaldırıldı (E9 şeması 3; şema 2 ile dondurulmuş rapor kendi
 kuralıyla basılır), ödünçten türeyen bütün eşikler aynen kalır · K2 serbest tarih aralığı kalır
-(TB38 kabul) · K3 Md. 7 kartı kayıp nüshayı sayar ve ayrıca yazar · K4 kişi dökümünde serbest
+(TB38 kabul) · K3 Yön. Md. 7 kartı kayıp nüshayı sayar ve ayrıca yazar · K4 kişi dökümünde serbest
 metin aranmaz, ara sayım ekinin sayıları belge günündendir. E11, E12, E17, E20 ve kişi
 dökümünün gerçek yazıcı çıktısı F12'ye ertelendi.
 
@@ -705,7 +710,7 @@ açık). **Sınır:** eski parola ya da eski anahtar, eski bir başlıkla (devir
 `guvenlik-arsiv-*`, `pre-parola-*`) DEK'i verir ve devirden SONRAKİ yedekleri de açar (testle
 sabit) — hiçbir metin "eski parola kilidi artık açmaz" demez; E18 masa hesabının parolasının
 değiştirilmesini ister, açık işleri "notun düzenlendiği gün"ün sayısı diye basar, ek notu en
-çok 8 satırdır; atıflar fıkranın öznesine bağlıdır (KVKK 12/4 veri sorumlusu, Yönerge 6/4
+çok 8 satırdır; atıflar fıkranın öznesine bağlıdır (KVKK 12/4 veri sorumlusu, BSG Yönergesi 6/4
 görev değişikliğinde kıyasen) · **güncelleme GitHub Release'ten, yalnız "Şimdi denetle" ile**
 (KULLANICI KARARI 27.09.2026, F5 ekleri 15 kapandı; ulaşılamazsa ileti indir.okulapp.org'u
 yalnız metinde anar; kilitliyken `updates/` kapalı) · açılışta dış istek yok (kaynak düzeyinde

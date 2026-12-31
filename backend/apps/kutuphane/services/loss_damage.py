@@ -1,4 +1,4 @@
-"""Kayıp, hasar ve onarım — Md. 19 dosyaları ve D3 akışları (tasarım §9-9, §6.2, §13 D3).
+"""Kayıp, hasar ve onarım — Yön. Md. 19 dosyaları ve D3 akışları (tasarım §9-9, §6.2, §13 D3).
 
 OYS'nin `circulation.report_lost` / `resolve_case` yollarından UYARLA (§12): rol,
 `by_user` ve denetim kaydı düştü; çözüm durumları sözlüğe uyarlandı
@@ -6,7 +6,7 @@ OYS'nin `circulation.report_lost` / `resolve_case` yollarından UYARLA (§12): r
 
 KURALLAR (her biri testle kilitli — `tests/test_kayip_hasar.py`):
 
-1. **Md. 19 kademe kapısı.** Bedel yolları ("Bedel belirlendi", "Bedel teslim
+1. **Yön. Md. 19 kademe kapısı.** Bedel yolları ("Bedel belirlendi", "Bedel teslim
    alındı", "Bedelle aynısı alındı", "Bedelle başka eser alındı") ve piyasa
    bedeli kaydı YALNIZ ortaöğretimde açılır (`SchoolConfig.kademe`; kademe
    seçilmemişse kapalı — fail-closed). İlkokul ve ortaokulda yalnız "Bulundu",
@@ -45,7 +45,7 @@ KURALLAR (her biri testle kilitli — `tests/test_kayip_hasar.py`):
    nüsha hâlâ "Kayıp"sa (kayıttan düşülmemişse) kitap bulununca "Kayıttan düşme
    önerildi"den "Bulundu", "Bedelle başka eser alındı"dan "Bulundu (bedel teslim
    alınmıştı)" seçilir — öneri kalkar, nüsha rafa döner (F7 düzeltme turu; ikincisi
-   25.09.2026 kullanıcı kararı, F8 ekleri 14: Md. 19'un "kaydı silinerek" hükmü
+   25.09.2026 kullanıcı kararı, F8 ekleri 14: Yön. Md. 19'un "kaydı silinerek" hükmü
    kayıttan düşme yapılmadıkça yerine gelmemiştir). Nüsha kayıttan düşülmüşse
    bulunan kitap "Sayım fazlası (kayda giriş)" edinimiyle YENİ nüsha olarak alınır;
    eski kayıt terminal kalır (TMY 17'ye kıyasen).
@@ -120,8 +120,8 @@ RESPONSIBLE_NOTE_MAX: Final = 500
 # İletiler (kişisel veri YOK — sözlük: kayıp, hasar, onarım; "zayi", "borç" değil)
 # ---------------------------------------------------------------------------
 PRICE_ONLY_ORTAOGRETIM_MESSAGE = (
-    "Bedel seçenekleri yalnız ortaöğretim okullarında sunulur (Md. 19). Okulun kademesi "
-    "Ayarlar → Okul Bilgileri'nde seçilir."
+    "Bedel seçenekleri yalnız ortaöğretim okullarında sunulur (Okul Kütüphaneleri Yönetmeliği Md. "
+    "19). Okulun kademesi Ayarlar → Okul Bilgileri'nde seçilir."
 )
 PRICE_ONLY_ON_PRICE_PATH_MESSAGE = "Piyasa bedeli yalnız “Bedel belirlendi” adımında kaydedilir."
 PRICE_REQUIRED_MESSAGE = "Bedel kaydı için o günkü piyasa bedelini yazın."
@@ -160,10 +160,10 @@ CASE_OPEN_OBLIGATION = "{sayi} çözülmemiş kayıp/hasar dosyası var."
 
 
 # ---------------------------------------------------------------------------
-# Md. 19 kademe kapısı
+# Yön. Md. 19 kademe kapısı
 # ---------------------------------------------------------------------------
 def price_options_available() -> bool:
-    """Bedel seçenekleri sunulur mu? YALNIZ ortaöğretimde (Md. 19; kademe boşsa hayır)."""
+    """Bedel seçenekleri sunulur mu? YALNIZ ortaöğretimde (Yön. Md. 19; kademe boşsa hayır)."""
     return SchoolConfig.load().kademe == SchoolLevel.ORTAOGRETIM
 
 
@@ -181,7 +181,7 @@ def oneri_geri_alinabilir(case: LossDamageCase) -> bool:
 
     Yalnız "Kayıttan düşme önerildi" ya da "Bedelle başka eser alındı" ile kapanmış
     KAYIP dosyasında ve nüsha hâlâ "Kayıp"ken (asıl kayıttan düşme — sayım, F9 —
-    yapılmamış, nüsha başka bir yola geçmemiş). "Bedelle başka eser alındı"da Md.
+    yapılmamış, nüsha başka bir yola geçmemiş). "Bedelle başka eser alındı"da Yön. Md.
     19'un "kaybedilenin kaydı silinerek" hükmü kayıttan düşmeyle yerine gelir; o
     yapılmadıkça kayıt silinmemiştir (25.09.2026 kullanıcı kararı, F8 ekleri 14).
     """
@@ -217,7 +217,7 @@ def allowed_resolutions(
     - **Nüsha sayımda kayıttan düşülmüşse** (F9 — noksan 32/7 ya da hasar 27/1):
       açık dosyada bulunma yolları ("Bulundu", "Bulundu (bedel teslim alınmıştı)")
       kalkar — bulunan kitap "Sayım fazlası (kayda giriş)" edinimiyle YENİ nüsha
-      olarak alınır (TMY 17'ye kıyasen). Temin ve bedel yolları açık kalır: Md. 19
+      olarak alınır (TMY 17'ye kıyasen). Temin ve bedel yolları açık kalır: Yön. Md. 19
       yükümlülüğü TMY çıkışından bağımsızdır; temin edilen kitap yeni nüsha olarak
       kayda alınır (`_nushayi_rafa_dondur` eski nüshaya dokunmaz).
     """
@@ -642,7 +642,7 @@ def send_to_repair(copy: Copy, *, case: LossDamageCase | None = None) -> CopyRep
 def return_from_repair(copy: Copy) -> CopyRepair | None:
     """Onarımdan dön: onarım kaydı kapanır, "Onarımda" → "Rafta" (D3). Yalnız yönetici kipi.
 
-    Hasar dosyasını KENDİLİĞİNDEN kapatmaz: Md. 19 yükümlülüğü (ortaöğretimde temin
+    Hasar dosyasını KENDİLİĞİNDEN kapatmaz: Yön. Md. 19 yükümlülüğü (ortaöğretimde temin
     ya da bedel) onarımdan bağımsızdır; dosya "Onarıldı" ile ayrıca çözülür.
     Kaydı olmayan (eski veriden gelen) "Onarımda" nüsha da rafa döner; dönüş None.
     """

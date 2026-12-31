@@ -4,7 +4,7 @@
 // eski kart iptal edilir), "Üyeliği sonlandır" (neden kapalı listeden ve zorunlu),
 // yanlış açılmış üyeliği silme, iade hatırlatma pusulası ve üyenin ödünç kaydı.
 //
-// Üyelik isteğe bağlıdır (Md. 17/1): öğrencide şube bazlı "Üyelik İstek Listesi"
+// Üyelik isteğe bağlıdır (Yön. Md. 17/1): öğrencide şube bazlı "Üyelik İstek Listesi"
 // sekmesinden, personelde buradaki "Personele üyelik aç" ile tek tek açılır.
 // Altta **Üyelik Belgeleri**: kütüphane aydınlatma metni (e-Okul aktarımından önce
 // duyurulur) ve masa kartı.

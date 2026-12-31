@@ -1,4 +1,4 @@
-// Ayıklama (F8; Md. 12/1, tasarım §10 E7, D15). Katalog'un sağ üstündeki bağlantıyla
+// Ayıklama (F8; Yön. Md. 12/1, tasarım §10 E7, D15). Katalog'un sağ üstündeki bağlantıyla
 // açılır; YALNIZ yönetici kipinde (uçlar görevli izin listesinde değildir).
 //
 // Ayıklama komisyon kararıdır, kayıttan düşme ve devir taşınır işlemidir (sözlük:
@@ -72,10 +72,10 @@ export default function AyiklamaPage() {
 
       <p className="kd-page-description max-w-4xl">
         Yıpranan, bilimsel değeri kalmayan, kurumun düzeyine uygun olmayan ya da 10. maddedeki
-        ölçütlere uygun olmayan kaynaklar bir teklifle Seçim ve Ayıklama Komisyonuna sunulur
-        (Yönetmelik Md. 12/1). Ayıklama komisyon kararıdır; kayıttan düşme ve devir, harcama
-        yetkilisinin onayıyla yapılan taşınır işlemidir. Nüsha durumu yalnız teklif uygulanınca
-        değişir.
+        ölçütlere uygun olmayan kaynaklar bir teklifle Seçim ve Ayıklama Komisyonuna sunulur (Okul
+        Kütüphaneleri Yönetmeliği Md. 12/1). Ayıklama komisyon kararıdır; kayıttan düşme ve devir,
+        harcama yetkilisinin onayıyla yapılan taşınır işlemidir. Nüsha durumu yalnız teklif
+        uygulanınca değişir.
       </p>
 
       {teklifId !== null ? (

@@ -3,7 +3,7 @@ kayıtları; yalnız yönetici kipinde çalışır").
 
 6698 sayılı Kanun md. 11: herkes veri sorumlusuna başvurarak kendisiyle ilgili kişisel veri
 işlenip işlenmediğini öğrenme ve işlenmişse buna ilişkin bilgi talep etme hakkına sahiptir;
-md. 13/2: başvuru en geç otuz gün içinde ücretsiz sonuçlandırılır. Döküm bu cevabın
+KVKK md. 13/2: başvuru en geç otuz gün içinde ücretsiz sonuçlandırılır. Döküm bu cevabın
 HAZIRLIĞIDIR: bir kişinin programdaki üyelik, ödünç, kayıp/hasar dosyası ve (personelde)
 teslim kayıtlarını tek belgede toplar. Cevabı okul müdürlüğü verir.
 
@@ -73,10 +73,10 @@ ACIKLAMA: Final = (
     "Bu döküm, 6698 sayılı Kişisel Verilerin Korunması Kanunu md. 11 uyarınca ilgili kişinin "
     f"başvurusuna (“{KVKK_11_A}”, “{KVKK_11_B}”) cevap hazırlamak için okulun kütüphane "
     "işlerini yürüttüğü yerel araçtaki kayıtlardan düzenlenmiştir. Cevabı okul müdürlüğü verir; "
-    f"md. 13/2: “{KVKK_13_2}”"
+    f"aynı Kanun md. 13/2: “{KVKK_13_2}”"
 )
 DURUM_NOTU: Final = "Kişisel veri içerir. Yalnız başvuru sahibine verilir."
-#: Dökümün kapsamı (F10 düzeltme turu): md. 11/a'yı alıntılayan belge neyi aramadığını da
+#: Dökümün kapsamı (F10 düzeltme turu): KVKK md. 11/1-a'yı alıntılayan belge neyi aramadığını da
 #: söyler. Serbest metindeki adlar kişiye bağlı kayıt değildir; döküm onları aramaz.
 KAPSAM_NOTU: Final = (
     "Bu döküm kişinin üyelik ve ödünç kayıtlarını, kişiye bağlı kayıp ve hasar dosyalarını "

@@ -3,7 +3,7 @@
 // idari izin. İade tarihi kapalı güne denk gelirse izleyen ilk açık güne kayar;
 // ara tatil ve yarıyıl kanunen tatil DEĞİLDİR, bu yüzden "öğrenciye kapalı gün"
 // diye ayrı tutulur ve tek başına "tatil" denmez (sözlük). Kaydırma kullanıcıya
-// hiçbir yerde "Md. 18 gereği" diye sunulmaz.
+// hiçbir yerde "Yön. Md. 18 gereği" diye sunulmaz.
 //
 // Yeniden kullanım (sihirbazın ders yılı adımı): `yil` + `onYilChange` ile yıl
 // dışarıdan denetlenir, `yillar` seçiciyi sınırlar (ör. ders yılının iki takvim

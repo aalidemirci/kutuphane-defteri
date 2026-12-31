@@ -182,7 +182,8 @@ IZIN_LISTESI: tuple[IzinKurali, ...] = (
         parametre=govdede_yok(*YONETICI_ODUNC_ALANLARI),
         gerekce=(
             "ödünç ver; gerekçeli istisna (override_*) ve kartsız ödünç (cardless*, "
-            "membership_id) taşıyan istek 403. Sayı sınırı ve Md. 16/1 hiçbir kipte istisna almaz"
+            "membership_id) taşıyan istek 403. Sayı sınırı ve Okul Kütüphaneleri Yönetmeliği Md. "
+            "16/1 hiçbir kipte istisna almaz"
         ),
     ),
     IzinKurali(

@@ -244,7 +244,7 @@ def test_ayiklama_satirlari_kodun_secenekleriyle_birebir(
 
 
 def test_uyulmayan_olcut_satiri_10_1_b_haric_birebir() -> None:
-    """Ekranın ölçüt listesi 10/1-b'yi TAŞIMAZ (Md. 12/1: o kaynak devredilir)."""
+    """Ekranın ölçüt listesi 10/1-b'yi TAŞIMAZ (Yön. Md. 12/1: o kaynak devredilir)."""
     hucre = _satir("| Uyulmayan ölçüt").split("|")[2]
     etiketler = [
         etiket for kod, etiket in WeedingCriterion.choices if kod in CRITERIA_MISMATCH_CRITERIA

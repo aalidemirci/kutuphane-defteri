@@ -4,7 +4,7 @@ OYS'nin üyelik yollarından UYARLA (tasarım §12): rol/izin dalları, `by_user
 denetim kaydı düştü; `CardCounter` (yıl bazlı SIRALI kart numarası — D21)
 KALDIRILDI. Yazma yolları ve işlem sınırı buradadır; okuma `selectors_dolasim`'da.
 
-**Üyelik isteğe bağlıdır** (Md. 17/1 "üye olmak isteyen"): öğrenci ya da
+**Üyelik isteğe bağlıdır** (Yön. Md. 17/1 "üye olmak isteyen"): öğrenci ya da
 personel kaydı açmak, e-Okul aktarımı ya da sınıf atlaması kimseyi üye YAPMAZ.
 Öğrencide şube bazlı istek listesinden toplu (`create_memberships_for_students`),
 personelde tek tek (`create_membership`) açılır. Diğer personele üyelik yalnız
@@ -178,7 +178,7 @@ def create_membership(
 ) -> Membership:
     """Tek kişiye üyelik açar (personelde olağan yol); yeni kart no verir.
 
-    `requested_at`: üyelik isteğinin tarihi (Md. 17/1; varsayılan bugün,
+    `requested_at`: üyelik isteğinin tarihi (Yön. Md. 17/1; varsayılan bugün,
     gelecekte olamaz). Başlangıç tarihi bugündür.
     """
     app_password.require_password_set()

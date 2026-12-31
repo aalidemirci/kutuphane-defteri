@@ -5,7 +5,7 @@
 //   sonrasına dek) görünür; yalnız SAYI yazar.
 // - **Yıl Başı**: 15 Ağustos - 31 Ekim (ya da ders yılı başlangıcının çevresi) görünür;
 //   bütün adımlar tamamsa görünmez.
-// - **Yıl Sonu Raporu** (F8; Md. 12/1, E9): yıl sonu penceresinde, etkin yılın raporu
+// - **Yıl Sonu Raporu** (F8; Yön. Md. 12/1, E9): yıl sonu penceresinde, etkin yılın raporu
 //   sonlandırılmadıkça görünür (hazırlanmadı / taslak).
 //
 // Pencere ve sayılar sunucudan gelir (`GET library/year-flows/`, kişisiz). Sorgu kullanıcı
@@ -121,7 +121,7 @@ export default function YilAkisiKartlari() {
               ? "Bu ders yılının raporu henüz hazırlanmadı."
               : "Rapor taslak; sonlandırılmadı."
           }
-          aciklama="Kaynaklar gözden geçirilir ve tespit edilen hususlar raporla okul müdürlüğüne bildirilir (Yönetmelik Md. 12/1)."
+          aciklama="Kaynaklar gözden geçirilir ve tespit edilen hususlar raporla okul müdürlüğüne bildirilir (Okul Kütüphaneleri Yönetmeliği Md. 12/1)."
           to={YIL_SONU_RAPORU_ADRESI}
           baglanti="Yıl Sonu Raporu'nu aç"
         />

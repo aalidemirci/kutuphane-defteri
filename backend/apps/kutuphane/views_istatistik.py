@@ -1,9 +1,9 @@
-"""İstatistik, Md. 7 bilgi kartı, çok okunanlar ve E12/E20 uçları — İNCE, YALNIZ yönetici kipi (F10).
+"""İstatistik, Yön. Md. 7 bilgi kartı, çok okunanlar ve E12/E20 uçları — İNCE, YALNIZ yönetici kipi (F10).
 
 | Uç | Ad | İş |
 |---|---|---|
 | `GET library/statistics/?school_year=&start=&end=` | `library-statistics` | Kişisiz, k eşikli istatistik (koleksiyon, edinim, dolaşım, teslim, kayıp/hasar, ayıklama) |
-| `GET library/dashboard/statistics/` | `library-dashboard-statistics` | Genel Bakış: Md. 7/1 bilgi kartı + çok okunanlar özeti (sayısız) |
+| `GET library/dashboard/statistics/` | `library-dashboard-statistics` | Genel Bakış: Yön. Md. 7/1 bilgi kartı + çok okunanlar özeti (sayısız) |
 | `GET library/popular/?window_type=&window=` | `library-popular` | Çok okunanlar: pencere listeleri ve seçilen pencerenin sırası (sayısız) |
 | `POST library/popular/refresh/` | `library-popular-refresh` | Çok okunanları şimdi yeniden hesapla (gün değişimi kapısının işiyle aynı) |
 | `GET library/popular/poster/?window=` | `library-popular-poster` | Ayın Kitapları afişi (E12) PDF'i |
@@ -97,7 +97,7 @@ class StatisticsView(YoneticiKipiGorunumu):
 
 
 class DashboardStatisticsView(YoneticiKipiGorunumu):
-    """`GET library/dashboard/statistics/` — Md. 7/1 bilgi kartı ve çok okunanlar özeti."""
+    """`GET library/dashboard/statistics/` — Yön. Md. 7/1 bilgi kartı ve çok okunanlar özeti."""
 
     def get(self, request: Request) -> Response:
         return Response(

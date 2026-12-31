@@ -3,7 +3,7 @@
 Katalog her isteği ayrı bir salt okur bağlantıyla ve 2 sn'lik sorgu süresi
 sınırıyla (`veri.VARSAYILAN_SORGU_SURESI`) karşılar; görünüm tanımlarındaki
 ilişkili alt sorgular (nüsha sayaçları) ya da harf dizininin `substr` süzgeci
-büyük katalogda bu sınıra yaklaşırsa sayfa 503'e düşerdi. Bu test Md. 7/1'in
+büyük katalogda bu sınıra yaklaşırsa sayfa 503'e düşerdi. Bu test Yön. Md. 7/1'in
 10.000 kitap eşiğindeki bir katalogda her sayfa türünü ölçer.
 
 **Varsayılan kapı koşusunda ATLANIR** (F3 ölçüm testiyle aynı düzen,

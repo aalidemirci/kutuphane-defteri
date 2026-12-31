@@ -20,8 +20,9 @@ import type { KisiAdayi } from "./api";
 export const KISI_DOKUMU_ACIKLAMASI =
   "6698 sayılı Kişisel Verilerin Korunması Kanunu md. 11'e göre herkes kendisiyle ilgili " +
   "kişisel veri işlenip işlenmediğini öğrenebilir ve bilgi isteyebilir; başvuru en geç otuz " +
-  "gün içinde sonuçlandırılır (md. 13/2). Döküm, kişinin üyelik, ödünç, kayıp/hasar ve teslim " +
-  "kayıtlarını tek belgede toplar; cevabı okul müdürlüğü verir. Belge kişisel veri içerir, yalnız " +
+  "gün içinde sonuçlandırılır (KVKK md. 13/2). Döküm, kişinin üyelik, ödünç, kayıp/hasar ve " +
+  "teslim kayıtlarını tek belgede toplar; cevabı okul müdürlüğü verir. Belge kişisel veri " +
+  "içerir, yalnız " +
   "başvuru sahibine verilir.";
 export const ADAY_YOK = "Bu bilgiyle eşleşen kişi bulunamadı.";
 

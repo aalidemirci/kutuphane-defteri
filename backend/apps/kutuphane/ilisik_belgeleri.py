@@ -10,7 +10,7 @@
   **konum kalıbıyla** yapılır (§3 "Program nasıl konumlanır"): belge okulun yerel
   kayıtlarına dayanır ve Bakanlık otomasyon sistemindeki kaydın yerine geçmez.
   **Karne ya da diplomanın ön koşulu diye SUNULMAZ**: Yönetmelikte buna dayanak
-  yoktur, Md. 18 yalnız "iadesi sağlanır" der (§8.3; sözlük "İlişik"). Belgede
+  yoktur, Yön. Md. 18 yalnız "iadesi sağlanır" der (§8.3; sözlük "İlişik"). Belgede
   karne, diploma, borç ve "ilişik kesme" sözcükleri geçmez (test).
 - **İlişik listesi** (E5): açık işi olan kişiler, son sınıflar ve ayrılanlar önce;
   şube (sınıf kitaplığı) teslimleri ayrı tabloda. Toplu liste kişisel veri içerir:
@@ -59,7 +59,7 @@ LISTE_DIPNOTU: Final = e4.LISTE_DIPNOTU
 #: Tek seferde basılabilecek en çok belge (kişi başına bir sayfa).
 MAX_CERTIFICATES: Final = 150
 
-#: Konum kalıbı (§3-1; KM-7). Tırnak içi Md. 18/1'in üçüncü cümlesinden BİREBİR
+#: Konum kalıbı (§3-1; KM-7). Tırnak içi Yön. Md. 18/1'in üçüncü cümlesinden BİREBİR
 #: alıntıdır (docs/mevzuat/meb-okul-kutuphaneleri-yonetmeligi.md — test sınar).
 MD18_ALINTI: Final = "alınan ödünç kitabın kütüphaneye iadesi sağlanır"
 KONUM_KALIBI: Final = (

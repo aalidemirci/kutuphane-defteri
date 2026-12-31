@@ -1,6 +1,6 @@
 """Kütüphane politikası — tek satırın (singleton) okunması ve yazılması.
 
-**Ödünç süresi burada YOKTUR** (D19, CLAUDE.md §2-6): Md. 18 süreyi "on beş
+**Ödünç süresi burada YOKTUR** (D19, CLAUDE.md §2-6): Yön. Md. 18 süreyi "on beş
 gün" olarak sabitler; ayar alanı açmak okulu farkında olmadan hükme aykırı bir
 uygulamaya sokardı. Sayı sınırlarının üst değerleri de mevzuattandır ve model
 validator'ları ile zorlanır (öğrenci ≤ 3, öğretmen ≤ 5).
@@ -18,11 +18,12 @@ from typing import Any
 from django.core.exceptions import ValidationError
 from django.db import transaction
 
+from apps.kutuphane.mevzuat import ODUNC_SURESI_GUN
 from apps.kutuphane.models import LibraryPolicy
 from apps.okul import kip
 
-#: Ödünç süresi — Md. 18, sabit. Ayar DEĞİLDİR; F6 dolaşımı buradan okur.
-LOAN_PERIOD_DAYS = 15
+#: Ödünç süresi — Yön. Md. 18, sabit. Ayar DEĞİLDİR; F6 dolaşımı buradan okur.
+LOAN_PERIOD_DAYS = ODUNC_SURESI_GUN.deger
 
 KIP_SURELERI_MESSAGE = "Yönetici kipinin boşta süresi mutlak süresinden uzun olamaz."
 

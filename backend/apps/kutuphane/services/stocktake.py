@@ -24,7 +24,7 @@ KURALLAR (her biri testle kilitli — `tests/test_sayim.py`):
    zorunlu — 32/3) ve sayım için hizmet arası (okul kararı; yeni ödüncü ve yeni
    teslimi durdurur — `services.circulation`, `services.deliveries`). Kilitler
    "Sürüyor" ve "Tamamlandı"da sürer.
-2. **İade ve teslimden geri alma hiçbir durumda kilitlenmez** (Md. 23/1-c). Sayım
+2. **İade ve teslimden geri alma hiçbir durumda kilitlenmez** (Yön. Md. 23/1-c). Sayım
    sırasında iade edilen, teslimden geri alınan, kayıp dosyasında bulunan ya da
    onarımdan dönen nüsha o turda "bulundu" sayılır (`selectors_sayim.return_event_q`).
 3. **Sayım kurulu** (32/2): başkan (harcama yetkilisi ya da görevlendirdiği kişi),
@@ -49,12 +49,12 @@ KURALLAR (her biri testle kilitli — `tests/test_sayim.py`):
    (madde 24, 25.09.2026 kullanıcı kararı); sayımın öbür bütün işleri yönetici işidir.
 7. **Tamamla** (32/6): ilk turda noksan varsa ikinci sayıma geçilir — bulunamayanlar
    bir kez daha aranır; ikinci turdan sonra sonuçlar yazılır, durum "Tamamlandı".
-8. **Onay** (TEK işlem): harcama yetkilisinin adı ve onay tarihi zorunlu (10/1-e: sayım
+8. **Onay** (TEK işlem): harcama yetkilisinin adı ve onay tarihi zorunlu (TMY 10/1-e: sayım
    tutanağı durumu belgeleyen tutanaktır, komisyon kurulmadan onaylanır); onay tarihi
-   sayımın tamamlandığı günden önce ve bugünden sonra olamaz (10/1-a). Önce kilitler
+   sayımın tamamlandığı günden önce ve bugünden sonra olamaz (TMY 10/1-a). Önce kilitler
    kalkar, sonra: her noksan yeniden doğrulanır (D17) ve düşülür (32/7 — kayıptaki
    nüsha "Kayıp (kayıttan düşüldü)", ötekiler "Sayım noksanı (kayıttan düşüldü)");
-   hasar önerileri 27/1 + 10/1-e yolundan düşülür ("Hasar (kayıttan düşüldü)" — F8
+   hasar önerileri TMY 27/1 + 10/1-e yolundan düşülür ("Hasar (kayıttan düşüldü)" — F8
    ekleri 34); kayıpta görünüp bulunan nüshanın kayıp dosyası "Bulundu" ile kapanır
    (LOST uzlaştırma); sayım fazlası tek "Sayım fazlası (kayda giriş)" edinimiyle
    kayda girer (TMY 17). Harcama yetkilisinin onaylamadığı kalem gerekçesiyle
@@ -1081,7 +1081,7 @@ def complete_stocktake(stocktake: StockTake) -> CompleteResult:
 
 
 # ---------------------------------------------------------------------------
-# Onay (D17) — noksan (32/7), hasar (27/1 + 10/1-e), kayıp uzlaştırma, fazla (TMY 17)
+# Onay (D17) — noksan (32/7), hasar (TMY 27/1 + 10/1-e), kayıp uzlaştırma, fazla (TMY 17)
 # ---------------------------------------------------------------------------
 def _onay_tarihi(approved_on: object, sayim: StockTake) -> date:
     if approved_on in (None, ""):

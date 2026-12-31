@@ -161,7 +161,7 @@ export function MetinAlani({
 
 /**
  * Nüshanın ödünç durumu: verilebiliyorsa "Rafta", verilemiyorsa sunucunun
- * gerekçesi (Md. 14/1-a, 16/1 — tek türetim `is_loanable`). Gerekçe metni
+ * gerekçesi (Yön. Md. 14/1-a, 16/1 — tek türetim `is_loanable`). Gerekçe metni
  * KİŞİSEL VERİ TAŞIMAZ: masada öğrencinin de gördüğü ekranda durur.
  */
 export function OduncDurumu({ nusha }: { nusha: Copy }) {

@@ -11,7 +11,7 @@ uçları ayrıdır):
 * `POST library/memberships/<pk>/terminate/` — elle sonlandırma (neden zorunlu, D12).
 * `GET library/memberships/<pk>/loans/` — üyenin ödünç kaydı (sayfalı).
 * `GET/POST library/membership-requests/` — şube bazlı üyelik istek listesi
-  ve seçilenlere toplu üyelik (Md. 17/1).
+  ve seçilenlere toplu üyelik (Yön. Md. 17/1).
 
 Kişi yazan uçlar `RequiresAdminPassword` taşır (parola kurulmadan yazma
 yöntemleri 409 `parola_gerekli`; kart no şifreli alan olduğundan izin sınıfı

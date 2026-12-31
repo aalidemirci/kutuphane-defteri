@@ -297,7 +297,13 @@ _ATIFLAR: tuple[tuple[str, Path, int, int, tuple[str, ...]], ...] = (
         ("ihtiyaç duyan diğer kamu idarelerine bedelsiz olarak devredebilir",),
     ),
     # Genel Müdürlük ve komisyonun tanımı
-    ("(md. 4/1-c)", _YONETMELIK, 4, 1, ("c) Genel Müdürlük: Destek Hizmetleri Genel Müdürlüğünü",)),
+    (
+        "(Kütüphane Yön. Md. 4/1-c)",
+        _YONETMELIK,
+        4,
+        1,
+        ("c) Genel Müdürlük: Destek Hizmetleri Genel Müdürlüğünü",),
+    ),
     (
         "Yönetmeliğin 4. maddesinin (ı) bendinde",
         _YONETMELIK,
@@ -306,8 +312,20 @@ _ATIFLAR: tuple[tuple[str, Path, int, int, tuple[str, ...]], ...] = (
         ("ı) Seçim ve Ayıklama Komisyonu:",),
     ),
     # Devir: 10/1-b yaş ve gelişim düzeyi; 10/4 hiçbir kütüphanede bulundurulamaz
-    ("(md. 10/1-b)", _YONETMELIK, 10, 1, ("b) Öğrencilerin yaş ve gelişim düzeylerine uygun",)),
-    ("Md. 10/4'e aykırı kitap", _YONETMELIK, 10, 4, ("bulundurulamaz",)),
+    (
+        "(Kütüphane Yön. Md. 10/1-b)",
+        _YONETMELIK,
+        10,
+        1,
+        ("b) Öğrencilerin yaş ve gelişim düzeylerine uygun",),
+    ),
+    (
+        "Okul Kütüphaneleri Yönetmeliği Md. 10/4'e aykırı kitap",
+        _YONETMELIK,
+        10,
+        4,
+        ("bulundurulamaz",),
+    ),
 )
 
 
@@ -340,8 +358,8 @@ def test_kilavuzda_imha_yalniz_ayiklama_bolumunde_ve_28_5_baglaminda() -> None:
 
 
 def test_yil_sonu_raporunda_kazandirma_yollari_md_10_5_metnine_dayanir() -> None:
-    """ "Kazandırılan" yalnız Md. 10/5'in yollarıdır (F8 düzeltme turu); sade anlatım fıkrada."""
-    assert "(md. 10/5)" in _bolum("yil-sonu-raporu")
+    """ "Kazandırılan" yalnız Yön. Md. 10/5'in yollarıdır (F8 düzeltme turu); sade anlatım fıkrada."""
+    assert "(Kütüphane Yön. Md. 10/5)" in _bolum("yil-sonu-raporu")
     fikra = _fikra(_YONETMELIK, 10, 5)
     for ifade in (
         "Bakanlıktan gönderilen kaynaklar",

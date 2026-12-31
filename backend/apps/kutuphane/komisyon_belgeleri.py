@@ -8,21 +8,21 @@ depodaki metinle karşılaştırır).
 
 | Belge | Ne zaman | İçerik |
 |---|---|---|
-| Ayıklama teklif listesi | teklifte kalem varsa | Seçim ve Ayıklama Komisyonuna sunulan liste: gerekçe (Md. 12/1 bendi) ve önerilen TMY yolu; imza: teklif eden kütüphane yöneticisi |
-| Ayıklama tutanağı | komisyon kararı bağlandıktan sonra | Md. 12/1'in "bir tutanakla tespit" hükmü: ayıklanmasına karar verilenler ve komisyonun ayıklamadığı kalemler (gerekçesiyle); imza: komisyon başkanı ve üyeler (karardan, ŞİFRELİ alan) |
+| Ayıklama teklif listesi | teklifte kalem varsa | Seçim ve Ayıklama Komisyonuna sunulan liste: gerekçe (Yön. Md. 12/1 bendi) ve önerilen TMY yolu; imza: teklif eden kütüphane yöneticisi |
+| Ayıklama tutanağı | komisyon kararı bağlandıktan sonra | Yön. Md. 12/1'in "bir tutanakla tespit" hükmü: ayıklanmasına karar verilenler ve komisyonun ayıklamadığı kalemler (gerekçesiyle); imza: komisyon başkanı ve üyeler (karardan, ŞİFRELİ alan) |
 | Kayıttan düşme teklif listesi | kararlı teklifte kayıttan düşme kalemi varsa | Kayıttan Düşme Teklif ve Onay Tutanağına esas HAZIRLIK (TMY 10/1-e): 27/1 ve 28 yolları ayrı tabloda, onaylanmayanlar ayrı; TMY komisyonu imzası (28'de en az üç kişi — 28/1; 27/1'de isteğe bağlı — 10/1-e) ve harcama yetkilisinin OLUR'u |
 | İmha tutanağı | onaylı teklifte imha kararı varsa (28/5) | şablondur: yalnız imha kararının kapsadığı 28 kalemleri (kalem düzeyinde); imha tarihi, yeri ve yöntemi elle yazılır; imza TMY komisyonu (ilk üye işin uzmanı — 28/1) |
-| Devir listesi (PDF + XLSX) | kararlı teklifte devir kalemi varsa | Md. 12/1 son cümlesi; 24/2 (MEB okulu) ya da 31 (başka kamu idaresi); imza: devreden, devralan, harcama yetkilisi |
+| Devir listesi (PDF + XLSX) | kararlı teklifte devir kalemi varsa | Yön. Md. 12/1 son cümlesi; 24/2 (MEB okulu) ya da 31 (başka kamu idaresi); imza: devreden, devralan, harcama yetkilisi |
 
 Program TKYS'nin yerine GEÇMEZ: Kayıttan Düşme Teklif ve Onay Tutanağı ve Varlık
 İşlem Fişi resmî belgelerdir ve Taşınır Kayıt ve Yönetim Sistemi'nde düzenlenir; bu
 çıktılar onlara dayanak hazırlığıdır ve bunu dipnotta söyler. "İmha" sözcüğü
 YALNIZ imha tutanağında geçer (sözlük §1: "imha yalnız imha tutanağı bağlamında").
 
-**E8 — El yazması ve nadir eserler listesi** (Md. 12/2): komisyon kararına bağlı
+**E8 — El yazması ve nadir eserler listesi** (Yön. Md. 12/2): komisyon kararına bağlı
 liste; imza komisyonundur (karar bağlanmamışsa boş imza satırları).
 
-**E16 — Bağış ön kayıt listesi** (Md. 10/3): komisyona sunulan liste; "Kabul / Ret"
+**E16 — Bağış ön kayıt listesi** (Yön. Md. 10/3): komisyona sunulan liste; "Kabul / Ret"
 sütunu komisyonun elle doldurması içindir. Kararın sonucu bu belgeye YAZILMAZ; onu
 kararın ardından **Bağış değerlendirme sonucu** verir (25.09.2026 kullanıcı kararı,
 tasarım F8 ekleri 13): kabul ve ret edilen kalemler, ret gerekçeleri, kararın tarih ve
@@ -150,12 +150,12 @@ MD12_1_DEVIR: Final = (
     "10 uncu maddenin birinci fıkrasının (b) bendine uygun olmayan kaynaklar uygun okullara "
     "veya kurumlara devredilir."
 )
-#: Md. 12/2.
+#: Yön. Md. 12/2.
 MD12_2: Final = (
     "Seçim ve Ayıklama Komisyonu tarafından tespit edilen el yazmaları ve nadir eserler "
     "listesi, Genel Müdürlüğe gönderilir."
 )
-#: Md. 10/3.
+#: Yön. Md. 10/3.
 MD10_3: Final = (
     "Okul kütüphanesine bağışlanacak kitaplar, bu Yönetmelik çerçevesinde Seçim ve Ayıklama "
     "Komisyonu tarafından değerlendirilir."
@@ -182,28 +182,28 @@ BAGIS_TMY_NOTU: Final = (
     "Kabul edilen kaynaklar taşınır kayıt yetkilisince Varlık İşlem Fişi düzenlenerek kayıtlara "
     "alınır; fişin bir nüshası bağışçıya verilir (Taşınır Mal Yönetmeliği md. 16/1). Kayda esas "
     "değer, bağışçının belgeyle belirttiği değer, yoksa değer tespit komisyonunca belirlenen "
-    "değerdir (md. 13/2-c)."
+    "değerdir (Taşınır Mal Yönetmeliği md. 13/2-c)."
 )
 
 # ---------------------------------------------------------------------------
 # Belgede kullanılan kısa adlar (ekranın uzun etiketleri tabloya sığmaz)
 # ---------------------------------------------------------------------------
 GEREKCE_BELGE: Final[dict[str, str]] = {
-    WeedingReason.WORN: "Aşırı kullanımdan yıpranmış (Md. 12/1-a)",
-    WeedingReason.OBSOLETE: "Bilimsel değeri kalmamış (Md. 12/1-b)",
-    WeedingReason.LEVEL_MISMATCH: "Kurumun düzeyine uygun değil (Md. 12/1-c; 10/1-b)",
-    WeedingReason.CRITERIA_MISMATCH: "10. maddedeki ölçütlere uygun değil (Md. 12/1-ç)",
+    WeedingReason.WORN: "Aşırı kullanımdan yıpranmış (Kütüphane Yön. Md. 12/1-a)",
+    WeedingReason.OBSOLETE: "Bilimsel değeri kalmamış (Kütüphane Yön. Md. 12/1-b)",
+    WeedingReason.LEVEL_MISMATCH: "Kurumun düzeyine uygun değil (Kütüphane Yön. Md. 12/1-c; 10/1-b)",
+    WeedingReason.CRITERIA_MISMATCH: "10. maddedeki ölçütlere uygun değil (Kütüphane Yön. Md. 12/1-ç)",
 }
-#: Uyulmayan ölçütün Md. 10 bendi (`WeedingCriterion`).
+#: Uyulmayan ölçütün Yön. Md. 10 bendi (`WeedingCriterion`).
 OLCUT_BENDI: Final[dict[str, str]] = {
-    WeedingCriterion.GENERAL_AIMS: "Md. 10/1-a",
-    WeedingCriterion.AGE_LEVEL: "Md. 10/1-b",
-    WeedingCriterion.VALUES: "Md. 10/1-c",
-    WeedingCriterion.PERSONALITY: "Md. 10/1-ç",
-    WeedingCriterion.TURKISH: "Md. 10/1-d",
-    WeedingCriterion.THINKING: "Md. 10/1-e",
-    WeedingCriterion.LITERACIES: "Md. 10/1-f",
-    WeedingCriterion.PROHIBITED: "Md. 10/4",
+    WeedingCriterion.GENERAL_AIMS: "Kütüphane Yön. Md. 10/1-a",
+    WeedingCriterion.AGE_LEVEL: "Kütüphane Yön. Md. 10/1-b",
+    WeedingCriterion.VALUES: "Kütüphane Yön. Md. 10/1-c",
+    WeedingCriterion.PERSONALITY: "Kütüphane Yön. Md. 10/1-ç",
+    WeedingCriterion.TURKISH: "Kütüphane Yön. Md. 10/1-d",
+    WeedingCriterion.THINKING: "Kütüphane Yön. Md. 10/1-e",
+    WeedingCriterion.LITERACIES: "Kütüphane Yön. Md. 10/1-f",
+    WeedingCriterion.PROHIBITED: "Kütüphane Yön. Md. 10/4",
 }
 YOL_BELGE: Final[dict[str, str]] = {
     WeedingTmyPath.TMY_27: "Kayıttan düşme (TMY md. 27/1)",
@@ -325,7 +325,7 @@ def komisyon_imzalari(
 
 
 def _tmy_komisyonu(batch: WeedingBatch, *, zorunlu: bool) -> list[dict[str, str]]:
-    """TMY komisyonunun imza hücreleri (10/1-e, 28/1): kayıtlı adlar ya da boş satırlar.
+    """TMY komisyonunun imza hücreleri (TMY 10/1-e, 28/1): kayıtlı adlar ya da boş satırlar.
 
     Zorunluysa (28 yolu) ad yoksa en az üç boş satır (28/1: "en az üç kişiden").
     Hurdaya ayırmada 28/1 üyelerden birinin "işin uzmanı" olmasını ister: ilk satır
@@ -359,7 +359,8 @@ def _gerekce_metni(kalem: WeedingItem) -> str:
     if kalem.reason == WeedingReason.CRITERIA_MISMATCH and kalem.criterion:
         bent = OLCUT_BENDI.get(kalem.criterion, "")
         ad = str(kalem.get_criterion_display())
-        return f"{metin}: {ad} ({bent})" if bent else f"{metin}: {ad}"
+        # Yön. Md. 10/4 ölçütünün etiketi atfı zaten taşır; ikinci kez basılmaz.
+        return f"{metin}: {ad} ({bent})" if bent and bent not in ad else f"{metin}: {ad}"
     return metin
 
 
@@ -565,9 +566,10 @@ def proposal_list_context(batch: WeedingBatch, *, on: date | None = None) -> dic
             "Önerilen yol, ayıklama gerekçesine göre belirlenir: yıpranan kaynak kullanılmaz "
             "hâle gelme (TMY md. 27/1) ya da hurdaya ayırma (TMY md. 28) yoluyla, bilimsel değeri "
             "kalmayan ve 10. maddedeki ölçütlere uygun olmayan kaynak hurdaya ayırma yoluyla "
-            "kayıttan düşülür; kurumun düzeyine uygun olmayan kaynak devir yoluna konur. Md. "
-            "12/1, yaş ve gelişim düzeyine uygun olmayan kaynağın (Md. 10/1-b) uygun okullara "
-            "veya kurumlara devredilmesini ister.",
+            "kayıttan düşülür; kurumun düzeyine uygun olmayan kaynak devir yoluna konur. "
+            "Okul Kütüphaneleri Yönetmeliği Md. 12/1, yaş ve gelişim düzeyine uygun olmayan "
+            "kaynağın (Kütüphane Yön. Md. 10/1-b) uygun okullara veya kurumlara devredilmesini "
+            "ister.",
         ],
         tekil_imza={"date": _tarih(gun), "name": "", "role": "Teklif eden — Kütüphane yöneticisi"},
     )
@@ -578,7 +580,7 @@ def proposal_list_pdf(batch: WeedingBatch, *, on: date | None = None) -> bytes:
 
 
 def weeding_report_context(batch: WeedingBatch, *, on: date | None = None) -> dict[str, Any]:
-    """Ayıklama tutanağı — Md. 12/1: ayıklanmasına karar verilenler bir tutanakla tespit edilir."""
+    """Ayıklama tutanağı — Yön. Md. 12/1: ayıklanmasına karar verilenler bir tutanakla tespit edilir."""
     gun = _gun(on)
     kalemler = _kalemler(batch)
     ayiklanan = _ayiklananlar(kalemler)
@@ -633,7 +635,7 @@ def weeding_report_context(batch: WeedingBatch, *, on: date | None = None) -> di
             "nedenlerle ayıklanmasına karar vermiştir. Bu tutanak aşağıda imzası bulunanlarca "
             "düzenlenmiştir.",
             "Ayıklanan kaynakların kayıtlardan düşümü Taşınır Mal Yönetmeliği hükümlerine göre "
-            f"yapılır. Md. 12/1: “{MD12_1_DEVIR}”",
+            f"yapılır. Okul Kütüphaneleri Yönetmeliği Md. 12/1: “{MD12_1_DEVIR}”",
         ],
         tablolar=tablolar,
         imza_basligi="SEÇİM VE AYIKLAMA KOMİSYONU",
@@ -675,7 +677,7 @@ def write_off_context(batch: WeedingBatch, *, on: date | None = None) -> dict[st
     tutanak sayılması bir yorumdur; belge onu sonuç cümlesi olarak değil, harcama
     yetkilisinin takdiri olarak yazar. Hurdaya ayırmada (28) komisyon zorunludur (28/1).
 
-    Kalemlerin hepsi Md. 12/1 gerekçesiyle ayıklanandır: kayıp ve hasar dosyasının
+    Kalemlerin hepsi Yön. Md. 12/1 gerekçesiyle ayıklanandır: kayıp ve hasar dosyasının
     kayıttan düşme önerisi ayıklamaya konmaz, sayımda düşülür (25.09.2026 kullanıcı
     kararı, tasarım F8 ekleri 34). 27/1 paragrafı TMY 27/1'in lafzıyla yazılır.
     """
@@ -706,8 +708,9 @@ def write_off_context(batch: WeedingBatch, *, on: date | None = None) -> dict[st
             "Yıpranma, kırılma veya bozulma gibi nedenlerle kullanılamaz hâle gelen kaynaklar "
             "Kayıttan Düşme Teklif ve Onay Tutanağı ve Varlık İşlem Fişi düzenlenerek "
             "kayıtlardan çıkarılır (Taşınır Mal Yönetmeliği md. 27/1). Kasıt, kusur, ihmal veya "
-            "tedbirsizlik olup olmadığını harcama yetkilisi değerlendirir (md. 27/3); olağan "
-            "kullanımdan kaynaklanan yıpranmadan dolayı sorumluluk aranmaz (md. 5/8)."
+            "tedbirsizlik olup olmadığını harcama yetkilisi değerlendirir (aynı Yönetmelik md. "
+            "27/3); olağan kullanımdan kaynaklanan yıpranmadan dolayı sorumluluk aranmaz (aynı "
+            "Yönetmelik md. 5/8)."
         )
     if yol28:
         paragraflar.append(
@@ -798,8 +801,8 @@ def destruction_report_context(batch: WeedingBatch, *, on: date | None = None) -
             "olmadığına ya da teknik, sağlık, güvenlik ve benzeri nedenlerle imha edilmesinin "
             "şart olduğuna karar verilen ve harcama yetkilisinin "
             f"{_tarih(batch.approved_on)} tarihli onayıyla imhası uygun görülen aşağıdaki "
-            "kütüphane kaynakları imha edilmiştir (md. 28/5). Bu tutanak aşağıda imzası "
-            "bulunanlarca düzenlenmiştir.",
+            "kütüphane kaynakları imha edilmiştir (aynı Yönetmelik md. 28/5). Bu tutanak aşağıda "
+            "imzası bulunanlarca düzenlenmiştir.",
         ],
         tablolar=[
             _tablo(
@@ -827,7 +830,7 @@ def destruction_report_context(batch: WeedingBatch, *, on: date | None = None) -
         notlar=[
             f"Taşınır Mal Yönetmeliği md. 28/5: “{TMY28_5_IMHA}” Tutanak imha sırasında "
             "doldurulur; imha tarihi, yeri ve yöntemi elle yazılır. İmha edilen taşınırlar "
-            "Varlık İşlem Fişi düzenlenerek kayıtlardan çıkarılır (md. 28/7).",
+            "Varlık İşlem Fişi düzenlenerek kayıtlardan çıkarılır (aynı Yönetmelik md. 28/7).",
         ],
         imza_basligi="KOMİSYON",
         imzalar=_tmy_komisyonu(batch, zorunlu=True),
@@ -849,7 +852,7 @@ def _hedefler(kalemler: Sequence[WeedingItem]) -> list[str]:
 
 
 def transfer_list_context(batch: WeedingBatch, *, on: date | None = None) -> dict[str, Any]:
-    """Devir listesi (Md. 12/1 son cümlesi; TMY 24/2 ya da 31)."""
+    """Devir listesi (Yön. Md. 12/1 son cümlesi; TMY 24/2 ya da 31)."""
     gun = _gun(on)
     kalemler = transfer_items(batch)
     hedefler = _hedefler(kalemler)
@@ -898,7 +901,8 @@ def transfer_list_context(batch: WeedingBatch, *, on: date | None = None) -> dic
     if WeedingTmyPath.TMY_31 in yollar:
         notlar.append(
             "Başka bir kamu idaresine devir bedelsizdir (Taşınır Mal Yönetmeliği md. 31/1); "
-            "çıkış Varlık İşlem Fişiyle yapılır ve bir nüshası devralan idareye verilir (md. 24/1)."
+            "çıkış Varlık İşlem Fişiyle yapılır ve bir nüshası devralan idareye verilir (aynı "
+            "Yönetmelik md. 24/1)."
         )
     return _baglam(
         baslik="DEVİR LİSTESİ",
@@ -1023,7 +1027,7 @@ def weeding_document_filename(slug: str, bicim: str = PDF, gun: date | None = No
 
 
 # ---------------------------------------------------------------------------
-# E8 — el yazması ve nadir eserler listesi (Md. 12/2)
+# E8 — el yazması ve nadir eserler listesi (Yön. Md. 12/2)
 # ---------------------------------------------------------------------------
 def rare_works_context(
     submission: RareWorksSubmission, *, on: date | None = None
@@ -1094,7 +1098,7 @@ def rare_works_pdf(submission: RareWorksSubmission, *, on: date | None = None) -
 
 
 # ---------------------------------------------------------------------------
-# E16 — bağış ön kayıt listesi (Md. 10/3)
+# E16 — bağış ön kayıt listesi (Yön. Md. 10/3)
 # ---------------------------------------------------------------------------
 def donation_intake_context(intake: DonationIntake, *, on: date | None = None) -> dict[str, Any]:
     gun = _gun(on)
@@ -1163,7 +1167,7 @@ def donation_intake_pdf(intake: DonationIntake, *, on: date | None = None) -> by
 
 
 # ---------------------------------------------------------------------------
-# Bağış değerlendirme sonucu (Md. 10/3; TMY 16/1) — 25.09.2026 kullanıcı kararı, F8 ekleri 13
+# Bağış değerlendirme sonucu (Yön. Md. 10/3; TMY 16/1) — 25.09.2026 kullanıcı kararı, F8 ekleri 13
 # ---------------------------------------------------------------------------
 def donation_result_blocker(intake: DonationIntake) -> str:
     """Bağış değerlendirme sonucu basılamıyorsa nedeni, basılabiliyorsa boş metin.

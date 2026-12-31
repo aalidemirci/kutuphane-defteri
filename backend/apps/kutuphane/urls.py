@@ -210,7 +210,7 @@ urlpatterns = [
         views.AcquisitionDetailView.as_view(),
         name="library-acquisition-detail",
     ),
-    # Bağış ön kaydı ve komisyon kararının uygulanması (SU-23, Md. 10/3)
+    # Bağış ön kaydı ve komisyon kararının uygulanması (SU-23, Yön. Md. 10/3)
     path(
         "library/donation-intakes/",
         views.DonationIntakeListCreateView.as_view(),
@@ -385,7 +385,7 @@ urlpatterns = [
         views_uyelik.MembershipLoansView.as_view(),
         name="library-membership-loans",
     ),
-    # Şube bazlı üyelik istek listesi (Md. 17/1 — üyelik isteğe bağlıdır)
+    # Şube bazlı üyelik istek listesi (Yön. Md. 17/1 — üyelik isteğe bağlıdır)
     path(
         "library/membership-requests/",
         views_uyelik.MembershipRequestsView.as_view(),
@@ -454,7 +454,7 @@ urlpatterns = [
         views_evrak.RecentTransactionsView.as_view(),
         name="library-dashboard-recent-transactions",
     ),
-    # --- F10-R: istatistik (kişisiz, k eşikli), Md. 7/1 bilgi kartı, çok okunanlar
+    # --- F10-R: istatistik (kişisiz, k eşikli), Yön. Md. 7/1 bilgi kartı, çok okunanlar
     # (sayısız), Ayın Kitapları afişi (E12) ve okuma ödülü iç çıktısı (E20 — ADLI).
     # YALNIZ yönetici kipi; görevli izin listesinde YOK (`views_istatistik.py`).
     path(
@@ -521,7 +521,7 @@ urlpatterns = [
         views_teslim.DeliveryTakeBackView.as_view(),
         name="library-delivery-take-back",
     ),
-    # --- F7: kayıp/hasar dosyaları (Md. 19) ve onarım (D3) — YALNIZ yönetici kipi.
+    # --- F7: kayıp/hasar dosyaları (Yön. Md. 19) ve onarım (D3) — YALNIZ yönetici kipi.
     # OYS adları (`library-loss-damage-case-*`) korunur.
     path(
         "library/loss-damage-cases/",
@@ -588,8 +588,8 @@ urlpatterns = [
         views_ilisik.DeliveryTakeBackReportView.as_view(),
         name="library-delivery-take-back-report",
     ),
-    # --- F8: ayıklama (Md. 12/1; E7 yolu), nadir eserler (Md. 12/2), yıl sonu raporu
-    # (Md. 12/1, E9) — YALNIZ yönetici kipi (§4.4); hiçbiri izin listesinde değil.
+    # --- F8: ayıklama (Yön. Md. 12/1; E7 yolu), nadir eserler (Yön. Md. 12/2), yıl sonu raporu
+    # (Yön. Md. 12/1, E9) — YALNIZ yönetici kipi (§4.4); hiçbiri izin listesinde değil.
     path(
         "library/weeding/rules/",
         views_ayiklama.WeedingRulesView.as_view(),

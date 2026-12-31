@@ -12,7 +12,7 @@ dayandığı ifadeler de fıkranın metninde aranır. Sözlük §1: "imha" bu b�
 Kılavuz ve sözlük kolu (F11) buna "Saklama ve Anonimleştirme" bölümünü (tasarım §6.4: süreler
 `LibraryPolicy`'nin varsayılanlarından, altı ay `saklama.AZAMI_BEKLEME_AY`'dan, ibare
 `belge_izi`'nden; KVKK 4/2-d birebir, 7/1 alıntısız; Silme Yönetmeliği anılmaz), Yedek bölümünün
-"USB bellekteki yedekler" ve "Geri yükleme provası" parçalarını (Yönerge 10/5, KVKK 12/5) ve
+"USB bellekteki yedekler" ve "Geri yükleme provası" parçalarını (BSG Yönergesi 10/5, KVKK 12/5) ve
 `docs/kurulum.md`'yi (çıkış kodları `desktop/errors.py` ile birebir, §6.3 ile kılavuz aynı
 düzeni yazar) ekler.
 """
@@ -62,7 +62,7 @@ def test_gorev_devri_kvkk_12_4_atfi_fikraya_dayanir() -> None:
 
 def test_gorev_devri_yonerge_6_4_atfi_fikraya_dayanir() -> None:
     bolum = _bolum("gorev-devri")
-    assert "(Yönerge md. 6/4)" in bolum
+    assert "(Bilgi ve Sistem Güvenliği Yönergesi md. 6/4)" in bolum
     fikra = _fikra(_YONERGE, 6, 4)
     for ifade in (
         "çalışmalarının sonlandırılması ile birlikte",
@@ -117,7 +117,7 @@ def test_yedek_bolumu_dis_yedek_surelerini_sunucudan_yazar() -> None:
 
 
 def test_yedek_bolumu_yonerge_10_5_atfi_fikraya_dayanir() -> None:
-    assert "(Yönerge md. 10/5:" in _bolum("yedek")
+    assert "(Bilgi ve Sistem Güvenliği Yönergesi md. 10/5:" in _bolum("yedek")
     fikra = _fikra(_YONERGE, 10, 5)
     assert "USB veya harici diske gizli/önemli verilerin konulması gerekiyorsa" in fikra
     assert "kriptolanarak/şifrelenerek saklanır" in fikra
@@ -223,7 +223,10 @@ def test_usb_bellekteki_yedekler_okulun_sorumlulugu_ve_yonerge_10_5() -> None:
     # F11 düzeltme turu: 10/5'in öznesi PERSONELDİR — atıf personelin cümlesine bağlanır;
     # okulun (veri sorumlusu) sorumluluğu ve müdürlüğün düzeni ayrı söylenir.
     assert "okulun sorumluluğundadır: düzeni okul müdürlüğü belirler" in bolum
-    assert "güvenliğini onu kullanan personel sağlar (Yönerge md. 10/5:" in bolum
+    assert (
+        "güvenliğini onu kullanan personel sağlar (Bilgi ve Sistem Güvenliği Yönergesi md. 10/5:"
+        in bolum
+    )
     fikra = _fikra(_YONERGE, 10, 5)
     assert fikra.lstrip("(5) ").startswith("Personel,")
     assert "USB belleğindeki" in fikra
@@ -268,7 +271,7 @@ def test_geri_yukleme_provasi_adimlari_ve_temizligi() -> None:
 
 def test_gorev_devri_eski_kagit_yonerge_10_3_atfi_fikraya_dayanir() -> None:
     bolum = _bolum("gorev-devri")
-    assert "(Yönerge md. 10/3)" in bolum
+    assert "(Bilgi ve Sistem Güvenliği Yönergesi md. 10/3)" in bolum
     assert "gizli bilgi içeren atık evrakı" in _fikra(_YONERGE, 10, 3)
     # Fıkra "imha eder" der; kılavuz sözlük §1 gereği "yok edilir" diye aktarır.
     assert "gizli bilgi içeren atık evrak yok edilir" in bolum

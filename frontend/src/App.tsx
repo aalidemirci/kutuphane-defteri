@@ -56,7 +56,7 @@ export default function App() {
               {/* Dolaşım Masası (F6, §7.3): ödünç, iade, kartsız ödünç ve istisna.
                   Görevli kipinde aynı masa görevli ekranındadır (KipKapisi). */}
               <Route path="/dolasim" element={<DolasimMasasiPage />} />
-              {/* F7: toplu teslim ve geri alma (U11), kayıp/hasar dosyaları (Md. 19, D3).
+              {/* F7: toplu teslim ve geri alma (U11), kayıp/hasar dosyaları (Yön. Md. 19, D3).
                   Menüde yok; Dolaşım Masası'nın sağ üstündeki bağlantılarla açılır.
                   Yalnız yönetici kipinde (görevli kipinde geri alma okutması görevli
                   ekranındadır). */}
@@ -74,7 +74,7 @@ export default function App() {
               <Route path="/ilisik-listesi" element={<IlisikListesiPage />} />
               <Route path="/yil-sonu" element={<YilSonuPage />} />
               <Route path="/yil-basi" element={<YilBasiPage />} />
-              {/* F8: yıl sonu kütüphane raporu (Md. 12/1, E9); menüde yok, Genel Bakış'ın
+              {/* F8: yıl sonu kütüphane raporu (Yön. Md. 12/1, E9); menüde yok, Genel Bakış'ın
                   yıl sonu kartından ve Yıl Sonu'nun son adımından açılır. */}
               <Route path="/yil-sonu-raporu" element={<YilSonuRaporuPage />} />
               {/* Katalog: eser ve nüsha listeleri, eser ayrıntısı, edinimler ve bağışlar. */}
@@ -87,7 +87,7 @@ export default function App() {
               <Route path="/katalog/hizli-kayit" element={<HizliKayitPage />} />
               {/* Sırt ve barkod etiketi, basım kaydı, doğrulama, boş barkod aralığı (F4). */}
               <Route path="/katalog/etiketler" element={<EtiketlerPage />} />
-              {/* F8: ayıklama (Md. 12/1; TMY yolu, E7) ve nadir eserler (Md. 12/2, E8);
+              {/* F8: ayıklama (Yön. Md. 12/1; TMY yolu, E7) ve nadir eserler (Yön. Md. 12/2, E8);
                   Katalog'un sağ üstünden açılır. Yalnız yönetici kipinde. */}
               <Route path="/katalog/ayiklama" element={<AyiklamaPage />} />
               <Route path="/katalog/nadir-eserler" element={<NadirEserlerPage />} />

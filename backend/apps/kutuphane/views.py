@@ -457,10 +457,10 @@ class CommissionDecisionDetailView(generics.RetrieveUpdateDestroyAPIView[Commiss
 # Edinimler
 # ---------------------------------------------------------------------------
 class AcquisitionListCreateView(generics.ListCreateAPIView[Acquisition]):
-    """`GET/POST library/acquisitions/` — edinim partileri (Md. 10/5 + kayıt-içi girişler).
+    """`GET/POST library/acquisitions/` — edinim partileri (Yön. Md. 10/5 + kayıt-içi girişler).
 
     Sorgu parametresi: `method`. Bağışta komisyon kararı zorunludur ve türü
-    denetlenir (Md. 10/3, D7 — serviste). `source_note` (bağışçı) ŞİFRELİDİR.
+    denetlenir (Yön. Md. 10/3, D7 — serviste). `source_note` (bağışçı) ŞİFRELİDİR.
     """
 
     serializer_class = AcquisitionSerializer
@@ -496,7 +496,7 @@ class AcquisitionDetailView(generics.RetrieveUpdateDestroyAPIView[Acquisition]):
 
 
 # ---------------------------------------------------------------------------
-# Bağış ön kaydı (SU-23, Md. 10/3)
+# Bağış ön kaydı (SU-23, Yön. Md. 10/3)
 # ---------------------------------------------------------------------------
 class DonationIntakeListCreateView(generics.ListCreateAPIView[DonationIntake]):
     """`GET/POST library/donation-intakes/` — komisyon kararına kadar NÜSHA AÇILMAZ.
@@ -675,7 +675,7 @@ class LibraryStatsView(APIView):
     ilerletmez; sayaç dolduysa `null` döner.
 
     `in_stock_count` ELDE BULUNAN nüshadır; `copy_count` kayıt defterinin toplamıdır
-    ve kayıttan düşülenleri de sayar (bkz. `selectors.collection_summary`). Md. 7/1
+    ve kayıttan düşülenleri de sayar (bkz. `selectors.collection_summary`). Yön. Md. 7/1
     bilgi kartı (elde bulunan KİTAP nüshası) `library/dashboard/statistics/`'tedir (F10).
     """
 
