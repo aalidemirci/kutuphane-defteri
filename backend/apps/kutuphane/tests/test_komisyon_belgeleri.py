@@ -268,7 +268,10 @@ class TestAyiklamaBelgeleri:
         assert "Kurumun düzeyine uygun değil (Kütüphane Yön. Md. 12/1-c; 10/1-b)" in metin
         # Yön. Md. 12/1 devri 10/1-b'ye uygun olmayan kaynak için öngörür; not bunu söyler.
         assert "yaş ve gelişim düzeyine uygun olmayan kaynağın (Kütüphane Yön. Md. 10/1-b)" in metin
-        assert "(Kütüphane Yön. Md. 10/4)" in metin
+        # Etiket atfı kendisi taşır, belge yinelemez. Dar sütun sözcüğü bölebilir: boşluksuz bakılır.
+        bitisik = metin.replace(" ", "")
+        assert "bulundurulamaz(KütüphaneYön.Md.10/4)" in bitisik
+        assert bitisik.count("Md.10/4") == 1
         assert "Kayıttan düşme (TMY md. 27/1)" in metin
         assert "Hurdaya ayırma (TMY md. 28)" in metin
         assert f"Devir: MEB okulu (TMY md. 24/2) — {DEVRALAN_OKUL}" in metin

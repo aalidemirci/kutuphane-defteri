@@ -3041,7 +3041,7 @@ class WeedingCriterion(models.TextChoices):
     TURKISH = "10_1_D", "Türkçenin doğru ve güzel kullanımını desteklemiyor"
     THINKING = "10_1_E", "Eleştirel ve özgün düşünme becerilerini desteklemiyor"
     LITERACIES = "10_1_F", "Farklı okuryazarlıkları desteklemiyor"
-    PROHIBITED = "10_4", "Kütüphanede bulundurulamaz (Md. 10/4)"
+    PROHIBITED = "10_4", "Kütüphanede bulundurulamaz (Kütüphane Yön. Md. 10/4)"
 
 
 #: `CRITERIA_MISMATCH` kaleminde seçilebilen ölçütler (10/1-b HARİÇ — Yön. Md. 12/1).

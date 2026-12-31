@@ -359,7 +359,8 @@ def _gerekce_metni(kalem: WeedingItem) -> str:
     if kalem.reason == WeedingReason.CRITERIA_MISMATCH and kalem.criterion:
         bent = OLCUT_BENDI.get(kalem.criterion, "")
         ad = str(kalem.get_criterion_display())
-        return f"{metin}: {ad} ({bent})" if bent else f"{metin}: {ad}"
+        # Yön. Md. 10/4 ölçütünün etiketi atfı zaten taşır; ikinci kez basılmaz.
+        return f"{metin}: {ad} ({bent})" if bent and bent not in ad else f"{metin}: {ad}"
     return metin
 
 

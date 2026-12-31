@@ -81,12 +81,9 @@ def _test_mi(yol: str) -> bool:
 
 
 def _adsiz_kalabilir(bulgu: dict[str, Any]) -> bool:
-    """Hükmün birebir alıntısı ve göç durumuna yazılı seçenek etiketi değiştirilemez."""
+    """Hükmün birebir alıntısı değiştirilemez."""
     no = re.escape(bulgu["atif"].split("/")[0])
-    alinti = re.search(rf"\b{no} ?(?:uncu|üncü|nci|ncı|inci|ıncı) madde", bulgu["baglam"])
-    # models.WeedingCriterion.PROHIBITED: etiket değişirse yeni göç doğar.
-    etiket = "bulundurulamaz (Md. 10/4)" in bulgu["baglam"]
-    return bool(alinti or etiket)
+    return bool(re.search(rf"\b{no} ?(?:uncu|üncü|nci|ncı|inci|ıncı) madde", bulgu["baglam"]))
 
 
 @pytest.fixture(scope="module")
